@@ -1,11 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Shield,
   PhoneCall,
-  Menu,
-  X,
-  AlertOctagon,
   ArrowRight,
   Lock,
   Sparkles,
@@ -13,7 +10,6 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { ThemeToggle } from '@/features/theme';
 import { useLenisScroll } from '@/hooks/useLenisScroll';
 
 // Scroll-Driven Storytelling Section Components
@@ -26,132 +22,16 @@ import { ExplainableResultStory } from '../components/ExplainableResultStory';
 import { SafetyActionsStory } from '../components/SafetyActionsStory';
 import { EducationStory } from '../components/EducationStory';
 
+import { Header } from '@/components/layout/Header';
+
 export const LandingPage: React.FC = () => {
   // Initialize smooth momentum scrolling integrated with GSAP ScrollTrigger
   useLenisScroll();
 
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const navLinks = [
-    { href: '#threats', label: 'Threats' },
-    { href: '#phishing-analysis', label: 'Forensics' },
-    { href: '#digital-arrest', label: 'Digital Arrest' },
-    { href: '#how-it-works', label: 'How It Works' },
-    { href: '#scoring', label: 'Scoring' },
-    { href: '#safety', label: 'Safety' },
-  ];
-
   return (
     <div className="min-h-screen bg-canvas text-ink-primary font-sans antialiased selection:bg-surface-1">
-      {/* =========================================================================
-          EMERGENCY SAFETY BANNER (Indian Citizen Escalation)
-          Always pitch black (#0a0a0a) across both light & dark themes
-          ========================================================================= */}
-      <div 
-        id="safety-banner" 
-        className="bg-[#0a0a0a] text-white text-xs py-1.5 px-4 text-center flex flex-wrap items-center justify-center gap-2 border-b border-[#282b3b]"
-      >
-        <AlertOctagon className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-        <span className="font-medium text-[11px] sm:text-xs text-neutral-300">
-          Facing an active digital arrest scam or urgent financial fraud? Dial National Helpline <strong className="underline text-amber-300">1930</strong> immediately.
-        </span>
-        <a
-          href="tel:1930"
-          className="ml-1 sm:ml-2 inline-flex items-center gap-1 bg-amber-400 text-[#0a0a0a] px-2 py-0.5 rounded text-[11px] font-bold hover:bg-amber-300 transition-colors shadow-none shrink-0"
-        >
-          <PhoneCall className="h-3 w-3" />
-          Call 1930
-        </a>
-      </div>
-
-      {/* =========================================================================
-          PUBLIC NAVIGATION HEADER - MINIMAL & REFINED
-          ========================================================================= */}
-      <header className="sticky top-0 z-50 bg-canvas/95 backdrop-blur-md border-b border-hairline shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14">
-            {/* Left: Brand Identity */}
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-lg bg-surface-1 border border-hairline flex items-center justify-center text-ink-dark group-hover:border-ink-muted/50 transition-colors shrink-0">
-                <Shield className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
-              </div>
-              <span className="font-bold text-base sm:text-lg tracking-tight text-ink-dark">CyberShield</span>
-            </Link>
-
-            {/* Center: Public Informational Links */}
-            <nav className="hidden lg:flex items-center gap-0.5">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="px-2.5 py-1 rounded-md text-xs font-medium text-ink-muted hover:text-ink-dark hover:bg-surface-1/60 transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            {/* Right: Auth Action Buttons & Theme Toggle */}
-            <div className="hidden sm:flex items-center gap-2">
-              <ThemeToggle size="sm" />
-              <div className="h-3.5 w-px bg-hairline mx-0.5" />
-              <Link
-                to="/login"
-                className="px-2.5 py-1 text-xs font-medium text-ink-muted hover:text-ink-dark hover:bg-surface-1/50 rounded-md transition-colors"
-              >
-                Sign In
-              </Link>
-              <Link to="/signup">
-                <Button variant="primary" size="sm" className="h-7 px-3 text-xs font-medium rounded-md shadow-none">
-                  Get Started
-                </Button>
-              </Link>
-            </div>
-
-            {/* Mobile Menu Hamburger & Theme Toggle */}
-            <div className="lg:hidden flex items-center gap-1.5">
-              <ThemeToggle size="sm" />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-1.5 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-1 focus:outline-none min-h-[36px] min-w-[36px] flex items-center justify-center"
-                aria-label="Toggle Public Menu"
-                aria-expanded={mobileMenuOpen}
-              >
-                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile dropdown */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-hairline bg-canvas/98 backdrop-blur-md px-4 pt-2.5 pb-5 space-y-1 shadow-lg">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center px-3 py-2 rounded-md text-xs font-medium text-ink-muted hover:text-ink-dark hover:bg-surface-1/50"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="pt-2.5 mt-2 border-t border-hairline flex flex-col gap-2">
-              <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="outline" size="sm" className="w-full justify-center h-8 text-xs font-medium rounded-md">
-                  Sign In
-                </Button>
-              </Link>
-              <Link to="/signup" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="primary" size="sm" className="w-full justify-center h-8 text-xs font-medium rounded-md">
-                  Get Started
-                </Button>
-              </Link>
-            </div>
-          </div>
-        )}
-      </header>
+      {/* Redesigned Animated Navigation Header */}
+      <Header variant="landing" />
 
       {/* =========================================================================
           SECTION 1 — HERO: INTRODUCING CYBERSHIELD

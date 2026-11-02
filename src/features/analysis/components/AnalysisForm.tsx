@@ -8,7 +8,8 @@ import { Input } from '@/components/ui/Input';
 import { Tabs, TabItem } from '@/components/ui/Tabs';
 import { Card } from '@/components/ui/Card';
 import { Alert } from '@/components/ui/Alert';
-import { AppMetadataPayload } from '@/engine/types';
+import { AppMetadataPayload, QrPayload } from '@/engine/types';
+import { decodeQrCodeImage } from '@/engine';
 import {
   MessageSquare,
   Link as LinkIcon,
@@ -16,6 +17,11 @@ import {
   Shield,
   Sparkles,
   Lock,
+  QrCode,
+  UploadCloud,
+  CheckCircle2,
+  AlertTriangle,
+  Trash2,
 } from 'lucide-react';
 
 const COMMON_PERMISSIONS = [
@@ -45,11 +51,18 @@ export const AnalysisForm: React.FC = () => {
   const [selectedPermissions, setSelectedPermissions] = useState<string[]>([]);
   const [claimedPublisher, setClaimedPublisher] = useState<string>('');
 
+  // QR Decoder states
+  const [qrPayload, setQrPayload] = useState<QrPayload | null>(null);
+  const [qrFileName, setQrFileName] = useState<string | null>(null);
+  const [isDecodingQr, setIsDecodingQr] = useState<boolean>(false);
+  const [qrDecodeError, setQrDecodeError] = useState<string | null>(null);
+
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const tabs: TabItem[] = [
     { id: 'message', label: 'Message / SMS / Email', icon: <MessageSquare className="h-4 w-4" /> },
     { id: 'url', label: 'Standalone URL Inspection', icon: <LinkIcon className="h-4 w-4" /> },
+    { id: 'qr', label: 'QR Code (Quishing)', icon: <QrCode className="h-4 w-4" /> },
     { id: 'app', label: 'Mobile App Permissions', icon: <Smartphone className="h-4 w-4" /> },
   ];
 
@@ -66,6 +79,11 @@ export const AnalysisForm: React.FC = () => {
     if (scenario.payload.url) {
       setUrlInput(scenario.payload.url);
     }
+    if (scenario.payload.qrPayload) {
+      setQrPayload(scenario.payload.qrPayload);
+      setQrFileName('sample-scam-payload.qr');
+      setQrDecodeError(null);
+    }
     if (scenario.payload.appMetadata) {
       setAppName(scenario.payload.appMetadata.appName);
       setPackageId(scenario.payload.appMetadata.packageId || '');
@@ -79,6 +97,36 @@ export const AnalysisForm: React.FC = () => {
     setSelectedPermissions((prev) =>
       prev.includes(permId) ? prev.filter((p) => p !== permId) : [...prev, permId]
     );
+  };
+
+  const handleQrFileSelected = async (file: File) => {
+    setValidationError(null);
+    setQrDecodeError(null);
+    setIsDecodingQr(true);
+    setQrFileName(file.name);
+
+    try {
+      const decoded = await decodeQrCodeImage(file);
+      if (!decoded.success || !decoded.rawContent) {
+        throw new Error(decoded.error || 'Unable to decode a QR code pattern from the selected image file.');
+      }
+      setQrPayload({
+        rawContent: decoded.rawContent,
+        isUrl: decoded.isUrl,
+        detectedType: decoded.detectedType,
+      });
+    } catch (err: unknown) {
+      setQrPayload(null);
+      setQrDecodeError(err instanceof Error ? err.message : 'Unable to decode a QR code pattern from the selected image file.');
+    } finally {
+      setIsDecodingQr(false);
+    }
+  };
+
+  const handleClearQr = () => {
+    setQrPayload(null);
+    setQrFileName(null);
+    setQrDecodeError(null);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -109,6 +157,15 @@ export const AnalysisForm: React.FC = () => {
         type: 'url',
         url: trimmed,
       });
+    } else if (activeTab === 'qr') {
+      if (!qrPayload) {
+        setValidationError('Please upload or select an image containing a valid QR code to inspect.');
+        return;
+      }
+      analyze({
+        type: 'qr',
+        qrPayload,
+      });
     } else if (activeTab === 'app') {
       const trimmedName = appName.trim();
       if (!trimmedName) {
@@ -138,6 +195,7 @@ export const AnalysisForm: React.FC = () => {
     setInstallationSource('Google Play Store');
     setSelectedPermissions([]);
     setClaimedPublisher('');
+    handleClearQr();
     setValidationError(null);
   };
 
@@ -225,7 +283,128 @@ export const AnalysisForm: React.FC = () => {
           </div>
         )}
 
-        {/* Tab 3: Mobile App Metadata */}
+        {/* Tab 3: QR Code (Quishing) Local Decoder */}
+        {activeTab === 'qr' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-semibold text-ink-primary uppercase tracking-wider block">
+                Upload Suspicious QR Code Image (Quishing Analysis)
+              </label>
+              <span className="text-xs text-ink-muted">PNG, JPG, WebP (Max 10MB)</span>
+            </div>
+
+            {!qrPayload ? (
+              <div
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    handleQrFileSelected(e.dataTransfer.files[0]);
+                  }
+                }}
+                className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
+                  isDecodingQr
+                    ? 'border-ink-muted bg-surface-1/40'
+                    : 'border-hairline hover:border-ink-muted bg-canvas'
+                }`}
+              >
+                <div className="flex flex-col items-center justify-center gap-3">
+                  <div className="p-3 bg-surface-1 rounded-full border border-hairline text-ink-primary">
+                    <UploadCloud className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-ink-primary">
+                      Drag & drop a QR code screenshot or poster image here
+                    </p>
+                    <p className="text-xs text-ink-muted mt-1">
+                      Screenshots from WhatsApp, email attachments, parking meters, or parcel stickers
+                    </p>
+                  </div>
+
+                  <label className="mt-2 inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-medium bg-ink-primary text-canvas hover:opacity-90 cursor-pointer shadow-flat transition-opacity">
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/jpg"
+                      onChange={(e) => {
+                        if (e.target.files && e.target.files[0]) {
+                          handleQrFileSelected(e.target.files[0]);
+                        }
+                      }}
+                      className="hidden"
+                      disabled={isDecodingQr}
+                    />
+                    {isDecodingQr ? 'Decoding QR In Memory...' : 'Browse Image File'}
+                  </label>
+                </div>
+              </div>
+            ) : (
+              <div className="border border-hairline rounded-xl p-4 bg-surface-1/30 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                    <span className="text-sm font-semibold text-ink-primary">
+                      Successfully Decoded QR Matrix
+                    </span>
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-2 border border-hairline text-ink-primary uppercase">
+                      {qrPayload.detectedType}
+                    </span>
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={handleClearQr}
+                    className="text-xs text-ink-muted hover:text-error h-7 px-2"
+                  >
+                    <Trash2 className="h-3.5 w-3.5 mr-1" />
+                    Remove
+                  </Button>
+                </div>
+
+                <div className="p-3 bg-canvas rounded-lg border border-hairline">
+                  <p className="text-xs text-ink-muted font-medium mb-1">
+                    Decoded Payload Source: <span className="font-mono text-ink-primary">{qrFileName}</span>
+                  </p>
+                  <pre className="font-mono text-xs text-ink-primary break-all whitespace-pre-wrap select-all">
+                    {qrPayload.rawContent}
+                  </pre>
+                </div>
+
+                {qrPayload.detectedType === 'upi' ? (
+                  <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs flex items-start gap-2">
+                    <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+                    <div>
+                      <strong>UPI Reverse Charge Warning:</strong> This QR code authorizes money to leave your account. Legitimate refunds, lottery prizes, or buyers NEVER require you to scan a QR code.
+                    </div>
+                  </div>
+                ) : qrPayload.isUrl ? (
+                  <div className="p-2.5 rounded-lg bg-surface-2 border border-hairline text-ink-secondary text-xs flex items-start gap-2">
+                    <LinkIcon className="h-4 w-4 shrink-0 mt-0.5 text-ink-primary" />
+                    <div>
+                      The decoded URL will be statically evaluated for typosquatting, brand mimicry, and deceptive subdomains without executing any remote connection.
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            )}
+
+            {qrDecodeError && (
+              <Alert variant="error" title="QR Decoding Unsuccessful">
+                {qrDecodeError} Please ensure the uploaded image has a clean, uncropped, and readable QR code matrix.
+              </Alert>
+            )}
+
+            <div className="flex items-center gap-2 text-xs text-ink-muted pt-1">
+              <Lock className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+              <span>
+                Zero-Server Image Exposure: The image is rendered onto an offscreen HTML Canvas and decoded directly in your browser. Raw image pixels are never stored or transmitted over the network.
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Tab 4: Mobile App Metadata */}
         {activeTab === 'app' && (
           <div className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

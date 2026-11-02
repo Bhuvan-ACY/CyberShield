@@ -46,6 +46,9 @@ const SafetyGuidePage = React.lazy(() =>
 const TrainingPage = React.lazy(() =>
   import('@/features/training/pages/TrainingPage').then((m) => ({ default: m.TrainingPage }))
 );
+const IncidentResponsePage = React.lazy(() =>
+  import('@/features/incident-response/pages/IncidentResponsePage').then((m) => ({ default: m.IncidentResponsePage }))
+);
 const AboutPage = React.lazy(() =>
   import('@/features/about/pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
@@ -105,6 +108,7 @@ export const AppRoutes: React.FC = () => {
               <Route path="safety-guide" element={<SafetyGuidePage />} />
               <Route path="safety" element={<Navigate to="/app/safety-guide" replace />} />
               <Route path="training" element={<TrainingPage />} />
+              <Route path="incident-response" element={<IncidentResponsePage />} />
               <Route path="about" element={<AboutPage />} />
             </Route>
           </Route>
@@ -117,6 +121,7 @@ export const AppRoutes: React.FC = () => {
           <Route path="safety-guide" element={<Navigate to="/app/safety-guide" replace />} />
           <Route path="safety" element={<Navigate to="/app/safety-guide" replace />} />
           <Route path="training" element={<Navigate to="/app/training" replace />} />
+          <Route path="incident-response" element={<Navigate to="/app/incident-response" replace />} />
           <Route path="about" element={<Navigate to="/app/about" replace />} />
 
           {/* 6. Global Catch-All 404 */}

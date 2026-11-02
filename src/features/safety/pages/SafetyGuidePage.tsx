@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { OFFICIAL_INDIAN_RESOURCES, IMMEDIATE_VICTIM_STEPS } from '../data/resources';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -65,6 +66,26 @@ export const SafetyGuidePage: React.FC = () => {
           <span><strong>Languages:</strong> All major Indian regional languages</span>
           <span><strong>Coverage:</strong> All 36 States & Union Territories</span>
         </div>
+      </div>
+
+      {/* Interactive Incident Assistant Banner */}
+      <div className="p-5 rounded-xl border border-hairline bg-surface-1/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-flat">
+        <div className="space-y-1">
+          <span className="text-3xs font-mono uppercase px-2 py-0.5 rounded bg-surface-2 border border-hairline text-ink-primary font-bold">
+            TAILORED ESCALATION WIZARD
+          </span>
+          <h3 className="text-sm sm:text-base font-bold text-ink-primary">
+            Interactive Incident Response Assistant
+          </h3>
+          <p className="text-xs text-ink-muted max-w-xl leading-relaxed">
+            Answer 2–3 questions about your exact situation (money transferred, OTP disclosed, digital arrest extortion, or suspicious APK) for a customized containment action plan and evidence preservation checklist.
+          </p>
+        </div>
+        <Link to="/app/incident-response" className="shrink-0 w-full sm:w-auto">
+          <Button variant="primary" size="md" className="w-full sm:w-auto">
+            Launch Incident Assistant &rarr;
+          </Button>
+        </Link>
       </div>
 
       {/* Immediate Incident Checklist */}

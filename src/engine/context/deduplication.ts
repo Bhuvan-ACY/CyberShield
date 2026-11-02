@@ -1,12 +1,22 @@
 import { ThreatIndicator } from '../types';
 
+export interface DeduplicationResult {
+  deduplicated: ThreatIndicator[];
+  savings: number;
+}
+
 /**
  * Deduplicates triggered threat indicators:
  * 1. Collapses duplicate rule IDs so repeating keywords only increment internal match counts.
  * 2. Filters overlapping text spans, keeping the higher-weight rule.
+ * 3. Calculates point savings from deduplication.
  */
-export function deduplicateIndicators(indicators: ThreatIndicator[]): ThreatIndicator[] {
-  if (indicators.length <= 1) return [...indicators];
+export function deduplicateIndicatorsWithSavings(indicators: ThreatIndicator[]): DeduplicationResult {
+  if (indicators.length <= 1) {
+    return { deduplicated: [...indicators], savings: 0 };
+  }
+
+  const rawSum = indicators.reduce((acc, ind) => acc + ind.weight, 0);
 
   // Map to hold unique rules by ruleId, taking highest weight if duplicate occurs
   const ruleMap = new Map<string, ThreatIndicator>();
@@ -53,5 +63,18 @@ export function deduplicateIndicators(indicators: ThreatIndicator[]): ThreatIndi
     }
   }
 
-  return filtered;
+  const finalSum = filtered.reduce((acc, ind) => acc + ind.weight, 0);
+  const savings = Math.max(0, rawSum - finalSum);
+
+  return {
+    deduplicated: filtered,
+    savings,
+  };
+}
+
+/**
+ * Legacy wrapper for deduplication
+ */
+export function deduplicateIndicators(indicators: ThreatIndicator[]): ThreatIndicator[] {
+  return deduplicateIndicatorsWithSavings(indicators).deduplicated;
 }

@@ -7,7 +7,6 @@ const HOMOGLYPH_MAP: Record<string, string> = {
   'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x',
   'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O',
   'Р': 'P', 'С': 'C', 'Т': 'T', 'Х': 'X',
-  '0': 'o', '1': 'l', // contextual leetspeak handled specifically
 };
 
 // Zero-width & invisible character regex

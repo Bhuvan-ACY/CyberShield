@@ -1,14 +1,15 @@
-import { AppMetadataPayload } from '@/engine/types';
+import { AppMetadataPayload, QrPayload } from '@/engine/types';
 
 export interface SampleScenario {
   id: string;
   name: string;
-  category: 'message' | 'url' | 'app';
+  category: 'message' | 'url' | 'app' | 'qr';
   description: string;
   payload: {
     messageText?: string;
     url?: string;
     appMetadata?: AppMetadataPayload;
+    qrPayload?: QrPayload;
   };
 }
 
@@ -75,6 +76,32 @@ export const SAMPLE_SCENARIOS: SampleScenario[] = [
     payload: {
       messageText:
         'INR 650.00 debited from your A/C ending in 4321 on 21-OCT-26 at Supermarket Store. Clear balance: INR 18,340.00. If this transaction was not authorized by you, please SMS BLOCK to 567676.',
+    },
+  },
+  {
+    id: 'qr-quishing-lure',
+    name: 'QR Code Quishing Phishing Lure (Decoded URL)',
+    category: 'qr',
+    description: 'Decoded QR code pointing to a credential-harvesting lookalike portal.',
+    payload: {
+      qrPayload: {
+        rawContent: 'https://incometax-refund-verification.top/login?session=8931',
+        detectedType: 'url',
+        isUrl: true,
+      },
+    },
+  },
+  {
+    id: 'qr-upi-refund-scam',
+    name: 'Fake Refund UPI QR Code (Reverse Payment Trap)',
+    category: 'qr',
+    description: 'Fraudulent QR code pretending to send a refund but actually requesting a debit from the victim.',
+    payload: {
+      qrPayload: {
+        rawContent: 'upi://pay?pa=refund-desk@okaxis&pn=IncomeTaxRefund&am=4999&cu=INR',
+        detectedType: 'upi',
+        isUrl: false,
+      },
     },
   },
 ];

@@ -155,4 +155,66 @@ export const SCAM_SIMULATION_SCENARIOS: ScamScenario[] = [
     verdictExplanation:
       'This is a legitimate bank transaction notification. It contains no hyperlinks, no requests for OTP or passwords, and uses masked account numbers.',
   },
+  {
+    id: 'sim-quishing-parking-ticket',
+    title: 'Traffic Violation E-Challan with QR Code Phishing (Quishing)',
+    threatType: 'Phishing',
+    isScam: true,
+    messageCard: {
+      sender: '+91 91234 56789 (WhatsApp Business Impersonation)',
+      channel: 'WhatsApp',
+      timestamp: 'Yesterday, 4:15 PM',
+      body: 'E-Challan Notice: Your vehicle KA01MJ1234 was recorded speeding in Bengaluru. Fine of INR 1,000 is due today. Avoid court summons by scanning the attached QR code or visiting https://echallan-parivahan-settlement.top to clear penalty.',
+    },
+    hotspots: [
+      {
+        id: 'h1',
+        textExcerpt: 'https://echallan-parivahan-settlement.top',
+        title: 'Deceptive Lookalike Domain',
+        explanation: 'Official Parivahan services are hosted on ".gov.in" or ".nic.in" domains, never commercial TLDs like ".top" or ".xyz".',
+      },
+      {
+        id: 'h2',
+        textExcerpt: 'scanning the attached QR code',
+        title: 'QR Code Phishing (Quishing)',
+        explanation: 'Scammers embed links inside QR codes to bypass mobile email and SMS text scanners. Scanning the QR takes the user to a credential harvesting gateway.',
+      },
+      {
+        id: 'h3',
+        textExcerpt: 'Avoid court summons',
+        title: 'Legal Coercion Pressure',
+        explanation: 'Threatens immediate legal penalties to induce anxiety so victims pay without verifying the vehicle registration on the official Parivahan portal.',
+      },
+    ],
+    verdictExplanation:
+      'This is a Quishing (QR Phishing) campaign designed to harvest debit card numbers and net banking passwords via a lookalike Parivahan payment portal.',
+  },
+  {
+    id: 'sim-reverse-upi-qr',
+    title: 'OLX Buyer Fake Payment (Reverse UPI PIN Trap)',
+    threatType: 'Phishing',
+    isScam: true,
+    messageCard: {
+      sender: '+91 97654 32109 (Alleged Buyer)',
+      channel: 'WhatsApp',
+      timestamp: 'Today, 11:30 AM',
+      body: 'Sir, I have transferred Rs 8,500 advance for your sofa. To accept the payment into your bank account, please scan this attached QR code in PhonePe/GooglePay and enter your UPI PIN to approve receipt.',
+    },
+    hotspots: [
+      {
+        id: 'h1',
+        textExcerpt: 'enter your UPI PIN to approve receipt',
+        title: 'Critical UPI Rule Violation',
+        explanation: 'Entering your UPI PIN ALWAYS debits money from your account. Receiving money NEVER requires entering your UPI PIN or scanning a QR code.',
+      },
+      {
+        id: 'h2',
+        textExcerpt: 'scan this attached QR code in PhonePe/GooglePay',
+        title: 'Reverse Charge QR Trap',
+        explanation: 'The QR code encodes a payment request ("upi://pay?am=8500"). Scanning it will prompt your app to authorize a transfer OUT of your account.',
+      },
+    ],
+    verdictExplanation:
+      'This is a reverse charge UPI fraud. The victim is tricked into entering their secret PIN under the impression that they are accepting money.',
+  },
 ];
