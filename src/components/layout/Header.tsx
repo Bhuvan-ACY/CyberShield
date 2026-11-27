@@ -40,7 +40,6 @@ interface NavItem {
 
 export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<string>('');
 
@@ -63,28 +62,15 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
   ];
 
   const landingNavLinks: NavItem[] = [
-    { id: 'threats', href: '#threats', label: 'Threats', icon: ShieldAlert },
-    { id: 'phishing', href: '#phishing-analysis', label: 'Forensics', icon: Search },
-    { id: 'arrest', href: '#digital-arrest', label: 'Digital Arrest', icon: AlertOctagon },
-    { id: 'works', href: '#how-it-works', label: 'How It Works', icon: BookOpen },
-    { id: 'scoring', href: '#scoring', label: 'Scoring', icon: Award },
-    { id: 'safety-pub', href: '#safety', label: 'Safety', icon: LifeBuoy },
+    { id: 'hero', href: '#hero', label: 'Overview', icon: Shield },
+    { id: 'visible-threat', href: '#visible-threat', label: 'Threat Forensics', icon: Search },
+    { id: 'capabilities', href: '#capabilities', label: 'Capabilities', icon: ShieldAlert },
+    { id: 'evidence-pipeline', href: '#evidence-pipeline', label: 'Evidence Pipeline', icon: BookOpen },
+    { id: 'risk-assessment', href: '#risk-assessment', label: 'Risk Model', icon: Award },
+    { id: 'final-cta', href: '#final-cta', label: 'Get Started', icon: LifeBuoy },
   ];
 
   const currentNavLinks = isLanding ? landingNavLinks : appNavLinks;
-
-  // Track window scroll to apply refined sticky frosted blur & subtle elevation
-  useEffect(() => {
-    const handleScroll = () => {
-      const offset = window.scrollY;
-      setIsScrolled(offset > 12);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Landing page scroll spy to highlight the currently visible section
   useEffect(() => {
@@ -141,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
       if (item.to === '/app/analyze') {
         return (
           location.pathname === '/app/analyze' ||
-          location.pathname === '/app/analyze/results' ||
+          location.pathname.startsWith('/app/analyze/') ||
           location.pathname === '/app/results'
         );
       }
@@ -161,33 +147,35 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
         'sticky top-0 z-50 transition-all duration-300',
-        isScrolled
-          ? 'bg-canvas/92 dark:bg-canvas/90 backdrop-blur-xl border-b border-hairline shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5)]'
-          : 'bg-canvas/80 dark:bg-canvas/80 backdrop-blur-md border-b border-hairline shadow-none',
+        isLanding
+          ? 'bg-transparent shadow-none'
+          : 'bg-canvas dark:bg-black shadow-none',
         className
       )}
     >
       {/* =========================================================================
           EMERGENCY HELPLINE SAFETY BANNER (Indian Citizen Escalation)
-          High contrast pitch black (#0a0a0a) across both light & dark themes
+          Pure pitch black (#000000 / bg-black) for clean seamless blend
           ========================================================================= */}
-      <div
-        id="safety-banner"
-        className="bg-[#0a0a0a] text-white text-xs py-1.5 px-4 text-center hidden md:flex flex-wrap items-center justify-center gap-2 border-b border-[#282b3b]"
-      >
-        <AlertOctagon className="h-3.5 w-3.5 text-amber-400 shrink-0 animate-pulse" />
-        <span className="font-medium text-[11px] sm:text-xs text-neutral-300">
-          Facing an active digital arrest scam or urgent financial fraud? Dial National Helpline{' '}
-          <strong className="underline text-amber-300">1930</strong> immediately.
-        </span>
-        <a
-          href="tel:1930"
-          className="ml-1 sm:ml-2 inline-flex items-center gap-1 bg-amber-400 text-[#0a0a0a] px-2.5 py-0.5 rounded text-[11px] sm:text-xs font-bold hover:bg-amber-300 transition-colors shadow-none shrink-0"
+      {!isLanding && (
+        <div
+          id="safety-banner"
+          className="bg-black text-white text-xs py-1.5 px-4 text-center hidden md:flex flex-wrap items-center justify-center gap-2"
         >
-          <PhoneCall className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-          <span>Call 1930</span>
-        </a>
-      </div>
+          <AlertOctagon className="h-3.5 w-3.5 text-amber-400 shrink-0 animate-pulse" />
+          <span className="font-medium text-[11px] sm:text-xs text-neutral-300">
+            Facing an active digital arrest scam or urgent financial fraud? Dial National Helpline{' '}
+            <strong className="underline text-amber-300">1930</strong> immediately.
+          </span>
+          <a
+            href="tel:1930"
+            className="ml-1 sm:ml-2 inline-flex items-center gap-1 bg-amber-400 text-[#0a0a0a] px-2.5 py-0.5 rounded text-[11px] sm:text-xs font-bold hover:bg-amber-300 transition-colors shadow-none shrink-0"
+          >
+            <PhoneCall className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            <span>Call 1930</span>
+          </a>
+        </div>
+      )}
 
       {/* =========================================================================
           MAIN NAVIGATION BAR (Full Width to keep Logo in Left Corner)
@@ -219,8 +207,8 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
               const active = isItemActive(item);
               const isHovered = hoveredKey === item.id;
               const linkClasses = cn(
-                'relative px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt',
-                active ? 'text-ink-dark font-semibold' : 'text-ink-muted hover:text-ink-primary'
+                'relative px-3 py-1.5 text-xs font-medium transition-colors duration-150 inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt',
+                active ? 'text-ink-dark dark:text-ink-primary font-semibold' : 'text-ink-muted hover:text-ink-primary'
               );
 
               const content = (
@@ -229,7 +217,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
                   {isHovered && !shouldReduceMotion && (
                     <motion.div
                       layoutId="navbar-hover-pill"
-                      className="absolute inset-0 rounded-lg bg-surface-1/70 dark:bg-surface-1/50 -z-10"
+                      className="absolute inset-0 rounded-lg bg-surface-1/60 dark:bg-surface-1/40 -z-10"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
@@ -237,23 +225,13 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
                     />
                   )}
 
-                  {/* Active Indicator Background Pill */}
+                  {/* Active baseline accent bar */}
                   {active && (
-                    <>
-                      {!hoveredKey && !shouldReduceMotion && (
-                        <motion.div
-                          layoutId="navbar-active-pill"
-                          className="absolute inset-0 rounded-lg bg-surface-1/90 dark:bg-surface-1/70 border border-hairline/70 -z-10 shadow-xs"
-                          transition={{ type: 'spring', bounce: 0.15, duration: 0.3 }}
-                        />
-                      )}
-                      {/* Active baseline accent bar */}
-                      <motion.div
-                        layoutId="navbar-active-bar"
-                        className="absolute -bottom-1 left-3 right-3 h-0.5 rounded-full bg-ink-dark dark:bg-ink-primary"
-                        transition={{ type: 'spring', bounce: 0.2, duration: 0.3 }}
-                      />
-                    </>
+                    <motion.div
+                      layoutId="navbar-active-bar"
+                      className="absolute -bottom-1 left-2.5 right-2.5 h-0.5 rounded-full bg-ink-dark dark:bg-ink-primary"
+                      transition={{ type: 'spring', bounce: 0.2, duration: 0.3 }}
+                    />
                   )}
 
                   <span>{item.label}</span>
@@ -414,7 +392,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
             animate={{ opacity: 1, height: 'auto' }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden border-t border-hairline bg-canvas/98 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2 shadow-modal overflow-hidden"
+            className="lg:hidden border-t border-hairline bg-canvas dark:bg-black px-4 pt-3 pb-6 space-y-2 shadow-modal overflow-hidden"
           >
             {/* Authenticated user status row */}
             {user && (

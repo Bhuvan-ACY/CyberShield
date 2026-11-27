@@ -30,7 +30,7 @@ export const FindingsAccordion: React.FC<FindingsAccordionProps> = ({ findings }
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3.5">
       {findings.map((finding) => (
         <AccordionItem
           key={finding.ruleId}
@@ -47,7 +47,7 @@ export const FindingsAccordion: React.FC<FindingsAccordionProps> = ({ findings }
                     : 'text-amber-500'
                 }`}
               />
-              <span>{finding.title}</span>
+              <span className="leading-snug">{finding.title}</span>
             </div>
           }
           subtitle={<span className="code-chip">{finding.ruleId}</span>}
@@ -57,31 +57,31 @@ export const FindingsAccordion: React.FC<FindingsAccordionProps> = ({ findings }
             </Badge>
           }
         >
-          <div className="space-y-3">
+          <div className="space-y-4">
             {/* Matched Evidence quote */}
-            <div>
-              <span className="text-xs font-semibold text-ink-primary uppercase tracking-wider block mb-1">
+            <div className="space-y-1.5">
+              <span className="text-xs font-semibold text-ink-primary uppercase tracking-wider block">
                 Matched Evidence Excerpt
               </span>
-              <div className="bg-canvas border border-hairline rounded p-2.5 font-mono text-sm text-ink-dark overflow-x-auto select-all">
+              <div className="bg-canvas border border-hairline rounded-md p-3 font-mono text-xs sm:text-sm text-ink-dark overflow-x-auto select-all leading-relaxed">
                 "{finding.matchedEvidence}"
               </div>
             </div>
 
             {/* Explanation */}
-            <div>
-              <span className="text-xs font-semibold text-ink-primary uppercase tracking-wider block mb-0.5">
+            <div className="space-y-1.5">
+              <span className="text-xs font-semibold text-ink-primary uppercase tracking-wider block">
                 Threat Analysis
               </span>
-              <p className="text-sm text-ink-muted leading-relaxed">{finding.explanation}</p>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{finding.explanation}</p>
             </div>
 
             {/* Recommendation */}
-            <div className="bg-surface-1 border border-hairline rounded p-3">
-              <span className="text-xs font-bold text-ink-dark block mb-0.5">
+            <div className="bg-surface-1 border border-hairline rounded-lg p-3.5 space-y-1.5 leading-relaxed">
+              <span className="text-xs font-bold text-ink-dark block">
                 Recommended Action:
               </span>
-              <p className="text-sm text-ink-primary leading-relaxed">{finding.recommendation}</p>
+              <p className="text-xs sm:text-sm text-ink-primary leading-relaxed">{finding.recommendation}</p>
             </div>
           </div>
         </AccordionItem>

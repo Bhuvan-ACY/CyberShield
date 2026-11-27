@@ -20,18 +20,30 @@ export const ActionableChecklist: React.FC<ActionableChecklistProps> = ({ result
     }));
   };
 
+  const completedCount = Object.values(completedItems).filter(Boolean).length;
+  const totalCount = result.actionChecklist.length;
+  const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
   const handleCopySummary = async () => {
     const text = formatAssessmentPlainText(result);
     await copy(text);
   };
 
   return (
-    <div className="border border-hairline rounded-lg bg-canvas p-6 space-y-6 shadow-flat">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-surface-1">
-        <div>
-          <h3 className="font-bold text-base text-ink-primary">Incident Response Checklist</h3>
-          <p className="text-xs text-ink-muted">
-            Recommended defensive countermeasures based on detected threat indicators.
+    <div className="border border-hairline rounded-lg bg-canvas p-6 sm:p-7 space-y-6 shadow-flat">
+      {/* Header and Progress Indicator */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-hairline">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <h3 className="font-bold text-base sm:text-lg text-ink-primary">
+              Containment & Mitigation Tasks
+            </h3>
+            <span className="code-chip text-3xs font-mono">
+              {completedCount}/{totalCount} COMPLETED
+            </span>
+          </div>
+          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Execute these high-priority defensive countermeasures in sequence to neutralize immediate account risks.
           </p>
         </div>
 
@@ -39,66 +51,114 @@ export const ActionableChecklist: React.FC<ActionableChecklistProps> = ({ result
           variant="outline"
           size="sm"
           onClick={handleCopySummary}
-          className="shrink-0"
+          className="shrink-0 gap-2"
         >
           {isCopied ? (
             <>
               <Check className="h-3.5 w-3.5 text-emerald-600" />
-              Summary Copied
+              <span>Summary Copied</span>
             </>
           ) : (
             <>
               <Copy className="h-3.5 w-3.5" />
-              Copy Incident Summary
+              <span>Copy Incident Summary</span>
             </>
           )}
         </Button>
       </div>
 
+      {/* Progress Track Bar */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-2xs text-ink-muted font-medium">
+          <span>Task Progress</span>
+          <span>{progressPercent}% Complete</span>
+        </div>
+        <div className="w-full h-1.5 bg-surface-1 rounded-full overflow-hidden border border-hairline">
+          <div
+            className="h-full bg-emerald-600 transition-all duration-300"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+      </div>
+
       {/* Interactive Checkbox Items */}
-      <div className="space-y-3">
+      <div className="space-y-3.5 sm:space-y-4">
         {result.actionChecklist.map((step, idx) => {
           const isDone = !!completedItems[idx];
+          const colonIndex = step.indexOf(': ');
+          const hasPrefix = colonIndex > 0;
+          const prefix = hasPrefix ? step.slice(0, colonIndex) : null;
+          const body = hasPrefix ? step.slice(colonIndex + 2) : step;
+
           return (
             <div
               key={idx}
               onClick={() => toggleItem(idx)}
-              className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors select-none ${
+              role="checkbox"
+              aria-checked={isDone}
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                  e.preventDefault();
+                  toggleItem(idx);
+                }
+              }}
+              className={`flex items-start gap-3.5 p-4 sm:p-5 rounded-lg border cursor-pointer transition-all duration-150 select-none ${
                 isDone
-                  ? 'bg-surface-1/40 border-hairline text-ink-faint line-through'
-                  : 'bg-canvas border-hairline hover:bg-surface-1/30 text-ink-primary'
+                  ? 'bg-surface-1/40 border-hairline text-ink-faint'
+                  : 'bg-canvas border-hairline hover:bg-surface-1/30 text-ink-primary shadow-flat'
               }`}
             >
               <div
-                className={`h-4 w-4 rounded mt-0.5 flex items-center justify-center border transition-colors shrink-0 ${
+                className={`h-5 w-5 rounded mt-0.5 flex items-center justify-center border transition-colors shrink-0 ${
                   isDone
                     ? 'bg-ink-dark border-ink-dark text-canvas'
-                    : 'border-hairline bg-canvas'
+                    : 'border-hairline bg-canvas hover:border-ink-muted'
                 }`}
               >
-                {isDone && <Check className="h-3 w-3" />}
+                {isDone && <Check className="h-3.5 w-3.5" />}
               </div>
-              <span className="text-xs sm:text-sm leading-relaxed">{step}</span>
+
+              <div className="text-xs sm:text-sm leading-relaxed">
+                {prefix ? (
+                  <>
+                    <strong
+                      className={`font-semibold ${
+                        isDone ? 'text-ink-faint line-through' : 'text-ink-primary'
+                      }`}
+                    >
+                      {prefix}:
+                    </strong>{' '}
+                    <span className={isDone ? 'line-through text-ink-faint' : 'text-ink-muted'}>
+                      {body}
+                    </span>
+                  </>
+                ) : (
+                  <span className={isDone ? 'line-through text-ink-faint' : 'text-ink-primary'}>
+                    {step}
+                  </span>
+                )}
+              </div>
             </div>
           );
         })}
       </div>
 
       {/* Escalation Section */}
-      <div className="bg-surface-1/50 rounded-lg p-4 border border-hairline space-y-3">
-        <div className="flex items-center gap-2 text-ink-dark font-semibold text-xs tracking-wider uppercase">
-          <ShieldAlert className="h-4 w-4 text-error" />
-          Official Incident Escalation (India)
+      <div className="bg-surface-1/50 rounded-lg p-5 sm:p-6 border border-hairline space-y-3.5">
+        <div className="flex items-center gap-2 text-ink-dark font-semibold text-xs sm:text-sm tracking-wider uppercase">
+          <ShieldAlert className="h-4.5 w-4.5 text-error shrink-0" />
+          <span>Official Incident Escalation (India)</span>
         </div>
-        <p className="text-xs text-ink-muted leading-relaxed">
+        <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
           If you have transferred funds or shared banking OTPs, contact the National Cyber Crime Helpline immediately. Police can coordinate with banks to freeze recipient escrow wallets within the golden hour.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <a href="tel:1930">
-            <Button variant="danger" size="sm">
+            <Button variant="danger" size="sm" className="gap-2">
               <PhoneCall className="h-3.5 w-3.5" />
-              Call Helpline 1930
+              <span>Call Helpline 1930</span>
             </Button>
           </a>
           <a
@@ -106,9 +166,9 @@ export const ActionableChecklist: React.FC<ActionableChecklistProps> = ({ result
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" className="gap-2">
               <ExternalLink className="h-3.5 w-3.5" />
-              cybercrime.gov.in
+              <span>cybercrime.gov.in</span>
             </Button>
           </a>
           <a
@@ -116,9 +176,9 @@ export const ActionableChecklist: React.FC<ActionableChecklistProps> = ({ result
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" className="gap-2">
               <ExternalLink className="h-3.5 w-3.5" />
-              DoT Chakshu
+              <span>DoT Chakshu Portal</span>
             </Button>
           </a>
         </div>

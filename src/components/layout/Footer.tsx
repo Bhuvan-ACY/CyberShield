@@ -1,27 +1,42 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, ExternalLink, Lock } from 'lucide-react';
+import { Shield, ExternalLink } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-export const Footer: React.FC = () => {
+export interface FooterProps {
+  variant?: 'app' | 'landing';
+  className?: string;
+}
+
+export const Footer: React.FC<FooterProps> = ({ variant = 'app', className }) => {
+  const isLanding = variant === 'landing';
+
   return (
-    <footer className="border-t border-hairline bg-canvas mt-16 text-sm text-ink-muted">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Col 1: Brand & Philosophy */}
-          <div className="md:col-span-1 space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="h-7 w-7 rounded bg-ink-dark text-canvas flex items-center justify-center">
-                <Shield className="h-4 w-4" />
+    <footer
+      className={cn(
+        'border-t text-sm text-ink-muted transition-colors',
+        isLanding
+          ? 'border-neutral-800/80 bg-transparent mt-0'
+          : 'border-hairline bg-canvas mt-16',
+        className
+      )}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-center">
+          {/* Col 1: Brand Logo */}
+          <div className="md:col-span-1 flex items-center justify-start">
+            <Link
+              to="/app"
+              className="flex items-center gap-3.5 group select-none shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+              aria-label="CyberShield Home"
+            >
+              <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-surface-1 border border-hairline flex items-center justify-center text-ink-dark group-hover:border-ink-muted/50 transition-all duration-300 shadow-sm shrink-0">
+                <Shield className="h-6 w-6 sm:h-6.5 sm:w-6.5 transition-transform duration-300 group-hover:scale-105" />
               </div>
-              <span className="font-bold text-base text-ink-dark">CyberShield</span>
-            </div>
-            <p className="text-sm leading-relaxed text-ink-muted">
-              Citizen Threat Triage & Incident Escalation Engine. Built on transparent, explainable client-side heuristics.
-            </p>
-            <div className="flex items-center gap-1.5 text-xs text-ink-secondary">
-              <Lock className="h-3.5 w-3.5 text-emerald-600" />
-              <span>Zero data persistence. 100% in-memory processing.</span>
-            </div>
+              <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-ink-dark whitespace-nowrap">
+                CyberShield
+              </span>
+            </Link>
           </div>
 
           {/* Col 2: Platform Navigation */}
@@ -121,16 +136,6 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
             </ul>
-          </div>
-        </div>
-
-        {/* Legal Disclaimer */}
-        <div className="pt-6 border-t border-hairline flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ink-secondary">
-          <p>
-            <strong>Disclaimer:</strong> CyberShield is an educational, heuristic threat triage engine. It does not ping external servers or decompile APKs. It is not an official government portal. In active emergencies, report to official law enforcement via 1930.
-          </p>
-          <div className="shrink-0">
-            &copy; {new Date().getFullYear()} CyberShield Enhanced MVP. All rights reserved.
           </div>
         </div>
       </div>

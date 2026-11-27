@@ -1,235 +1,150 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import {
-  Shield,
-  PhoneCall,
-  ArrowRight,
-  Lock,
-  Sparkles,
-  ExternalLink,
-  ChevronDown,
-} from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import React, { useEffect, useState, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenisScroll } from '@/hooks/useLenisScroll';
-
-// Scroll-Driven Storytelling Section Components
-import { HeroVisual } from '../components/HeroVisual';
-import { ThreatLandscapeStory } from '../components/ThreatLandscapeStory';
-import { PhishingInspectorStory } from '../components/PhishingInspectorStory';
-import { DigitalArrestStory } from '../components/DigitalArrestStory';
-import { WorkflowPipelineStory } from '../components/WorkflowPipelineStory';
-import { ExplainableResultStory } from '../components/ExplainableResultStory';
-import { SafetyActionsStory } from '../components/SafetyActionsStory';
-import { EducationStory } from '../components/EducationStory';
-
 import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+
+// 6 Dedicated Storytelling Sections
+import { CyberBackground } from '../components/CyberBackground';
+import { CyberShieldHero } from '../components/CyberShieldHero';
+import { BeyondVisibleThreatSection } from '../components/BeyondVisibleThreatSection';
+import { DetectionCapabilitiesSection } from '../components/DetectionCapabilitiesSection';
+import { ThreatEvidenceWorkflowSection } from '../components/ThreatEvidenceWorkflowSection';
+import { RiskAssessmentSection } from '../components/RiskAssessmentSection';
+import { FinalCTASection } from '../components/FinalCTASection';
+import { ScrollProgressIndicator } from '../components/ScrollProgressIndicator';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const LandingPage: React.FC = () => {
-  // Initialize smooth momentum scrolling integrated with GSAP ScrollTrigger
+  // 1. Initialize Lenis smooth momentum scrolling integrated with GSAP ScrollTrigger
   useLenisScroll();
 
+  const [currentSection, setCurrentSection] = useState<number>(1);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    // Respect reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const ctx = gsap.context(() => {
+      // Global Page Scroll Progress for Three.js camera & indicator
+      ScrollTrigger.create({
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: (self) => {
+          setScrollProgress(self.progress);
+        },
+      });
+
+      // Section-level tracking for 01-06 indicators
+      const sectionIds = [
+        'hero',
+        'visible-threat',
+        'capabilities',
+        'evidence-pipeline',
+        'risk-assessment',
+        'final-cta',
+      ];
+
+      sectionIds.forEach((id, index) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top center',
+          end: 'bottom center',
+          onEnter: () => setCurrentSection(index + 1),
+          onEnterBack: () => setCurrentSection(index + 1),
+        });
+
+        // Entrance stagger animations for section content (if not reduced motion)
+        if (!prefersReducedMotion && index > 0) {
+          gsap.fromTo(
+            el.querySelectorAll('h2, h3, p'),
+            { opacity: 0, y: 25 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              stagger: 0.08,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 75%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+        }
+      });
+    }, containerRef);
+
+    return () => {
+      ctx.revert(); // Complete GSAP cleanup to avoid memory leaks & duplicate triggers
+    };
+  }, []);
+
   return (
-    <div className="min-h-screen bg-canvas text-ink-primary font-sans antialiased selection:bg-surface-1">
-      {/* Redesigned Animated Navigation Header */}
+    <div
+      ref={containerRef}
+      className="min-h-screen bg-black text-neutral-100 font-sans antialiased selection:bg-white/20 selection:text-white relative overflow-x-hidden"
+    >
+      {/* 3D WebGL / CSS Hybrid Cyber Particle & Network Atmospheric Background */}
+      <CyberBackground scrollProgress={scrollProgress} />
+
+      {/* Floating Section Progress Indicator (01 / 06) */}
+      <ScrollProgressIndicator
+        currentSection={currentSection}
+        totalSections={6}
+        progressPercent={scrollProgress * 100}
+      />
+
+      {/* Sticky Frosted Header / Navigation Bar */}
       <Header variant="landing" />
 
-      {/* =========================================================================
-          SECTION 1 — HERO: INTRODUCING CYBERSHIELD
-          ========================================================================= */}
-      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-hairline bg-gradient-to-b from-canvas via-canvas to-surface-1/30">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-1 border border-hairline text-xs font-semibold text-ink-primary shadow-flat max-w-full">
-            <div className="flex items-center gap-1.5">
-              <Shield className="h-4 w-4 text-ink-dark" />
-              <span>CITIZEN CYBERSECURITY PLATFORM</span>
-            </div>
-            <span className="hidden sm:inline text-ink-faint">|</span>
-            <span className="text-emerald-700 dark:text-emerald-400 font-medium">100% Client-Side In-Memory Engine</span>
-          </div>
+      {/* Main Scroll Storytelling Flow (6 Sequential Chapters) */}
+      <main className="relative z-10 space-y-0">
+        {/* SECTION 01 — CYBERSHIELD HERO */}
+        <div id="overview">
+          <CyberShieldHero />
+        </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-ink-dark leading-tight max-w-4xl mx-auto">
-            Recognize Digital Threats. <br className="hidden sm:inline" />
-            Respond with Confidence.
-          </h1>
+        {/* SECTION 02 — BEYOND THE VISIBLE THREAT */}
+        <div id="threats">
+          <BeyondVisibleThreatSection />
+        </div>
 
-          <p className="text-base sm:text-lg md:text-xl text-ink-muted leading-relaxed max-w-3xl mx-auto">
-            CyberShield helps citizens evaluate suspicious messages, deceptive links, digital arrest scam tactics, and risky application permissions through explainable, rule-based analysis.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link to="/signup">
-              <Button variant="primary" size="lg" className="text-base font-semibold px-6 shadow-sm">
-                Get Started
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Button>
-            </Link>
-            <a href="#threats">
-              <Button variant="outline" size="lg" className="text-base font-semibold px-6">
-                Explore Story Below
-                <ChevronDown className="h-4 w-4 ml-2" />
-              </Button>
-            </a>
-          </div>
-
-          {/* Forensic Triage Interactive HUD Mockup */}
-          <HeroVisual />
-
-          {/* Heuristic Advisory Disclaimer */}
-          <div className="pt-4 max-w-2xl mx-auto">
-            <p className="text-xs text-ink-secondary bg-surface-1/70 border border-hairline rounded-lg py-2.5 px-4 leading-normal">
-              <strong>Advisory Notice:</strong> CyberShield provides heuristic analysis and educational guidance based on known threat patterns. It is an advisory tool and does not guarantee complete security or replace official law enforcement intervention.
-            </p>
+        {/* SECTION 03 — ONE PLATFORM. MULTIPLE LAYERS OF DEFENSE */}
+        <div id="phishing-analysis">
+          <div id="digital-arrest">
+            <DetectionCapabilitiesSection />
           </div>
         </div>
-      </section>
 
-      {/* =========================================================================
-          SECTION 2 — UNDERSTANDING THE DIGITAL THREAT LANDSCAPE
-          ========================================================================= */}
-      <ThreatLandscapeStory />
-
-      {/* =========================================================================
-          SECTION 3 — PHISHING AND SUSPICIOUS MESSAGE ANALYSIS
-          ========================================================================= */}
-      <PhishingInspectorStory />
-
-      {/* =========================================================================
-          SECTION 4 — DIGITAL ARREST SCAMS AND COERCIVE TACTICS
-          ========================================================================= */}
-      <DigitalArrestStory />
-
-      {/* =========================================================================
-          SECTION 5 — HOW CYBERSHIELD ANALYZES A THREAT (THE 5-STAGE PIPELINE)
-          ========================================================================= */}
-      <WorkflowPipelineStory />
-
-      {/* =========================================================================
-          SECTION 6 — EXPLAINABLE RISK ASSESSMENT
-          ========================================================================= */}
-      <ExplainableResultStory />
-
-      {/* =========================================================================
-          SECTION 7 — FROM THREAT DETECTION TO SAFER ACTIONS
-          ========================================================================= */}
-      <SafetyActionsStory />
-
-      {/* =========================================================================
-          SECTION 8 — CYBERSECURITY AWARENESS AND TRAINING
-          ========================================================================= */}
-      <EducationStory />
-
-      {/* =========================================================================
-          SECTION 9 — FINAL CALL TO ACTION
-          ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-gradient-to-b from-canvas to-surface-1/50 border-b border-hairline text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink-dark text-canvas text-xs font-semibold shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-            <span>PROTECT YOUR DIGITAL LIFE</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink-dark leading-tight">
-            Take the First Step Toward Safer Digital Decisions.
-          </h2>
-
-          <p className="text-base sm:text-lg text-ink-muted max-w-2xl mx-auto leading-relaxed">
-            Create an account or sign in to triage suspicious communications, master defensive awareness, and access emergency response playbooks.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <Link to="/signup">
-              <Button variant="primary" size="lg" className="text-base font-semibold px-8 shadow-sm">
-                Get Started
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Button>
-            </Link>
-            <Link to="/login">
-              <Button variant="outline" size="lg" className="text-base font-semibold px-8">
-                Sign In
-              </Button>
-            </Link>
-          </div>
+        {/* SECTION 04 — EVERY THREAT HAS EVIDENCE (WORKFLOW) */}
+        <div id="how-it-works">
+          <ThreatEvidenceWorkflowSection />
         </div>
-      </section>
 
-      {/* =========================================================================
-          SECTION 10 — PUBLIC FOOTER
-          ========================================================================= */}
-      <footer className="bg-canvas border-t border-hairline py-12 text-sm text-ink-muted">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            {/* Brand */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="h-7 w-7 rounded bg-ink-dark text-canvas flex items-center justify-center">
-                  <Shield className="h-4 w-4" />
-                </div>
-                <span className="font-bold text-base text-ink-dark">CyberShield</span>
-              </div>
-              <p className="text-sm leading-relaxed text-ink-muted">
-                Citizen Threat Triage & Incident Escalation Engine. Built on transparent, explainable client-side heuristics.
-              </p>
-              <div className="flex items-center gap-1.5 text-xs text-ink-secondary">
-                <Lock className="h-3.5 w-3.5 text-emerald-600" />
-                <span>Zero data persistence. 100% in-memory processing.</span>
-              </div>
-            </div>
-
-            {/* Platform Links */}
-            <div className="space-y-2">
-              <h4 className="font-semibold text-ink-primary text-xs uppercase tracking-wider">Features</h4>
-              <ul className="space-y-1.5 text-sm">
-                <li><a href="#threats" className="hover:text-ink-dark">Threat Categories</a></li>
-                <li><a href="#phishing-analysis" className="hover:text-ink-dark">Message Forensics</a></li>
-                <li><a href="#digital-arrest" className="hover:text-ink-dark">Digital Arrest Guidance</a></li>
-                <li><a href="#how-it-works" className="hover:text-ink-dark">5-Stage Analysis Pipeline</a></li>
-                <li><a href="#scoring" className="hover:text-ink-dark">Deterministic Scoring</a></li>
-              </ul>
-            </div>
-
-            {/* Official Indian Resources */}
-            <div className="space-y-2">
-              <h4 className="font-semibold text-ink-primary text-xs uppercase tracking-wider">Emergency Resources</h4>
-              <ul className="space-y-1.5 text-sm">
-                <li>
-                  <a href="tel:1930" className="text-error font-semibold hover:underline inline-flex items-center gap-1">
-                    <PhoneCall className="h-3 w-3" /> Dial 1930 Helpline
-                  </a>
-                </li>
-                <li>
-                  <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-cobalt inline-flex items-center gap-1">
-                    cybercrime.gov.in <ExternalLink className="h-3 w-3" />
-                  </a>
-                </li>
-                <li>
-                  <a href="https://sancharsaathi.gov.in" target="_blank" rel="noopener noreferrer" className="hover:text-cobalt inline-flex items-center gap-1">
-                    Chakshu Sanchar Saathi <ExternalLink className="h-3 w-3" />
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Account & Info */}
-            <div className="space-y-2">
-              <h4 className="font-semibold text-ink-primary text-xs uppercase tracking-wider">Get Started</h4>
-              <ul className="space-y-1.5 text-sm">
-                <li><Link to="/login" className="hover:text-ink-dark">Citizen Login</Link></li>
-                <li><Link to="/signup" className="hover:text-ink-dark">Create Account</Link></li>
-                <li><a href="#safety" className="hover:text-ink-dark">Safety Protocol</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-hairline flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-ink-secondary">
-            <p>
-              <strong>Disclaimer:</strong> CyberShield is an educational, heuristic threat triage engine. It does not ping external servers or decompile APKs. It is not an official government portal. In active emergencies, report immediately to official law enforcement via 1930.
-            </p>
-            <div className="shrink-0">
-              &copy; {new Date().getFullYear()} CyberShield Enhanced MVP. All rights reserved.
-            </div>
-          </div>
+        {/* SECTION 05 — UNDERSTAND THE RISK. TAKE ACTION */}
+        <div id="scoring">
+          <RiskAssessmentSection />
         </div>
-      </footer>
+
+        {/* SECTION 06 — YOUR DIGITAL SAFETY STARTS HERE */}
+        <div id="safety">
+          <FinalCTASection />
+        </div>
+      </main>
+
+      {/* Minimal Unified Public Footer with Authentic Brand Lockup */}
+      <div className="relative z-10">
+        <Footer variant="landing" />
+      </div>
     </div>
   );
 };

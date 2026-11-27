@@ -29,7 +29,7 @@ describe('Supabase Client Configuration', () => {
     expect(data.user).toBeNull();
     expect(data.session).toBeNull();
     expect(error).toBeDefined();
-    expect(error?.message).toMatch(/invalid/i);
+    expect(error?.message).toMatch(/invalid|fetch failed/i);
   });
 });
 

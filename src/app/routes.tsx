@@ -37,6 +37,9 @@ const AnalyzePage = React.lazy(() =>
 const ResultsPage = React.lazy(() =>
   import('@/features/analysis/pages/ResultsPage').then((m) => ({ default: m.ResultsPage }))
 );
+const IncidentChecklistPage = React.lazy(() =>
+  import('@/features/analysis/pages/IncidentChecklistPage').then((m) => ({ default: m.IncidentChecklistPage }))
+);
 const AwarenessPage = React.lazy(() =>
   import('@/features/awareness/pages/AwarenessPage').then((m) => ({ default: m.AwarenessPage }))
 );
@@ -103,6 +106,8 @@ export const AppRoutes: React.FC = () => {
               <Route index element={<HomePage />} />
               <Route path="analyze" element={<AnalyzePage />} />
               <Route path="analyze/results" element={<ResultsPage />} />
+              <Route path="analyze/checklist" element={<IncidentChecklistPage />} />
+              <Route path="checklist" element={<Navigate to="/app/analyze/checklist" replace />} />
               <Route path="results" element={<Navigate to="/app/analyze/results" replace />} />
               <Route path="awareness" element={<AwarenessPage />} />
               <Route path="safety-guide" element={<SafetyGuidePage />} />
@@ -116,6 +121,8 @@ export const AppRoutes: React.FC = () => {
           {/* 5. Backwards Compatibility: Redirect root-level paths to /app/* */}
           <Route path="analyze" element={<Navigate to="/app/analyze" replace />} />
           <Route path="analyze/results" element={<Navigate to="/app/analyze/results" replace />} />
+          <Route path="analyze/checklist" element={<Navigate to="/app/analyze/checklist" replace />} />
+          <Route path="checklist" element={<Navigate to="/app/analyze/checklist" replace />} />
           <Route path="results" element={<Navigate to="/app/analyze/results" replace />} />
           <Route path="awareness" element={<Navigate to="/app/awareness" replace />} />
           <Route path="safety-guide" element={<Navigate to="/app/safety-guide" replace />} />

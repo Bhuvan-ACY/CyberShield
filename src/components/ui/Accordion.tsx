@@ -26,12 +26,12 @@ export const AccordionItem: React.FC<AccordionItemProps> = ({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        className="w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-surface-1/50 transition-colors focus:outline-none focus:bg-surface-1/70"
+        className="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-surface-1/50 transition-colors focus:outline-none focus:bg-surface-1/70"
       >
         <div className="flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 pr-2">
           <div>
-            <div className="font-semibold text-sm text-ink-primary">{title}</div>
-            {subtitle && <div className="text-xs text-ink-muted mt-0.5">{subtitle}</div>}
+            <div className="font-semibold text-sm sm:text-base text-ink-primary leading-snug">{title}</div>
+            {subtitle && <div className="text-xs text-ink-muted mt-1 leading-normal">{subtitle}</div>}
           </div>
           {badge && <div className="shrink-0">{badge}</div>}
         </div>
@@ -44,7 +44,7 @@ export const AccordionItem: React.FC<AccordionItemProps> = ({
       </button>
 
       {isOpen && (
-        <div className="px-4 py-3.5 border-t border-hairline text-sm text-ink-muted leading-relaxed bg-surface-1/20">
+        <div className="px-5 py-4 border-t border-hairline text-sm text-ink-muted leading-relaxed bg-surface-1/20">
           {children}
         </div>
       )}
