@@ -15,6 +15,7 @@ import {
   Link as LinkIcon,
   Smartphone,
   Shield,
+  ShieldCheck,
   Sparkles,
   Lock,
   QrCode,
@@ -242,18 +243,34 @@ export const AnalysisForm: React.FC = () => {
               <label htmlFor="message-input" className="text-sm font-semibold text-ink-primary uppercase tracking-wider">
                 Paste SMS, WhatsApp, or Email Text
               </label>
-              <span className={`text-xs font-mono ${messageText.length > 5000 ? 'text-error font-bold' : 'text-ink-secondary'}`}>
-                {messageText.length} / 5,000 characters
-              </span>
+              <div className="flex items-center gap-3">
+                {messageText.trim().length > 0 && messageText.length <= 5000 && (
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-mono border border-hairline bg-surface-1 text-emerald-400">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    <span>Input Validated</span>
+                  </div>
+                )}
+                <span className={`text-xs font-mono ${messageText.length > 5000 ? 'text-error font-bold' : 'text-ink-secondary'}`}>
+                  {messageText.length} / 5,000 characters
+                </span>
+              </div>
             </div>
 
-            <Textarea
-              id="message-input"
-              value={messageText}
-              onChange={(e) => setMessageText(e.target.value)}
-              placeholder="Paste suspected phishing message, digital arrest summons, or prize notification here... (e.g. 'URGENT: Your bank account will be blocked today...')"
-              className="font-sans text-base"
-            />
+            <div className="relative">
+              <Textarea
+                id="message-input"
+                value={messageText}
+                onChange={(e) => setMessageText(e.target.value)}
+                className="font-sans text-base min-h-[140px]"
+                aria-label="Input validation"
+              />
+              {!messageText && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3 text-ink-muted select-none">
+                  <ShieldCheck className="h-6 w-6 text-emerald-400 shrink-0" />
+                  <span className="text-lg font-medium text-ink-muted tracking-wide">Input validation</span>
+                </div>
+              )}
+            </div>
 
             <div className="flex items-center gap-2 text-sm text-ink-secondary">
               <Lock className="h-4 w-4 text-emerald-600 shrink-0" />
