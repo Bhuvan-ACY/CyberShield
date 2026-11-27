@@ -13,7 +13,7 @@
       (function() {
         try {
           var stored = localStorage.getItem('cybershield-theme');
-          var isDark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var isDark = stored !== 'light';
           if (isDark) {
             document.documentElement.classList.add('dark');
             document.documentElement.style.colorScheme = 'dark';
@@ -25,7 +25,7 @@
       })();
     </script>
   </head>
-  <body class="bg-canvas text-ink-primary font-sans antialiased selection:bg-surface-1 selection:text-ink-dark">
+  <body class="bg-black text-neutral-100 font-sans antialiased selection:bg-white/20 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

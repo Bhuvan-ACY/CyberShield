@@ -146,21 +146,17 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        'sticky top-0 z-50 transition-all duration-300',
-        isLanding
-          ? 'bg-transparent shadow-none'
-          : 'bg-canvas dark:bg-black shadow-none',
+        'sticky top-0 z-50 transition-all duration-300 bg-transparent shadow-none',
         className
       )}
     >
       {/* =========================================================================
           EMERGENCY HELPLINE SAFETY BANNER (Indian Citizen Escalation)
-          Pure pitch black (#000000 / bg-black) for clean seamless blend
           ========================================================================= */}
       {!isLanding && (
         <div
           id="safety-banner"
-          className="bg-black text-white text-xs py-1.5 px-4 text-center hidden md:flex flex-wrap items-center justify-center gap-2"
+          className="bg-neutral-950/80 border-b border-neutral-800/80 text-white text-xs py-1.5 px-4 text-center hidden md:flex flex-wrap items-center justify-center gap-2"
         >
           <AlertOctagon className="h-3.5 w-3.5 text-amber-400 shrink-0 animate-pulse" />
           <span className="font-medium text-[11px] sm:text-xs text-neutral-300">

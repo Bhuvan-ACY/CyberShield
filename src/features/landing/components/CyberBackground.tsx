@@ -5,12 +5,31 @@ interface CyberBackgroundProps {
   scrollProgress?: number;
 }
 
-export const CyberBackground: React.FC<CyberBackgroundProps> = ({ scrollProgress = 0 }) => {
+export const CyberBackground: React.FC<CyberBackgroundProps> = ({ scrollProgress }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const scrollRef = useRef(scrollProgress);
+  const scrollRef = useRef(scrollProgress ?? 0);
 
   useEffect(() => {
-    scrollRef.current = scrollProgress;
+    if (scrollProgress !== undefined) {
+      scrollRef.current = scrollProgress;
+    }
+  }, [scrollProgress]);
+
+  // If scrollProgress prop is not explicitly provided, track window scroll automatically
+  useEffect(() => {
+    if (scrollProgress === undefined) {
+      const handleScroll = () => {
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = totalHeight > 0 ? window.scrollY / totalHeight : 0;
+        scrollRef.current = progress;
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+      return () => {
+        window.removeEventListener('scroll', handleScroll);
+      };
+    }
   }, [scrollProgress]);
 
   useEffect(() => {
