@@ -67,13 +67,13 @@ export const CyberShieldHero: React.FC = () => {
 
           {/* Right Column: Explanatory Context & Verifiable Information Metrics */}
           <div className="lg:col-span-5 space-y-4 sm:space-y-6 lg:pt-2 w-full max-w-full">
-            <div className="p-4 sm:p-6 rounded-2xl bg-neutral-950/80 border border-neutral-800/90 space-y-3 sm:space-y-4 shadow-xl overflow-hidden">
-              <div className="flex items-center gap-2 text-xs font-mono text-neutral-300 uppercase tracking-wider flex-wrap">
+            <div className="p-4 sm:p-5 rounded-2xl bg-neutral-950/80 border border-neutral-800/90 space-y-2.5 sm:space-y-3 shadow-xl overflow-hidden">
+              <div className="flex items-center gap-2 text-2xs sm:text-xs font-mono text-neutral-300 uppercase tracking-wider flex-wrap">
                 <Zap className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                 <span className="break-words">Deterministic Threat Triage</span>
               </div>
-              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed break-words">
-                Cyber threats are becoming increasingly deceptive. CyberShield helps users examine suspicious messages, fraudulent URLs, digital-arrest scams, malicious applications, and potential malware through explainable security analysis and actionable recommendations.
+              <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed sm:leading-[1.65] tracking-normal break-words">
+                Evaluate suspicious messages, fraudulent links, digital-arrest scams, and untrusted mobile apps with instant, explainable threat scoring and actionable defense guidance.
               </p>
             </div>
 
