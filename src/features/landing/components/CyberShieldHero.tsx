@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, ArrowRight, ChevronDown, Lock, Zap, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { LetterGlitch } from '@/components/ui/LetterGlitch';
 
 export const CyberShieldHero: React.FC = () => {
   return (
@@ -9,8 +10,23 @@ export const CyberShieldHero: React.FC = () => {
       id="hero"
       className="relative min-h-[92vh] flex flex-col justify-between pt-10 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20 overflow-hidden"
     >
+      {/* Interactive Cyber Heuristic Letter Glitch Canvas */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-35">
+        <LetterGlitch
+          glitchColors={['#ffffff', '#34d399', '#38bdf8']}
+          glitchAmount={0.35}
+          speed={0.7}
+          flow={0.4}
+          centerFade={0.5}
+          edgeFade={0.25}
+          baseOpacity={0.1}
+          spacing={0.55}
+          clickEffect="tear"
+        />
+      </div>
+
       {/* Upper Content Grid (2 Columns: Brand Message Left + Description & Metrics Right) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         {/* Top Tagline Badge */}
         <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-neutral-900/90 border border-neutral-700/80 text-xs font-semibold text-neutral-300 mb-6 sm:mb-8 shadow-none max-w-full">
           <Shield className="h-3.5 w-3.5 text-neutral-300 shrink-0" />
@@ -114,7 +130,7 @@ export const CyberShieldHero: React.FC = () => {
       </div>
 
       {/* Lower Hero Transition: Horizon Curved Ambient Arc & Security Identity Tags */}
-      <div className="relative mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-neutral-800/80 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative z-10 mt-10 sm:mt-14 pt-6 sm:pt-8 border-t border-neutral-800/80 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {/* Subtle Horizontal Identity Labels inspired by reference */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-neutral-400">
           <div className="flex items-center gap-2">

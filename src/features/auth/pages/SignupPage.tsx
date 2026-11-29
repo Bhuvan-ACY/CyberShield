@@ -7,6 +7,7 @@ import { Alert } from '@/components/ui/Alert';
 import { useAuth } from '../context/AuthContext';
 import { ThemeToggle } from '@/features/theme';
 import { CyberBackground } from '@/features/landing/components/CyberBackground';
+import { LetterGlitch } from '@/components/ui/LetterGlitch';
 import { useLenisScroll } from '@/hooks/useLenisScroll';
 
 export const SignupPage: React.FC = () => {
@@ -92,6 +93,20 @@ export const SignupPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 bg-black text-neutral-100 relative overflow-hidden">
       <CyberBackground />
+      {/* Cyber Heuristic Letter Glitch Ambient Canvas */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-30">
+        <LetterGlitch
+          glitchColors={['#ffffff', '#34d399', '#38bdf8']}
+          glitchAmount={0.3}
+          speed={0.6}
+          flow={0.4}
+          centerFade={0.85}
+          edgeFade={0.3}
+          baseOpacity={0.1}
+          spacing={0.55}
+          clickEffect="tear"
+        />
+      </div>
       <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="mb-6 flex items-center justify-between">
           <Link

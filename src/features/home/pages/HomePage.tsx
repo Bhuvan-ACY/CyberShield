@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAnalysis } from '@/features/analysis/context/AnalysisContext';
+import { useTheme } from '@/features/theme';
 import { Button } from '@/components/ui/Button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import { LetterGlitch } from '@/components/ui/LetterGlitch';
 import {
   Shield,
   ArrowRight,
@@ -17,6 +19,8 @@ import {
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const { analyze } = useAnalysis();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [quickInput, setQuickInput] = useState('');
 
   const handleQuickAnalyze = (e: React.FormEvent) => {
@@ -70,59 +74,77 @@ export const HomePage: React.FC = () => {
   return (
     <div className="space-y-16 py-4">
       {/* Hero Section */}
-      <section className="text-center max-w-3xl mx-auto space-y-6 pt-4 sm:pt-8">
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-1 border border-hairline text-xs font-semibold text-ink-primary shadow-flat max-w-full">
-          <div className="flex items-center gap-1.5">
-            <Shield className="h-3.5 w-3.5 text-ink-dark" />
-            <span>CYBERSHIELD ENHANCED MVP</span>
-          </div>
-          <span className="hidden sm:inline text-ink-faint">|</span>
-          <span className="text-emerald-700 dark:text-emerald-400 font-medium">100% Client-Side In-Memory Engine</span>
+      <section className="text-center max-w-3xl mx-auto space-y-6 pt-6 pb-6 px-4 sm:pt-10 sm:pb-8 sm:px-8 relative rounded-3xl overflow-hidden border border-hairline/80 bg-surface-1/30 backdrop-blur-sm">
+        {/* Subtle Cyber Matrix Letter Glitch Canvas */}
+        <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-25">
+          <LetterGlitch
+            glitchColors={isDark ? ['#ffffff', '#34d399', '#38bdf8'] : ['#0284c7', '#059669', '#18181b']}
+            lightMode={!isDark}
+            glitchAmount={0.25}
+            speed={0.6}
+            flow={0.35}
+            centerFade={0.65}
+            edgeFade={0.25}
+            baseOpacity={isDark ? 0.08 : 0.06}
+            spacing={0.6}
+            clickEffect="tear"
+          />
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-ink-dark leading-tight">
-          Citizen Threat Triage & Incident Escalation Engine
-        </h1>
-
-        <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto">
-          Instant, explainable heuristic detection of phishing messages, digital arrest extortion summons, malicious URLs, and high-hazard mobile app permissions.
-        </p>
-
-        {/* Quick Triage Bar */}
-        <form onSubmit={handleQuickAnalyze} className="max-w-xl mx-auto pt-2">
-          <div className="flex flex-col sm:flex-row gap-2 border border-hairline rounded-lg p-2.5 bg-canvas shadow-flat hover:shadow-halo transition-shadow">
-            <input
-              type="text"
-              value={quickInput}
-              onChange={(e) => setQuickInput(e.target.value)}
-              placeholder="Paste suspicious SMS, link, or extortion threat..."
-              className="flex-1 px-3 py-2.5 text-base text-ink-primary bg-transparent focus:outline-none placeholder:text-ink-faint"
-            />
-            <Button type="submit" variant="primary" size="md" className="shrink-0 text-sm font-semibold min-h-[44px]">
-              <Search className="h-4 w-4" />
-              Triage Now
-            </Button>
+        <div className="relative z-10 space-y-6">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-1 border border-hairline text-xs font-semibold text-ink-primary shadow-flat max-w-full">
+            <div className="flex items-center gap-1.5">
+              <Shield className="h-3.5 w-3.5 text-ink-dark" />
+              <span>CYBERSHIELD ENHANCED MVP</span>
+            </div>
+            <span className="hidden sm:inline text-ink-faint">|</span>
+            <span className="text-emerald-700 dark:text-emerald-400 font-medium">100% Client-Side In-Memory Engine</span>
           </div>
-        </form>
 
-        {/* Direct Action Links */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-          <Link to="/app/analyze" className="w-full sm:w-auto">
-            <Button variant="outline" size="md" className="w-full sm:w-auto text-sm min-h-[44px]">
-              Advanced Multi-Tab Analyzer
-            </Button>
-          </Link>
-          <Link to="/app/training" className="w-full sm:w-auto">
-            <Button variant="outline" size="md" className="w-full sm:w-auto text-sm min-h-[44px]">
-              Practice Scam Simulator
-            </Button>
-          </Link>
-          <Link to="/app/safety-guide" className="w-full sm:w-auto">
-            <Button variant="secondary" size="md" className="w-full sm:w-auto text-error font-semibold text-sm min-h-[44px]">
-              <PhoneCall className="h-4 w-4" />
-              1930 Emergency Guide
-            </Button>
-          </Link>
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-ink-dark leading-tight">
+            Citizen Threat Triage & Incident Escalation Engine
+          </h1>
+
+          <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto">
+            Instant, explainable heuristic detection of phishing messages, digital arrest extortion summons, malicious URLs, and high-hazard mobile app permissions.
+          </p>
+
+          {/* Quick Triage Bar */}
+          <form onSubmit={handleQuickAnalyze} className="max-w-xl mx-auto pt-2">
+            <div className="flex flex-col sm:flex-row gap-2 border border-hairline rounded-lg p-2.5 bg-canvas shadow-flat hover:shadow-halo transition-shadow">
+              <input
+                type="text"
+                value={quickInput}
+                onChange={(e) => setQuickInput(e.target.value)}
+                placeholder="Paste suspicious SMS, link, or extortion threat..."
+                className="flex-1 px-3 py-2.5 text-base text-ink-primary bg-transparent focus:outline-none placeholder:text-ink-faint"
+              />
+              <Button type="submit" variant="primary" size="md" className="shrink-0 text-sm font-semibold min-h-[44px]">
+                <Search className="h-4 w-4" />
+                Triage Now
+              </Button>
+            </div>
+          </form>
+
+          {/* Direct Action Links */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <Link to="/app/analyze" className="w-full sm:w-auto">
+              <Button variant="outline" size="md" className="w-full sm:w-auto text-sm min-h-[44px]">
+                Advanced Multi-Tab Analyzer
+              </Button>
+            </Link>
+            <Link to="/app/training" className="w-full sm:w-auto">
+              <Button variant="outline" size="md" className="w-full sm:w-auto text-sm min-h-[44px]">
+                Practice Scam Simulator
+              </Button>
+            </Link>
+            <Link to="/app/safety-guide" className="w-full sm:w-auto">
+              <Button variant="secondary" size="md" className="w-full sm:w-auto text-error font-semibold text-sm min-h-[44px]">
+                <PhoneCall className="h-4 w-4" />
+                1930 Emergency Guide
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
