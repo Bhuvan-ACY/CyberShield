@@ -115,9 +115,6 @@ export const SignupPage: React.FC = () => {
           <h2 className="mt-6 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Create Your Account
           </h2>
-          <p className="mt-2 text-sm text-neutral-400">
-            Register for full access to threat analysis, defensive simulators, and 1930 escalation resources.
-          </p>
         </div>
       </div>
 
