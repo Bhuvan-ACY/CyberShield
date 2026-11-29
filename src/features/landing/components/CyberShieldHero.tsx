@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, ArrowRight, ChevronDown, Lock, Zap, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { LetterGlitch } from '@/components/ui/LetterGlitch';
 
 export const CyberShieldHero: React.FC = () => {
   return (
@@ -10,21 +9,6 @@ export const CyberShieldHero: React.FC = () => {
       id="hero"
       className="relative min-h-[92vh] flex flex-col justify-between pt-10 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20 overflow-hidden"
     >
-      {/* Interactive Cyber Heuristic Letter Glitch Canvas */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-35">
-        <LetterGlitch
-          glitchColors={['#ffffff', '#34d399', '#38bdf8']}
-          glitchAmount={0.35}
-          speed={0.7}
-          flow={0.4}
-          centerFade={0.5}
-          edgeFade={0.25}
-          baseOpacity={0.1}
-          spacing={0.55}
-          clickEffect="tear"
-        />
-      </div>
-
       {/* Upper Content Grid (2 Columns: Brand Message Left + Description & Metrics Right) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
         {/* Top Tagline Badge */}

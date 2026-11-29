@@ -93,8 +93,8 @@ export const LandingPage: React.FC = () => {
       ref={containerRef}
       className="min-h-screen bg-black text-neutral-100 font-sans antialiased selection:bg-white/20 selection:text-white relative overflow-x-hidden"
     >
-      {/* 3D WebGL / CSS Hybrid Cyber Particle & Network Atmospheric Background */}
-      <CyberBackground scrollProgress={scrollProgress} />
+      {/* Cyber Heuristic Letter Glitch Atmospheric Background */}
+      <CyberBackground scrollProgress={scrollProgress} centerFade={0.4} edgeFade={0.25} opacity={0.35} />
 
       {/* Floating Section Progress Indicator (01 / 06) */}
       <ScrollProgressIndicator
