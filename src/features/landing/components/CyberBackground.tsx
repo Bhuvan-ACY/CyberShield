@@ -17,9 +17,9 @@ export const CyberBackground: React.FC<CyberBackgroundProps> = ({
   centerFade = 0.2,
   edgeFade = 0.15,
   opacity,
-  glitchAmount = 0.75,
-  speed = 1.3,
-  smooth = false,
+  glitchAmount = 0.55,
+  speed = 0.85,
+  smooth = true,
   interactive = true,
 }) => {
   const { theme } = useTheme();

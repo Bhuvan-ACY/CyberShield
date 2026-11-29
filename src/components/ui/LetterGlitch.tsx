@@ -33,8 +33,8 @@ const DARK_COLORS = ['#ffffff', '#34d399', '#38bdf8', '#10b981', '#a7f3d0'];
 const LIGHT_COLORS = ['#18181b', '#0f9f6e', '#0284c7'];
 const MAX_COLORS = 8;
 const INTRO_SECONDS = 1.4;
-const REST_RATE = 0.45;
-const GLITCH_RATE = 0.28;
+const REST_RATE = 0.22;
+const GLITCH_RATE = 0.14;
 const MAX_WALKERS = 48;
 
 const VERTEX = `#version 300 es
@@ -113,9 +113,7 @@ void main() {
         mask *= 1.0 - uCenter * (1.0 - smoother(length(room) / soft));
       }
       float seed = hash(vec2(cell) + 17.0);
-      float fseed = hash(vec2(cell) + fract(uTime * 4.3));
-      float microFlicker = (fseed > 0.85) ? (0.65 + 0.7 * hash(vec2(cell) + uTime)) : 1.0;
-      float rest = state.g * uBaseOpacity * (0.8 + 0.2 * sin(uTime * (0.5 + 1.2 * seed) + seed * 40.0)) * microFlicker;
+      float rest = state.g * uBaseOpacity * (0.8 + 0.2 * sin(uTime * (0.5 + 1.2 * seed) + seed * 40.0));
       if (uFlow > 0.0) {
         vec2 p = center / uFlowScale;
         float n = 0.65 * noise(p + vec2(uTime * 0.05, uTime * 0.03)) + 0.35 * noise(p * 2.03 - vec2(uTime * 0.04, -uTime * 0.06));
@@ -214,9 +212,9 @@ export const LetterGlitch: React.FC<LetterGlitchProps> = ({
   spacing = 0.6,
   density = 0.9,
   baseOpacity = 0.24,
-  glitchAmount = 0.75,
-  speed = 1.3,
-  smooth = false,
+  glitchAmount = 0.55,
+  speed = 0.85,
+  smooth = true,
   interactive = true,
   cursorRadius = 140,
   clickEffect = 'tear',
@@ -676,8 +674,8 @@ export const LetterGlitch: React.FC<LetterGlitchProps> = ({
         const i = (Math.random() * count) | 0;
         const color = randomColor();
         const strength = 0.45 + 0.55 * Math.random();
-        const holdTime = (0.04 + Math.random() * 0.26) / tempo;
-        const fadeTime = (0.45 + Math.random() * 0.6) / tempo;
+        const holdTime = (0.1 + Math.random() * 0.3) / tempo;
+        const fadeTime = (0.55 + Math.random() * 0.6) / tempo;
         const roll = Math.random();
         if (roll < 0.24) {
           const c = i % grid.cols;
