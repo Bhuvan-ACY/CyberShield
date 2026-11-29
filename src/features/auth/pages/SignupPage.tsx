@@ -91,7 +91,7 @@ export const SignupPage: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 bg-black text-neutral-100 relative overflow-hidden">
-      <CyberBackground centerFade={0.85} opacity={0.32} />
+      <CyberBackground centerFade={0.45} />
       <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="mb-6 flex items-center justify-between">
           <Link

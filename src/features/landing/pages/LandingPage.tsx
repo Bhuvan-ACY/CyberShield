@@ -94,7 +94,7 @@ export const LandingPage: React.FC = () => {
       className="min-h-screen bg-black text-neutral-100 font-sans antialiased selection:bg-white/20 selection:text-white relative overflow-x-hidden"
     >
       {/* Cyber Heuristic Letter Glitch Atmospheric Background */}
-      <CyberBackground scrollProgress={scrollProgress} centerFade={0.4} edgeFade={0.25} opacity={0.35} />
+      <CyberBackground scrollProgress={scrollProgress} centerFade={0.15} edgeFade={0.15} />
 
       {/* Floating Section Progress Indicator (01 / 06) */}
       <ScrollProgressIndicator

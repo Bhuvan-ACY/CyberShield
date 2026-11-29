@@ -9,24 +9,26 @@ export interface CyberBackgroundProps {
   opacity?: number;
   glitchAmount?: number;
   speed?: number;
+  smooth?: boolean;
   interactive?: boolean;
 }
 
 export const CyberBackground: React.FC<CyberBackgroundProps> = ({
-  centerFade = 0.45,
-  edgeFade = 0.25,
+  centerFade = 0.2,
+  edgeFade = 0.15,
   opacity,
-  glitchAmount = 0.35,
-  speed = 0.7,
+  glitchAmount = 0.75,
+  speed = 1.3,
+  smooth = false,
   interactive = true,
 }) => {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
-  const effectiveOpacity = opacity ?? (isDark ? 0.35 : 0.18);
+  const effectiveOpacity = opacity ?? (isDark ? 0.95 : 0.6);
   const glitchColors = isDark
-    ? ['#ffffff', '#34d399', '#38bdf8']
-    : ['#0284c7', '#059669', '#18181b'];
+    ? ['#ffffff', '#34d399', '#38bdf8', '#10b981', '#a7f3d0']
+    : ['#0284c7', '#059669', '#18181b', '#0d9488'];
 
   return (
     <div
@@ -39,7 +41,7 @@ export const CyberBackground: React.FC<CyberBackgroundProps> = ({
       <div
         className={`absolute inset-0 ${
           isDark
-            ? 'bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(60,60,60,0.25),rgba(0,0,0,1))]'
+            ? 'bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(60,60,60,0.22),rgba(0,0,0,1))]'
             : 'bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(220,220,230,0.4),rgba(255,255,255,1))]'
         }`}
       />
@@ -48,13 +50,15 @@ export const CyberBackground: React.FC<CyberBackgroundProps> = ({
       <div className="absolute inset-0" style={{ opacity: effectiveOpacity }}>
         <LetterGlitch
           glitchColors={glitchColors}
+          baseColor={isDark ? '#e4e4e7' : '#18181b'}
           lightMode={!isDark}
           glitchAmount={glitchAmount}
           speed={speed}
-          flow={0.45}
+          smooth={smooth}
+          flow={0.5}
           centerFade={centerFade}
           edgeFade={edgeFade}
-          baseOpacity={isDark ? 0.1 : 0.06}
+          baseOpacity={isDark ? 0.28 : 0.16}
           spacing={0.55}
           clickEffect="tear"
           interactive={interactive}

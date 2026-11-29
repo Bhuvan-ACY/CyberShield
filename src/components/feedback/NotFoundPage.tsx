@@ -10,7 +10,7 @@ export const NotFoundPage: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-4 bg-black text-neutral-100 relative overflow-hidden">
-      <CyberBackground centerFade={0.8} opacity={0.32} />
+      <CyberBackground centerFade={0.45} />
       <div className="relative z-10 p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800/90 shadow-xl max-w-md w-full flex flex-col items-center">
         <div className="h-14 w-14 rounded-2xl bg-neutral-900 text-neutral-400 flex items-center justify-center mb-4 border border-neutral-700/80">
           <FileQuestion className="h-7 w-7 text-white" />
