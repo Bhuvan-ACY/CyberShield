@@ -7,6 +7,8 @@ export interface CyberBackgroundProps {
   centerFade?: number;
   edgeFade?: number;
   opacity?: number;
+  density?: number;
+  spacing?: number;
   glitchAmount?: number;
   speed?: number;
   smooth?: boolean;
@@ -17,6 +19,8 @@ export const CyberBackground: React.FC<CyberBackgroundProps> = ({
   centerFade = 0.2,
   edgeFade = 0.15,
   opacity,
+  density = 0.42,
+  spacing = 0.9,
   glitchAmount = 0.55,
   speed = 0.85,
   smooth = true,
@@ -58,8 +62,9 @@ export const CyberBackground: React.FC<CyberBackgroundProps> = ({
           flow={0.5}
           centerFade={centerFade}
           edgeFade={edgeFade}
+          density={density}
+          spacing={spacing}
           baseOpacity={isDark ? 0.28 : 0.16}
-          spacing={0.55}
           clickEffect="tear"
           interactive={interactive}
         />
