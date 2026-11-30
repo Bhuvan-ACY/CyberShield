@@ -107,30 +107,30 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
                   type="button"
                   key={ws.step}
                   onClick={() => setActiveStep(idx)}
-                  className={`text-left p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between space-y-4 ${
+                  className={`group text-left p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between space-y-4 ${
                     isSelected
-                      ? 'bg-neutral-900 border-neutral-500 shadow-md -translate-y-1'
-                      : 'bg-neutral-950/60 border-neutral-800 hover:border-neutral-700 hover:bg-neutral-900/60'
+                      ? 'bg-neutral-900 border-neutral-500 shadow-xl -translate-y-1'
+                      : 'bg-neutral-950/60 border-neutral-800 hover:border-neutral-600 hover:bg-neutral-900/70 hover:-translate-y-1 hover:shadow-lg'
                   }`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div
-                        className={`h-11 w-11 rounded-xl flex items-center justify-center border transition-colors ${
+                        className={`h-11 w-11 rounded-xl flex items-center justify-center border transition-all duration-300 ${
                           isSelected
                             ? 'bg-neutral-800 border-neutral-600 text-white shadow-sm'
-                            : 'bg-neutral-900 border-neutral-800 text-neutral-400'
+                            : 'bg-neutral-900 border-neutral-800 text-neutral-400 group-hover:border-neutral-700 group-hover:text-white group-hover:bg-neutral-800'
                         }`}
                       >
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="font-mono text-xs font-bold text-neutral-400">
+                      <span className="font-mono text-xs font-bold text-neutral-400 group-hover:text-neutral-300 transition-colors">
                         {ws.step}
                       </span>
                     </div>
 
                     <div>
-                      <span className="text-2xs font-mono font-bold uppercase tracking-wider text-neutral-400 block mb-0.5">
+                      <span className="text-2xs font-mono font-bold uppercase tracking-wider text-neutral-400 group-hover:text-neutral-300 block mb-0.5 transition-colors">
                         {ws.name}
                       </span>
                       <h3 className="text-sm font-bold text-white leading-snug">

@@ -6,6 +6,7 @@ import {
   MessageSquareWarning,
   Smartphone,
   CheckCircle2,
+  ChevronRight,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 
@@ -44,61 +45,187 @@ export const BeyondVisibleThreatSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveInspector('message')}
-              className={`w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-start gap-3.5 ${
+              className={`group relative w-full text-left p-4 rounded-xl border transition-all duration-300 ease-out flex items-center justify-between gap-3.5 overflow-hidden ${
                 activeInspector === 'message'
-                  ? 'bg-neutral-900 border-neutral-600 shadow-md text-white'
-                  : 'bg-neutral-950/60 border-neutral-800 text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200'
+                  ? 'bg-neutral-900 border-neutral-500 shadow-xl shadow-black/40 text-white translate-x-1 sm:translate-x-1.5'
+                  : 'bg-neutral-950/70 border-neutral-800/90 text-neutral-400 hover:bg-neutral-900/80 hover:border-neutral-600 hover:text-neutral-200 hover:shadow-xl hover:shadow-black/40 hover:translate-x-1 sm:hover:translate-x-1.5 hover:-translate-y-0.5'
               }`}
             >
-              <div className="p-2 rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-200 shrink-0">
-                <MessageSquareWarning className="h-4 w-4" />
-              </div>
-              <div className="space-y-1">
-                <div className="font-bold text-sm text-neutral-100">Social Engineering & SMS</div>
-                <div className="text-xs text-neutral-400 leading-snug">
-                  Impersonation, coercive urgency, OTP harvest prompts
+              {/* Left Accent Indicator */}
+              <div
+                className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full transition-all duration-300 ${
+                  activeInspector === 'message'
+                    ? 'bg-white opacity-100 shadow-[0_0_8px_rgba(255,255,255,0.6)]'
+                    : 'bg-neutral-400 opacity-0 group-hover:opacity-100'
+                }`}
+              />
+
+              {/* Top ambient shine on hover */}
+              <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:via-white/30 transition-all duration-300" />
+
+              <div className="flex items-start gap-3.5 pl-1.5">
+                <div
+                  className={`p-2.5 rounded-lg border transition-all duration-300 shrink-0 ${
+                    activeInspector === 'message'
+                      ? 'bg-neutral-800 border-neutral-600 text-white shadow-sm'
+                      : 'bg-neutral-900/90 border-neutral-800 text-neutral-400 group-hover:bg-neutral-800 group-hover:border-neutral-700 group-hover:text-white group-hover:scale-105'
+                  }`}
+                >
+                  <MessageSquareWarning className="h-4 w-4" />
+                </div>
+                <div className="space-y-1">
+                  <div
+                    className={`font-bold text-sm transition-colors duration-200 ${
+                      activeInspector === 'message'
+                        ? 'text-white'
+                        : 'text-neutral-200 group-hover:text-white'
+                    }`}
+                  >
+                    Social Engineering & SMS
+                  </div>
+                  <div
+                    className={`text-xs transition-colors duration-200 leading-snug ${
+                      activeInspector === 'message'
+                        ? 'text-neutral-300'
+                        : 'text-neutral-400 group-hover:text-neutral-300'
+                    }`}
+                  >
+                    Impersonation, coercive urgency, OTP harvest prompts
+                  </div>
                 </div>
               </div>
+
+              <ChevronRight
+                className={`h-4 w-4 shrink-0 transition-all duration-200 mr-0.5 ${
+                  activeInspector === 'message'
+                    ? 'text-white opacity-100 translate-x-0'
+                    : 'text-neutral-500 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-neutral-300'
+                }`}
+              />
             </button>
 
             <button
               type="button"
               onClick={() => setActiveInspector('url')}
-              className={`w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-start gap-3.5 ${
+              className={`group relative w-full text-left p-4 rounded-xl border transition-all duration-300 ease-out flex items-center justify-between gap-3.5 overflow-hidden ${
                 activeInspector === 'url'
-                  ? 'bg-neutral-900 border-neutral-600 shadow-md text-white'
-                  : 'bg-neutral-950/60 border-neutral-800 text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200'
+                  ? 'bg-neutral-900 border-neutral-500 shadow-xl shadow-black/40 text-white translate-x-1 sm:translate-x-1.5'
+                  : 'bg-neutral-950/70 border-neutral-800/90 text-neutral-400 hover:bg-neutral-900/80 hover:border-neutral-600 hover:text-neutral-200 hover:shadow-xl hover:shadow-black/40 hover:translate-x-1 sm:hover:translate-x-1.5 hover:-translate-y-0.5'
               }`}
             >
-              <div className="p-2 rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-200 shrink-0">
-                <Globe className="h-4 w-4" />
-              </div>
-              <div className="space-y-1">
-                <div className="font-bold text-sm text-neutral-100">Deceptive Lookalike URLs</div>
-                <div className="text-xs text-neutral-400 leading-snug">
-                  Homoglyphs, raw IP hostnames, '@' authentication syntax
+              {/* Left Accent Indicator */}
+              <div
+                className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full transition-all duration-300 ${
+                  activeInspector === 'url'
+                    ? 'bg-white opacity-100 shadow-[0_0_8px_rgba(255,255,255,0.6)]'
+                    : 'bg-neutral-400 opacity-0 group-hover:opacity-100'
+                }`}
+              />
+
+              {/* Top ambient shine on hover */}
+              <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:via-white/30 transition-all duration-300" />
+
+              <div className="flex items-start gap-3.5 pl-1.5">
+                <div
+                  className={`p-2.5 rounded-lg border transition-all duration-300 shrink-0 ${
+                    activeInspector === 'url'
+                      ? 'bg-neutral-800 border-neutral-600 text-white shadow-sm'
+                      : 'bg-neutral-900/90 border-neutral-800 text-neutral-400 group-hover:bg-neutral-800 group-hover:border-neutral-700 group-hover:text-white group-hover:scale-105'
+                  }`}
+                >
+                  <Globe className="h-4 w-4" />
+                </div>
+                <div className="space-y-1">
+                  <div
+                    className={`font-bold text-sm transition-colors duration-200 ${
+                      activeInspector === 'url'
+                        ? 'text-white'
+                        : 'text-neutral-200 group-hover:text-white'
+                    }`}
+                  >
+                    Deceptive Lookalike URLs
+                  </div>
+                  <div
+                    className={`text-xs transition-colors duration-200 leading-snug ${
+                      activeInspector === 'url'
+                        ? 'text-neutral-300'
+                        : 'text-neutral-400 group-hover:text-neutral-300'
+                    }`}
+                  >
+                    Homoglyphs, raw IP hostnames, '@' authentication syntax
+                  </div>
                 </div>
               </div>
+
+              <ChevronRight
+                className={`h-4 w-4 shrink-0 transition-all duration-200 mr-0.5 ${
+                  activeInspector === 'url'
+                    ? 'text-white opacity-100 translate-x-0'
+                    : 'text-neutral-500 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-neutral-300'
+                }`}
+              />
             </button>
 
             <button
               type="button"
               onClick={() => setActiveInspector('app')}
-              className={`w-full text-left p-4 rounded-xl border transition-all duration-200 flex items-start gap-3.5 ${
+              className={`group relative w-full text-left p-4 rounded-xl border transition-all duration-300 ease-out flex items-center justify-between gap-3.5 overflow-hidden ${
                 activeInspector === 'app'
-                  ? 'bg-neutral-900 border-neutral-600 shadow-md text-white'
-                  : 'bg-neutral-950/60 border-neutral-800 text-neutral-400 hover:bg-neutral-900/50 hover:text-neutral-200'
+                  ? 'bg-neutral-900 border-neutral-500 shadow-xl shadow-black/40 text-white translate-x-1 sm:translate-x-1.5'
+                  : 'bg-neutral-950/70 border-neutral-800/90 text-neutral-400 hover:bg-neutral-900/80 hover:border-neutral-600 hover:text-neutral-200 hover:shadow-xl hover:shadow-black/40 hover:translate-x-1 sm:hover:translate-x-1.5 hover:-translate-y-0.5'
               }`}
             >
-              <div className="p-2 rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-200 shrink-0">
-                <Smartphone className="h-4 w-4" />
-              </div>
-              <div className="space-y-1">
-                <div className="font-bold text-sm text-neutral-100">Malicious APK Sideloading</div>
-                <div className="text-xs text-neutral-400 leading-snug">
-                  High-hazard Android permissions & fake publisher tags
+              {/* Left Accent Indicator */}
+              <div
+                className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full transition-all duration-300 ${
+                  activeInspector === 'app'
+                    ? 'bg-white opacity-100 shadow-[0_0_8px_rgba(255,255,255,0.6)]'
+                    : 'bg-neutral-400 opacity-0 group-hover:opacity-100'
+                }`}
+              />
+
+              {/* Top ambient shine on hover */}
+              <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:via-white/30 transition-all duration-300" />
+
+              <div className="flex items-start gap-3.5 pl-1.5">
+                <div
+                  className={`p-2.5 rounded-lg border transition-all duration-300 shrink-0 ${
+                    activeInspector === 'app'
+                      ? 'bg-neutral-800 border-neutral-600 text-white shadow-sm'
+                      : 'bg-neutral-900/90 border-neutral-800 text-neutral-400 group-hover:bg-neutral-800 group-hover:border-neutral-700 group-hover:text-white group-hover:scale-105'
+                  }`}
+                >
+                  <Smartphone className="h-4 w-4" />
+                </div>
+                <div className="space-y-1">
+                  <div
+                    className={`font-bold text-sm transition-colors duration-200 ${
+                      activeInspector === 'app'
+                        ? 'text-white'
+                        : 'text-neutral-200 group-hover:text-white'
+                    }`}
+                  >
+                    Malicious APK Sideloading
+                  </div>
+                  <div
+                    className={`text-xs transition-colors duration-200 leading-snug ${
+                      activeInspector === 'app'
+                        ? 'text-neutral-300'
+                        : 'text-neutral-400 group-hover:text-neutral-300'
+                    }`}
+                  >
+                    High-hazard Android permissions & fake publisher tags
+                  </div>
                 </div>
               </div>
+
+              <ChevronRight
+                className={`h-4 w-4 shrink-0 transition-all duration-200 mr-0.5 ${
+                  activeInspector === 'app'
+                    ? 'text-white opacity-100 translate-x-0'
+                    : 'text-neutral-500 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-neutral-300'
+                }`}
+              />
             </button>
           </div>
 
@@ -152,7 +279,7 @@ export const BeyondVisibleThreatSection: React.FC = () => {
                         Isolated Heuristic Markers:
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-xs space-y-1">
+                        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 hover:border-red-500/40 hover:bg-red-500/15 transition-all duration-200 text-xs space-y-1">
                           <div className="font-bold text-red-400 flex items-center gap-1.5">
                             <AlertTriangle className="h-3.5 w-3.5" />
                             <span>Artificial Urgency Coercion</span>
@@ -162,7 +289,7 @@ export const BeyondVisibleThreatSection: React.FC = () => {
                           </p>
                         </div>
 
-                        <div className="p-3 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs space-y-1">
+                        <div className="p-3 rounded-lg bg-orange-500/10 border border-orange-500/20 hover:border-orange-500/40 hover:bg-orange-500/15 transition-all duration-200 text-xs space-y-1">
                           <div className="font-bold text-orange-400 flex items-center gap-1.5">
                             <Globe className="h-3.5 w-3.5" />
                             <span>High-Risk TLD & Spoofed Subdomain</span>
@@ -193,19 +320,19 @@ export const BeyondVisibleThreatSection: React.FC = () => {
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">
-                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800">
+                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/80 transition-all duration-200">
                         <span className="block text-3xs text-neutral-500 uppercase">PROTOCOL</span>
                         <span className="font-bold text-neutral-200">HTTPS</span>
                       </div>
-                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800">
+                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/80 transition-all duration-200">
                         <span className="block text-3xs text-neutral-500 uppercase">PORT</span>
                         <span className="font-bold text-amber-400">9090 (Non-std)</span>
                       </div>
-                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800">
+                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/80 transition-all duration-200">
                         <span className="block text-3xs text-neutral-500 uppercase">HOST TYPE</span>
                         <span className="font-bold text-red-400">Raw IPv4</span>
                       </div>
-                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800">
+                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/80 transition-all duration-200">
                         <span className="block text-3xs text-neutral-500 uppercase">SYNTAX ATTACK</span>
                         <span className="font-bold text-red-400">@ Misdirection</span>
                       </div>
@@ -230,7 +357,7 @@ export const BeyondVisibleThreatSection: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-xs space-y-2">
+                    <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 hover:border-red-500/40 hover:bg-red-500/15 transition-all duration-200 text-xs space-y-2">
                       <span className="font-bold text-red-400 block">Dangerous Privileges Requested:</span>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-2xs text-neutral-300 font-mono">
                         <li className="flex items-center gap-1.5">• BIND_ACCESSIBILITY_SERVICE</li>

@@ -67,7 +67,7 @@ export const CyberShieldHero: React.FC = () => {
 
           {/* Right Column: Explanatory Context & Verifiable Information Metrics */}
           <div className="lg:col-span-5 space-y-4 sm:space-y-6 lg:pt-2 w-full max-w-full">
-            <div className="p-4 sm:p-5 rounded-2xl bg-neutral-950/80 border border-neutral-800/90 space-y-2.5 sm:space-y-3 shadow-xl overflow-hidden">
+            <div className="p-4 sm:p-5 rounded-2xl bg-neutral-950/80 border border-neutral-800/90 hover:border-neutral-700/80 transition-all duration-300 space-y-2.5 sm:space-y-3 shadow-xl overflow-hidden">
               <div className="flex items-center gap-2 text-2xs sm:text-xs font-mono text-neutral-300 uppercase tracking-wider flex-wrap">
                 <Zap className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                 <span className="break-words">Deterministic Threat Triage</span>
@@ -79,32 +79,32 @@ export const CyberShieldHero: React.FC = () => {
 
             {/* Information Metrics Cards (Grounded in PRD / Engine architecture) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-              <div className="p-4 sm:p-5 rounded-xl bg-neutral-950/80 border border-neutral-800/90 space-y-1.5 overflow-hidden">
+              <div className="group p-4 sm:p-5 rounded-xl bg-neutral-950/80 border border-neutral-800/90 hover:border-neutral-700 hover:bg-neutral-900/70 hover:-translate-y-0.5 transition-all duration-300 space-y-1.5 overflow-hidden">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-2xl sm:text-3xl font-extrabold text-white">
+                  <span className="font-mono text-2xl sm:text-3xl font-extrabold text-white group-hover:text-white transition-colors">
                     100%
                   </span>
-                  <Lock className="h-4 w-4 text-neutral-500 shrink-0" />
+                  <Lock className="h-4 w-4 text-neutral-500 group-hover:text-neutral-400 transition-colors shrink-0" />
                 </div>
-                <span className="block text-2xs font-mono uppercase tracking-wider text-neutral-400 font-bold break-words">
+                <span className="block text-2xs font-mono uppercase tracking-wider text-neutral-400 group-hover:text-neutral-300 transition-colors font-bold break-words">
                   Client-Side In-Memory
                 </span>
-                <p className="text-3xs text-neutral-500 leading-tight break-words">
+                <p className="text-3xs text-neutral-500 group-hover:text-neutral-400 transition-colors leading-tight break-words">
                   Zero persistence privacy model
                 </p>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-xl bg-neutral-950/80 border border-neutral-800/90 space-y-1.5 overflow-hidden">
+              <div className="group p-4 sm:p-5 rounded-xl bg-neutral-950/80 border border-neutral-800/90 hover:border-neutral-700 hover:bg-neutral-900/70 hover:-translate-y-0.5 transition-all duration-300 space-y-1.5 overflow-hidden">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-2xl sm:text-3xl font-extrabold text-white">
+                  <span className="font-mono text-2xl sm:text-3xl font-extrabold text-white group-hover:text-white transition-colors">
                     0–100
                   </span>
-                  <ShieldCheck className="h-4 w-4 text-neutral-500 shrink-0" />
+                  <ShieldCheck className="h-4 w-4 text-neutral-500 group-hover:text-neutral-400 transition-colors shrink-0" />
                 </div>
-                <span className="block text-2xs font-mono uppercase tracking-wider text-neutral-400 font-bold break-words">
+                <span className="block text-2xs font-mono uppercase tracking-wider text-neutral-400 group-hover:text-neutral-300 transition-colors font-bold break-words">
                   Explainable Score
                 </span>
-                <p className="text-3xs text-neutral-500 leading-tight break-words">
+                <p className="text-3xs text-neutral-500 group-hover:text-neutral-400 transition-colors leading-tight break-words">
                   Deterministic mathematical tiers
                 </p>
               </div>
