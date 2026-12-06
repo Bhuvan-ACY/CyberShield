@@ -127,7 +127,7 @@ export const AboutPage: React.FC = () => {
             While CyberShield achieves high precision on known scam templates and structural URL anomalies, users must be aware of its boundaries:
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm">
-            <li><strong>Zero Network Resolution (SSRF Defense):</strong> To protect you from malicious server exploits, we never establish network connections to submitted links. Therefore, cloaked multi-hop redirects or dynamic HTML payloads cannot be inspected.</li>
+            <li><strong>Passive Parsing vs. Controlled Website Inspection:</strong> Standard URL analysis is passive and never connects to submitted links. Optional Website Content Inspection executes only upon explicit user consent through an SSRF-restricted Supabase Edge Function to capture a static HTML snapshot (no script execution, cookies, or form submission).</li>
             <li><strong>Metadata Analysis Only:</strong> Mobile app assessment evaluates declared permissions and distribution sources. It does not perform binary reverse-engineering or APK bytecode disassembly.</li>
             <li><strong>Absence of Threat is Not Proof of Safety:</strong> Sophisticated spear-phishing or zero-day tactics may bypass heuristic regex patterns. Always verify critical requests directly through trusted, verified channels.</li>
           </ul>

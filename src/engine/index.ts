@@ -27,6 +27,14 @@ export * from './explainability/recommendations';
 export * from './explainability/redactor';
 export * from './rules/url';
 export * from './preprocessor/qrDecoder';
+export * from './website/security';
+export * from './website/htmlExtractor';
+export * from './website/phishingContentDetector';
+export * from './website/credentialRequestDetector';
+export * from './website/brandImpersonationDetector';
+export * from './website/suspiciousFormDetector';
+export * from './website/externalLinkAnalyzer';
+export * from './website/websiteContentAnalyzer';
 
 /**
  * Primary Engine Orchestrator
@@ -79,18 +87,20 @@ export function runThreatAnalysis(request: ThreatAnalysisRequest): ThreatAssessm
     }
   } else if (request.type === 'url') {
     primaryCategory = 'url';
-    const url = request.url || '';
+    const url = (request.url || '').trim();
     submittedText = url;
     processedText = url;
-    wordCount = url ? 1 : 0;
     extractedUrls = url ? [url] : [];
 
     if (url) {
       const urlAnalysis = analyzeUrlStructure(url);
       urlAnalyses.push(urlAnalysis);
+      wordCount = urlAnalysis.parsingStatus === 'valid' ? 3 : 1;
 
       const urlIndicators = evaluateUrlRules(url);
       rawFindings.push(...urlIndicators);
+    } else {
+      wordCount = 0;
     }
   } else if (request.type === 'app' && request.appMetadata) {
     primaryCategory = 'app_metadata';

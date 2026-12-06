@@ -33,6 +33,39 @@ export const PROTECTED_BRANDS: ProtectedBrand[] = [
 ];
 
 const IPV4_REGEX = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/;
+const OBFUSCATED_IPV4_AUTHORITY_REGEX = /^(?:0x[0-9a-f]+|0[0-7]+|\d{7,})(?:\.(?:0x[0-9a-f]+|0[0-7]+|\d+)){0,3}$/i;
+
+const MULTI_PART_PUBLIC_SUFFIXES = new Set([
+  'co.in', 'gov.in', 'nic.in', 'ac.in', 'org.in', 'net.in', 'res.in',
+  'co.uk', 'org.uk', 'gov.uk', 'ac.uk', 'com.au', 'co.jp', 'com.sg',
+]);
+
+const REDIRECT_QUERY_KEYS = new Set([
+  'redirect', 'redirect_uri', 'redirect_url', 'next', 'url', 'target',
+  'return', 'returnurl', 'return_url', 'goto', 'dest', 'destination', 'continue', 'callback',
+]);
+
+const HIGH_RISK_LURE_PATH_REGEX =
+  /(?:kyc[-_]?update|update[-_]?kyc|pan[-_]?(?:update|verify|link)|aadhaar[-_]?(?:update|verify)|account[-_]?(?:suspended|blocked|unlock)|webscr|verify[-_]?otp|\.apk(?:$|\?))/i;
+
+const SUSPICIOUS_QUERY_PARAM_REGEX =
+  /(?:otp|cvv|pin|password|passwd|session_hijack|kyc_token)/i;
+
+function extractRegisteredDomain(hostname: string, isIp: boolean): { registeredDomain: string; subdomainDepth: number } {
+  if (isIp || !hostname.includes('.')) {
+    return { registeredDomain: hostname, subdomainDepth: 0 };
+  }
+  const parts = hostname.split('.').filter(Boolean);
+  if (parts.length <= 2) {
+    return { registeredDomain: hostname, subdomainDepth: 0 };
+  }
+  const lastTwo = `${parts[parts.length - 2]}.${parts[parts.length - 1]}`;
+  if (MULTI_PART_PUBLIC_SUFFIXES.has(lastTwo) && parts.length >= 3) {
+    const reg = `${parts[parts.length - 3]}.${lastTwo}`;
+    return { registeredDomain: reg, subdomainDepth: Math.max(0, parts.length - 3) };
+  }
+  return { registeredDomain: lastTwo, subdomainDepth: Math.max(0, parts.length - 2) };
+}
 
 /**
  * Calculates Levenshtein distance between two strings
@@ -141,26 +174,71 @@ export function analyzeUrlStructure(rawUrl: string): DetailedUrlAnalysis {
 
   let parsed: URL | null = null;
   let parsingStatus: DetailedUrlAnalysis['parsingStatus'] = 'valid';
+  let explicitScheme = '';
 
-  // Check if raw URL contains a scheme separator with malformed protocol
+  const nonAuthoritySchemeMatch = urlString.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):(.*)$/);
   if (urlString.includes('://')) {
     const scheme = urlString.split('://')[0].toLowerCase();
-    if (!['http', 'https', 'ftp'].includes(scheme)) {
+    explicitScheme = scheme;
+    if (!/^[a-z][a-z0-9+.-]*$/.test(scheme)) {
       parsingStatus = 'malformed';
+    } else if (!['http', 'https', 'ftp'].includes(scheme)) {
+      parsingStatus = 'unsupported_protocol';
     }
+  } else if (
+    nonAuthoritySchemeMatch &&
+    ['javascript', 'data', 'vbscript', 'file', 'blob', 'about', 'mailto', 'tel'].includes(
+      nonAuthoritySchemeMatch[1].toLowerCase()
+    )
+  ) {
+    explicitScheme = nonAuthoritySchemeMatch[1].toLowerCase();
+    parsingStatus = 'unsupported_protocol';
   } else {
     urlString = 'https://' + urlString;
   }
 
-  if (parsingStatus !== 'malformed') {
+  // Extract raw authority segment prior to normalization to catch encoded hosts or integer/hex IP tricks
+  let rawAuthority = '';
+  const schemeIdx = urlString.indexOf('://');
+  if (schemeIdx >= 0) {
+    const afterScheme = urlString.slice(schemeIdx + 3);
+    rawAuthority = afterScheme.split(/[/?#]/)[0] || '';
+  }
+
+  if (parsingStatus === 'valid') {
     try {
       parsed = new URL(urlString);
-      if (!parsed.hostname || parsed.hostname.includes('!') || parsed.hostname.includes(' ') || parsed.hostname.startsWith(':')) {
+      if (
+        !parsed.hostname ||
+        parsed.hostname.includes('!') ||
+        parsed.hostname.includes(' ') ||
+        parsed.hostname.startsWith(':')
+      ) {
         parsingStatus = 'malformed';
       }
     } catch {
       parsingStatus = 'malformed';
     }
+  }
+
+  if (parsingStatus === 'unsupported_protocol') {
+    return {
+      rawUrl,
+      parsedHostname: 'unsupported_scheme',
+      protocol: explicitScheme || 'unknown',
+      path: '',
+      searchParams: '',
+      isIpAddress: false,
+      isIpv6Address: false,
+      isShortener: false,
+      hasAuthSyntax: false,
+      hasExcessiveSubdomains: false,
+      structuralFindings: [
+        `Unsupported or potentially unsafe URI scheme "${explicitScheme}:" detected instead of HTTP/HTTPS.`,
+      ],
+      parsingStatus: 'unsupported_protocol',
+      limitations: ['Only HTTP and HTTPS web addresses are supported for website content inspection.'],
+    };
   }
 
   if (!parsed || parsingStatus === 'malformed') {
@@ -171,6 +249,7 @@ export function analyzeUrlStructure(rawUrl: string): DetailedUrlAnalysis {
       path: '',
       searchParams: '',
       isIpAddress: false,
+      isIpv6Address: false,
       isShortener: false,
       hasAuthSyntax: false,
       hasExcessiveSubdomains: false,
@@ -180,38 +259,113 @@ export function analyzeUrlStructure(rawUrl: string): DetailedUrlAnalysis {
     };
   }
 
-  const hostname = parsed.hostname.toLowerCase();
+  const hostname = parsed.hostname.toLowerCase().replace(/\.$/, '');
   const protocol = parsed.protocol.replace(':', '');
   const port = parsed.port || undefined;
   const path = parsed.pathname || '/';
   const searchParams = parsed.search || '';
 
-  const isIpAddress = IPV4_REGEX.test(hostname);
-  if (isIpAddress) {
+  const isIpv4Address = IPV4_REGEX.test(hostname);
+  const isIpv6Address = hostname.startsWith('[') && hostname.endsWith(']');
+  const isIpAddress = isIpv4Address || isIpv6Address;
+
+  const rawHostOnly = rawAuthority.includes('@')
+    ? rawAuthority.split('@').slice(1).join('@')
+    : rawAuthority;
+  const rawHostWithoutPort = rawHostOnly.startsWith('[')
+    ? rawHostOnly
+    : rawHostOnly.split(':')[0] || '';
+
+  const hasObfuscatedHostIp = OBFUSCATED_IPV4_AUTHORITY_REGEX.test(rawHostWithoutPort) && !isIpv4Address;
+  if (isIpv4Address) {
     structuralFindings.push('Raw IPv4 address used directly as hostname instead of a registered domain.');
+  } else if (isIpv6Address) {
+    structuralFindings.push('Raw IPv6 literal address used directly as hostname instead of a registered domain.');
+  }
+  if (hasObfuscatedHostIp) {
+    structuralFindings.push('Obfuscated numeric/hex/octal IP encoding detected in authority segment.');
   }
 
+  const { registeredDomain, subdomainDepth } = extractRegisteredDomain(hostname, isIpAddress);
   const isShortener = URL_SHORTENERS.has(hostname);
   if (isShortener) {
     structuralFindings.push(`Known URL shortening service (${hostname}) disguising true destination.`);
   }
 
-  const hasAuthSyntax = !!parsed.username;
+  const hasAuthSyntax = !!parsed.username || rawAuthority.includes('@');
   if (hasAuthSyntax) {
     structuralFindings.push('Embedded authentication "@" syntax used to create visual misdirection.');
   }
 
-  const hostParts = hostname.split('.');
-  const tld = hostParts[hostParts.length - 1];
+  const hostParts = hostname.split('.').filter(Boolean);
+  const tld = hostParts.length > 1 ? hostParts[hostParts.length - 1] : '';
   let suspiciousTld: string | undefined;
-  if (SUSPICIOUS_TLDS.has(tld)) {
+  if (tld && SUSPICIOUS_TLDS.has(tld) && !isIpAddress) {
     suspiciousTld = tld;
     structuralFindings.push(`High-abuse top-level domain (.${tld}) commonly leveraged in fraudulent campaigns.`);
   }
 
-  const hasExcessiveSubdomains = hostParts.length >= 4 && !isIpAddress;
+  const hasExcessiveSubdomains = subdomainDepth >= 2 && hostParts.length >= 4 && !isIpAddress;
   if (hasExcessiveSubdomains) {
-    structuralFindings.push(`Excessive subdomain hierarchy (${hostParts.length} levels) potentially obscuring true root domain.`);
+    structuralFindings.push(
+      `Excessive subdomain hierarchy (${hostParts.length} labels, ${subdomainDepth} subdomain level(s)) potentially obscuring registered domain "${registeredDomain}".`
+    );
+  }
+
+  // Punycode IDN homograph check
+  const hasPunycode = hostParts.some((label) => label.startsWith('xn--'));
+  if (hasPunycode) {
+    structuralFindings.push('Internationalized Punycode ("xn--") domain detected; inspect closely for visual homograph spoofing.');
+  }
+
+  // Double/obfuscated URL encoding check
+  const hasObfuscatedEncoding =
+    rawHostWithoutPort.includes('%') ||
+    /%25[0-9a-f]{2}|%00/i.test(rawUrl) ||
+    /%2f/i.test(searchParams);
+  if (hasObfuscatedEncoding) {
+    structuralFindings.push('Obfuscated URL percent-encoding (double encoding, encoded slashes, or encoded host characters) detected.');
+  }
+
+  // Unusual hostname structure
+  const hasExcessiveHyphens = hostParts.some((l) => l.split('-').length >= 4);
+  if (hasExcessiveHyphens || hostname.length > 60) {
+    structuralFindings.push('Unusual hostname structure (excessive hyphenation or abnormal length).');
+  }
+
+  // Suspicious path segments (documented cleanly in diagnostics)
+  const suspiciousPathSegments: string[] = [];
+  const pathMatch = path.match(HIGH_RISK_LURE_PATH_REGEX);
+  if (pathMatch) {
+    suspiciousPathSegments.push(pathMatch[0]);
+    structuralFindings.push(`Deceptive or high-sensitivity path keyword "${pathMatch[0]}" detected in URL path.`);
+  }
+
+  // Suspicious query & redirect parameters
+  const suspiciousQueryParams: string[] = [];
+  const redirectParams: string[] = [];
+  const embeddedUrlsInQueryOrPath: string[] = [];
+
+  for (const [key, val] of parsed.searchParams.entries()) {
+    const lowerKey = key.toLowerCase();
+    const decodedVal = val.trim();
+    const hasEmbeddedScheme = /^(?:https?:\/\/|\/\/)/i.test(decodedVal) || /https?%3a/i.test(decodedVal);
+
+    if (REDIRECT_QUERY_KEYS.has(lowerKey) && hasEmbeddedScheme) {
+      redirectParams.push(`${key}=${decodedVal.slice(0, 80)}`);
+      embeddedUrlsInQueryOrPath.push(decodedVal.slice(0, 100));
+    } else if (SUSPICIOUS_QUERY_PARAM_REGEX.test(lowerKey) || SUSPICIOUS_QUERY_PARAM_REGEX.test(decodedVal)) {
+      suspiciousQueryParams.push(`${key}=${decodedVal.slice(0, 60)}`);
+    } else if (hasEmbeddedScheme) {
+      embeddedUrlsInQueryOrPath.push(decodedVal.slice(0, 100));
+    }
+  }
+
+  if (redirectParams.length > 0) {
+    structuralFindings.push(`Redirect parameter embedding external target detected (${redirectParams[0]}).`);
+  }
+  if (suspiciousQueryParams.length > 0) {
+    structuralFindings.push(`Sensitive credential/KYC query parameters detected (${suspiciousQueryParams.join(', ')}).`);
   }
 
   // Check if brand is in PATH or QUERY rather than HOSTNAME (Test F)
@@ -250,23 +404,33 @@ export function analyzeUrlStructure(rawUrl: string): DetailedUrlAnalysis {
 
   return {
     rawUrl,
+    normalizedUrl: parsed.href,
     parsedHostname: hostname,
+    registeredDomain,
+    subdomainDepth,
     protocol,
     port,
     path,
     searchParams,
     isIpAddress,
+    isIpv6Address,
     isShortener,
     hasAuthSyntax,
     hasExcessiveSubdomains,
+    hasPunycode,
+    hasObfuscatedEncoding,
     suspiciousTld,
+    suspiciousPathSegments,
+    suspiciousQueryParams,
+    redirectParams,
+    embeddedUrlsInQueryOrPath,
     brandInPath,
     lookalikeDetected,
     structuralFindings,
     parsingStatus: 'valid',
     limitations: [
-      'Static heuristic analysis only. No HTTP requests or live network lookups were dispatched.',
-      'Domain registration WHOIS data and TLS certificates were not queried to preserve client privacy.',
+      'Passive URL analysis runs locally without sending any network request to the target website.',
+      'Domain registration WHOIS data and TLS certificates are not queried during passive parsing.',
     ],
   };
 }
@@ -278,6 +442,23 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
   const indicators: ThreatIndicator[] = [];
   const analysis = analyzeUrlStructure(rawUrl);
 
+  if (analysis.parsingStatus === 'unsupported_protocol') {
+    indicators.push({
+      ruleId: 'RULE_URL_UNSUPPORTED_PROTOCOL',
+      title: `Unsupported or Unsafe URL Scheme (${analysis.protocol}:)`,
+      category: 'url',
+      weight: 25,
+      severity: 'high',
+      sourceLayer: 'url_structure',
+      location: 'URL Scheme',
+      matchedEvidence: rawUrl,
+      explanation: `The URL uses the "${analysis.protocol}:" scheme rather than standard HTTP/HTTPS web navigation. Schemes like javascript:, data:, or file: can execute inline scripts or access local resources.`,
+      whyItMatters: 'Non-HTTP schemes are frequently abused in phishing payloads and cross-site scripting lures.',
+      recommendation: 'Do not open or paste non-HTTP/HTTPS links into browser address bars.',
+    });
+    return indicators;
+  }
+
   if (analysis.parsingStatus === 'malformed') {
     indicators.push({
       ruleId: 'RULE_URL_MALFORMED',
@@ -285,6 +466,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       category: 'url',
       weight: 15,
       severity: 'moderate',
+      sourceLayer: 'url_structure',
+      location: 'URL Syntax',
       matchedEvidence: rawUrl,
       explanation: 'The provided web address is malformed or uses an invalid format.',
       recommendation: 'Do not attempt to visit malformed links as they may leverage encoding tricks.',
@@ -300,9 +483,12 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       category: 'url',
       weight: 30,
       severity: 'high',
+      sourceLayer: 'url_structure',
+      location: 'Hostname',
       matchedEvidence: analysis.parsedHostname,
       explanation:
         'The URL uses a raw numeric IP address instead of a registered domain name. Legitimate consumer banks and government agencies always operate under named domain certificates.',
+      whyItMatters: 'Attackers host temporary phishing kits directly on raw cloud/compromised IP addresses to evade domain-reputation filters.',
       recommendation: 'Do not access banking, government, or email services hosted directly on raw IP addresses.',
     });
   }
@@ -315,9 +501,12 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       category: 'url',
       weight: 35,
       severity: 'critical',
+      sourceLayer: 'url_structure',
+      location: 'URL Authority',
       matchedEvidence: `@${analysis.parsedHostname}`,
       explanation:
         'The URL uses the "@" syntax (e.g., https://bank.com@attacker.com) to visually deceive users into thinking they are visiting the legitimate prefix.',
+      whyItMatters: 'Browsers navigate strictly to the domain after "@", making trusted prefixes before "@" purely visual decoys.',
       recommendation: 'Avoid this link completely. Modern browsers interpret the prefix before "@" as username, navigating to the attacker domain.',
     });
   }
@@ -330,6 +519,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       category: 'url',
       weight: 20,
       severity: 'moderate',
+      sourceLayer: 'url_structure',
+      location: 'URL Port',
       matchedEvidence: `:${analysis.port}`,
       explanation: `The URL connects through port ${analysis.port} instead of standard HTTPS (443) or HTTP (80). Malicious servers frequently host portals on obscure ports.`,
       recommendation: 'Exercise high caution. Legitimate financial institutions do not route users through obscure custom ports.',
@@ -344,6 +535,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       category: 'url',
       weight: 25,
       severity: 'high',
+      sourceLayer: 'url_structure',
+      location: 'Top-Level Domain',
       matchedEvidence: `.${analysis.suspiciousTld}`,
       explanation: `The domain uses .${analysis.suspiciousTld}, a top-level domain frequently exploited in phishing campaigns due to low acquisition costs and lenient abuse controls.`,
       recommendation: `Check whether the legitimate company actually operates under .${analysis.suspiciousTld}. Most Indian organizations use .com, .in, or .gov.in.`,
@@ -358,6 +551,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       category: 'url',
       weight: 15,
       severity: 'moderate',
+      sourceLayer: 'url_structure',
+      location: 'Subdomain Hierarchy',
       matchedEvidence: analysis.parsedHostname,
       explanation:
         'The URL has deep subdomain levels (e.g., login.security.update.domain.com). Attackers nest subdomains to push the real apex domain off the visible mobile address bar.',
@@ -373,6 +568,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       category: 'url',
       weight: 20,
       severity: 'moderate',
+      sourceLayer: 'url_structure',
+      location: 'Hostname',
       matchedEvidence: analysis.parsedHostname,
       explanation:
         `The URL uses a public link-shortening service (${analysis.parsedHostname}) that masks the real destination host. Scammers use link shorteners to bypass automated SMS spam filters.`,
@@ -380,7 +577,58 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
     });
   }
 
-  // 7. Lookalike Domain / Typosquatting (Test E)
+  // 7. Punycode IDN Homograph Risk
+  if (analysis.hasPunycode) {
+    indicators.push({
+      ruleId: 'RULE_URL_PUNYCODE',
+      title: 'Internationalized Punycode Domain (IDN Homograph Risk)',
+      category: 'url',
+      weight: 25,
+      severity: 'high',
+      sourceLayer: 'url_structure',
+      location: 'Hostname',
+      matchedEvidence: analysis.parsedHostname,
+      explanation:
+        'The domain uses Punycode ("xn--") encoding to represent non-ASCII Unicode characters, a technique often abused to mimic trusted Latin domain names.',
+      recommendation: 'Verify the exact ASCII punycode spelling carefully before trusting this website.',
+    });
+  }
+
+  // 8. Obfuscated URL Encoding
+  if (analysis.hasObfuscatedEncoding) {
+    indicators.push({
+      ruleId: 'RULE_URL_OBFUSCATION',
+      title: 'Obfuscated URL Percent-Encoding Detected',
+      category: 'url',
+      weight: 20,
+      severity: 'moderate',
+      sourceLayer: 'url_structure',
+      location: 'URL Encoding',
+      matchedEvidence: rawUrl.slice(0, 120),
+      explanation:
+        'The URL contains double-encoded sequences (%25) or encoded characters within the host/path structure designed to evade naive security checks.',
+      recommendation: 'Do not follow heavily percent-encoded links from unsolicited messages.',
+    });
+  }
+
+  // 9. Redirect Parameter Misdirection
+  if (analysis.redirectParams && analysis.redirectParams.length > 0) {
+    indicators.push({
+      ruleId: 'RULE_URL_REDIRECT_PARAM',
+      title: 'External Redirect Query Parameter Detected',
+      category: 'url',
+      weight: 20,
+      severity: 'moderate',
+      sourceLayer: 'url_structure',
+      location: 'Query Parameters',
+      matchedEvidence: analysis.redirectParams[0],
+      explanation:
+        'A query parameter embeds another external URL redirect target. Attackers abuse open redirects on reputable sites or tracking links to silently forward victims to phishing pages.',
+      recommendation: 'Inspect the embedded destination URL carefully before clicking links containing redirect parameters.',
+    });
+  }
+
+  // 10. Lookalike Domain / Typosquatting (Test E)
   if (analysis.lookalikeDetected) {
     indicators.push({
       ruleId: 'RULE_URL_LOOKALIKE',
@@ -388,13 +636,16 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       category: 'url',
       weight: 35,
       severity: 'high',
+      sourceLayer: 'url_structure',
+      dedupeGroup: `brand_spoof_${analysis.lookalikeDetected.brand}`,
+      location: 'Hostname',
       matchedEvidence: analysis.parsedHostname,
       explanation: analysis.lookalikeDetected.explanation,
       recommendation: `Never enter passwords or OTPs on this website. Access the genuine service only at "${analysis.lookalikeDetected.official}".`,
     });
   }
 
-  // 8. Brand Name in Path but not Hostname (Test F)
+  // 11. Brand Name in Path but not Hostname (Test F)
   if (analysis.brandInPath && !analysis.lookalikeDetected) {
     indicators.push({
       ruleId: 'RULE_URL_BRAND_IN_PATH',
@@ -402,6 +653,9 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       category: 'url',
       weight: 25,
       severity: 'moderate',
+      sourceLayer: 'url_structure',
+      dedupeGroup: `brand_path_${analysis.brandInPath.brand}`,
+      location: 'URL Path / Query',
       matchedEvidence: analysis.path,
       explanation:
         `The URL path contains the brand name "${analysis.brandInPath.brand.toUpperCase()}", but the actual hosting domain is "${analysis.parsedHostname}". Attackers frequently place trusted brand names in the subfolder or query path of unverified cloud storage or file-hosting providers to deceive victims.`,

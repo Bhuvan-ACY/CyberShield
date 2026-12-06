@@ -17,6 +17,10 @@ export function generateStructuredRecommendations(
     ruleIds.has('RULE_ARREST_COERCION') ||
     ruleIds.has('RULE_ARREST_ISOLATION') ||
     ruleIds.has('RULE_ARREST_EXTORTION') ||
+    ruleIds.has('RULE_CONTENT_ARREST_AGENCY') ||
+    ruleIds.has('RULE_CONTENT_ARREST_COERCION') ||
+    ruleIds.has('RULE_CONTENT_ARREST_ISOLATION') ||
+    ruleIds.has('RULE_CONTENT_ARREST_EXTORTION') ||
     primaryCategory === 'digital_arrest'
   ) {
     recommendations.push({
@@ -78,42 +82,60 @@ export function generateStructuredRecommendations(
   }
 
   // --- 2. PHISHING & CREDENTIAL THEFT ---
-  if (ruleIds.has('RULE_PHISH_OTP') || ruleIds.has('RULE_PHISH_SUSP_LINK_REQUEST') || ruleIds.has('RULE_PHISH_KYC')) {
+  if (
+    ruleIds.has('RULE_PHISH_OTP') ||
+    ruleIds.has('RULE_PHISH_SUSP_LINK_REQUEST') ||
+    ruleIds.has('RULE_PHISH_KYC') ||
+    ruleIds.has('RULE_CONTENT_PHISH_OTP') ||
+    ruleIds.has('RULE_CONTENT_PHISH_LINK_REQUEST') ||
+    ruleIds.has('RULE_CONTENT_PHISH_KYC') ||
+    ruleIds.has('RULE_CONTENT_CREDENTIAL_HARVEST') ||
+    ruleIds.has('RULE_CONTENT_SENSITIVE_COLLECTOR') ||
+    ruleIds.has('RULE_CONTENT_CROSS_ORIGIN_FORM') ||
+    ruleIds.has('RULE_CONTENT_INSECURE_LOGIN') ||
+    ruleIds.has('RULE_CONTENT_MIXED_HTTP_FORM')
+  ) {
     recommendations.push({
       id: 'REC_PHISH_KEEP_OTP_SECRET',
       title: 'Do Not Disclose OTPs, Passwords, or PINs',
       priority: 'immediate',
       category: 'phishing',
       actionInstructions:
-        'Do NOT share the OTP or click confirmation links. If you already shared an OTP, contact your bank immediately to freeze your account/cards.',
+        'Do NOT share the OTP or enter banking passwords or PINs on suspicious pages, and do not click confirmation links. If you already shared an OTP, contact your bank immediately to freeze your account/cards.',
       explanation:
-        'An OTP is the final barrier protecting your account. Sharing it authorizes transactions directly to the attacker.',
-      relatedRuleIds: ['RULE_PHISH_OTP'],
+        'An OTP or account password authorizes access directly to your account; phishing forms transmit submitted inputs directly to attackers.',
+      relatedRuleIds: ['RULE_PHISH_OTP', 'RULE_CONTENT_PHISH_OTP', 'RULE_CONTENT_SENSITIVE_COLLECTOR', 'RULE_CONTENT_CREDENTIAL_HARVEST'],
     });
 
     recommendations.push({
       id: 'REC_PHISH_OFFICIAL_PORTAL',
-      title: 'Verify via Official Mobile App or Banking Branch',
+      title: 'Verify Organization Identity via Official Channels',
       priority: 'next_steps',
       category: 'phishing',
       actionInstructions:
-        'If you suspect your KYC, PAN card, or electricity account has an issue, visit your bank branch or log in directly via the official banking app downloaded from Google Play or App Store.',
+        'Verify the organization independently through its official mobile app or manually typed official website before acting on KYC, verification, or account suspension warnings.',
       explanation:
-        'Links in SMS or WhatsApp messages frequently lead to cloned credential-harvesting phishing portals.',
-      relatedRuleIds: ['RULE_PHISH_KYC', 'RULE_PHISH_SUSP_LINK_REQUEST'],
+        'Links in SMS, emails, or search ads frequently lead to cloned credential-harvesting portals.',
+      relatedRuleIds: ['RULE_PHISH_KYC', 'RULE_PHISH_SUSP_LINK_REQUEST', 'RULE_CONTENT_PHISH_KYC'],
     });
 
-    recommendations.push({
-      id: 'REC_PHISH_FREEZE_ACCOUNT',
-      title: 'Emergency Account Freeze if Credentials Disclosed',
-      priority: 'immediate',
-      category: 'phishing',
-      actionInstructions:
-        'If you already shared your credentials or OTP, immediately call your bank to block debit cards, net banking access, and UPI VPAs.',
-      explanation:
-        'Freezing digital access halts automated unauthorized fund drain before attackers can transfer money out.',
-      relatedRuleIds: ['RULE_PHISH_OTP'],
-    });
+    if (
+      ruleIds.has('RULE_PHISH_OTP') ||
+      ruleIds.has('RULE_CONTENT_PHISH_OTP') ||
+      ruleIds.has('RULE_CONTENT_SENSITIVE_COLLECTOR')
+    ) {
+      recommendations.push({
+        id: 'REC_PHISH_FREEZE_ACCOUNT',
+        title: 'Emergency Account Freeze if Credentials Disclosed',
+        priority: 'immediate',
+        category: 'phishing',
+        actionInstructions:
+          'If you already shared your credentials or OTP, immediately call your bank to block debit cards, net banking access, and UPI VPAs.',
+        explanation:
+          'Freezing digital access halts automated unauthorized fund drain before attackers can transfer money out.',
+        relatedRuleIds: ['RULE_PHISH_OTP', 'RULE_CONTENT_PHISH_OTP'],
+      });
+    }
   }
 
   // --- 3. FINANCIAL FRAUD & ADVANCE-FEE SCAMS ---
@@ -121,6 +143,10 @@ export function generateStructuredRecommendations(
     ruleIds.has('RULE_FIN_ADVANCE_FEE') ||
     ruleIds.has('RULE_FIN_INVESTMENT_LURE') ||
     ruleIds.has('RULE_FIN_URGENT_TRANSFER') ||
+    ruleIds.has('RULE_CONTENT_FIN_ADVANCE_FEE') ||
+    ruleIds.has('RULE_CONTENT_FIN_INVESTMENT_LURE') ||
+    ruleIds.has('RULE_CONTENT_FIN_URGENT_TRANSFER') ||
+    ruleIds.has('RULE_CONTENT_FIN_UNSOLICITED_CREDENTIALS') ||
     primaryCategory === 'financial_fraud'
   ) {
     recommendations.push({
@@ -152,25 +178,33 @@ export function generateStructuredRecommendations(
     });
   }
 
-  // --- 4. SUSPICIOUS URLS & LOOKALIKE DOMAINS ---
+  // --- 4. SUSPICIOUS URLS, LOOKALIKE DOMAINS & BRAND MISMATCHES ---
+  const hasBrandContentMismatch = Array.from(ruleIds).some((id) =>
+    id.startsWith('RULE_CONTENT_BRAND_MISMATCH_')
+  );
   if (
     ruleIds.has('RULE_URL_LOOKALIKE') ||
     ruleIds.has('RULE_URL_IP_HOST') ||
     ruleIds.has('RULE_URL_SUSP_TLD') ||
     ruleIds.has('RULE_URL_BRAND_IN_PATH') ||
     ruleIds.has('RULE_URL_SHORTENER') ||
-    ruleIds.has('RULE_URL_EMBED_AUTH')
+    ruleIds.has('RULE_URL_EMBED_AUTH') ||
+    ruleIds.has('RULE_URL_PUNYCODE') ||
+    ruleIds.has('RULE_URL_REDIRECT_PARAM') ||
+    ruleIds.has('RULE_URL_OBFUSCATION') ||
+    ruleIds.has('RULE_CONTENT_SUSPICIOUS_EXTERNAL_LINKS') ||
+    hasBrandContentMismatch
   ) {
     recommendations.push({
       id: 'REC_URL_DO_NOT_CLICK',
-      title: 'Do Not Open or Authenticate on Unverified Domains',
+      title: 'Do Not Enter Credentials or Download Files from This Website',
       priority: 'immediate',
       category: 'url',
       actionInstructions:
-        'Do not visit the destination link or input personal identifiers. Close the browser tab if opened.',
+        'Close the website tab safely, do not submit forms or passwords, and avoid downloading APKs or executable installers offered on this domain.',
       explanation:
-        'The web address exhibits structural deceptive characteristics (lookalike hostname, non-standard port, or suspicious TLD) typical of credential phishing.',
-      relatedRuleIds: ['RULE_URL_LOOKALIKE', 'RULE_URL_IP_HOST', 'RULE_URL_SUSP_TLD'],
+        'Suspicious domain structures, lookalike branding, or flagged outbound links indicate elevated phishing or malware delivery risk.',
+      relatedRuleIds: ['RULE_URL_LOOKALIKE', 'RULE_URL_IP_HOST', 'RULE_URL_SUSP_TLD', 'RULE_CONTENT_SUSPICIOUS_EXTERNAL_LINKS'],
     });
 
     recommendations.push({
@@ -179,9 +213,9 @@ export function generateStructuredRecommendations(
       priority: 'preventive',
       category: 'url',
       actionInstructions:
-        'Always type the official URL (e.g., onlinesbi.sbi, hdfcbank.com, incometax.gov.in) manually into your browser address bar or use bookmark links.',
+        'Verify the organization’s identity through independently obtained official channels and manually enter trusted addresses (e.g., sbi.co.in, hdfcbank.com, incometax.gov.in).',
       explanation:
-        'Manually typing verified domain names prevents falling victim to typosquatting, character substitutions, and homoglyph attacks.',
+        'Manually navigating to independently verified domains prevents falling victim to typosquatting, brand impersonation, and deceptive redirect parameters.',
       relatedRuleIds: ['RULE_URL_LOOKALIKE', 'RULE_URL_BRAND_IN_PATH'],
     });
   }

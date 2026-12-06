@@ -23,6 +23,8 @@ import {
   CheckCircle2,
   AlertTriangle,
   Trash2,
+  Globe,
+  SearchCheck,
 } from 'lucide-react';
 
 const COMMON_PERMISSIONS = [
@@ -39,9 +41,10 @@ const COMMON_PERMISSIONS = [
 
 export const AnalysisForm: React.FC = () => {
   const navigate = useNavigate();
-  const { analyze, isAnalyzing } = useAnalysis();
+  const { analyze, inspectWebsiteForUrl, isAnalyzing, isInspectingWebsite } = useAnalysis();
 
   const [activeTab, setActiveTab] = useState<string>('message');
+  const [websiteConsent, setWebsiteConsent] = useState<boolean>(false);
 
   // Form states
   const [messageText, setMessageText] = useState<string>('');
@@ -130,6 +133,37 @@ export const AnalysisForm: React.FC = () => {
     setQrDecodeError(null);
   };
 
+  const handlePassiveUrlAnalyze = () => {
+    setValidationError(null);
+    const trimmed = urlInput.trim();
+    if (!trimmed) {
+      setValidationError('Please enter a URL to inspect.');
+      return;
+    }
+    analyze({
+      type: 'url',
+      url: trimmed,
+    });
+    navigate('/app/analyze/results');
+  };
+
+  const handleExplicitWebsiteInspect = (requireCheckboxConsent: boolean) => {
+    setValidationError(null);
+    const trimmed = urlInput.trim();
+    if (!trimmed) {
+      setValidationError('Please enter a URL to inspect.');
+      return;
+    }
+    if (requireCheckboxConsent && !websiteConsent) {
+      setValidationError(
+        'Please confirm explicit consent below before running Complete URL Assessment with remote website retrieval, or use "ANALYZE URL" for passive local parsing.'
+      );
+      return;
+    }
+    void inspectWebsiteForUrl(trimmed);
+    navigate('/app/analyze/results');
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setValidationError(null);
@@ -149,15 +183,8 @@ export const AnalysisForm: React.FC = () => {
         messageText: trimmed,
       });
     } else if (activeTab === 'url') {
-      const trimmed = urlInput.trim();
-      if (!trimmed) {
-        setValidationError('Please enter a URL to inspect.');
-        return;
-      }
-      analyze({
-        type: 'url',
-        url: trimmed,
-      });
+      handlePassiveUrlAnalyze();
+      return;
     } else if (activeTab === 'qr') {
       if (!qrPayload) {
         setValidationError('Please upload or select an image containing a valid QR code to inspect.');
@@ -191,6 +218,7 @@ export const AnalysisForm: React.FC = () => {
   const handleClear = () => {
     setMessageText('');
     setUrlInput('');
+    setWebsiteConsent(false);
     setAppName('');
     setPackageId('');
     setInstallationSource('Google Play Store');
@@ -281,7 +309,7 @@ export const AnalysisForm: React.FC = () => {
 
         {/* Tab 2: Standalone URL */}
         {activeTab === 'url' && (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <label htmlFor="url-input" className="text-xs font-semibold text-ink-primary uppercase tracking-wider block">
               Enter Web Link or Domain to Inspect
             </label>
@@ -294,9 +322,98 @@ export const AnalysisForm: React.FC = () => {
               placeholder="https://sbi-verification.top/login or https://incometax.gov.in.security-update.xyz"
             />
 
-            <Alert variant="info" title="Zero-Fetch Static Parser Security Guarantee">
-              CyberShield analyzes URL structure, IP hosts, ports, deceptive subdomains, and suspicious TLDs purely through syntax analysis. We never ping or fetch target websites, ensuring you are safe from exploit payloads or tracking cookies.
+            <Alert variant="info" title="Passive Analysis & Controlled Website Inspection Notice">
+              CyberShield performs passive URL structure analysis without contacting the target website. If you explicitly choose Website Inspection, CyberShield may retrieve eligible public webpage content through a controlled security process. It performs static analysis only and does not execute scripts, submit forms, or interact with the website.
             </Alert>
+
+            {/* Two Distinct Analysis Actions */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+              <div className="p-4 rounded-xl border border-hairline bg-surface-1/40 flex flex-col justify-between space-y-3">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-ink-primary">
+                      Layer 1 — Zero-Network
+                    </span>
+                    <span className="code-chip text-3xs">PASSIVE ONLY</span>
+                  </div>
+                  <p className="text-xs text-ink-muted leading-relaxed">
+                    Analyze the URL structure without contacting the target website.
+                  </p>
+                </div>
+
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="md"
+                  onClick={handlePassiveUrlAnalyze}
+                  isLoading={isAnalyzing}
+                  className="w-full min-h-[44px]"
+                >
+                  <Shield className="h-4 w-4" />
+                  ANALYZE URL
+                </Button>
+              </div>
+
+              <div className="p-4 rounded-xl border border-hairline bg-surface-1/40 flex flex-col justify-between space-y-3">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-ink-primary">
+                      Layer 2 — Static Snapshot
+                    </span>
+                    <span className="code-chip text-3xs">EXPLICIT ACTION</span>
+                  </div>
+                  <p className="text-xs text-ink-muted leading-relaxed">
+                    Retrieve and inspect eligible public webpage content for additional threat indicators.
+                  </p>
+                  <p className="text-2xs text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-md px-2.5 py-1.5 leading-snug">
+                    Warning: Retrieves the public webpage response through SSRF-restricted servers, but never executes scripts, submits forms, or interacts with the site.
+                  </p>
+                </div>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="md"
+                  onClick={() => handleExplicitWebsiteInspect(false)}
+                  isLoading={isInspectingWebsite}
+                  className="w-full min-h-[44px]"
+                >
+                  <Globe className="h-4 w-4" />
+                  INSPECT WEBSITE
+                </Button>
+              </div>
+            </div>
+
+            {/* Combined Two-Layer Assessment Workflow */}
+            <div className="p-4 rounded-xl border border-hairline bg-surface-1/20 space-y-3">
+              <label
+                htmlFor="url-complete-consent"
+                className="flex items-start gap-2.5 text-xs text-ink-primary cursor-pointer select-none leading-relaxed"
+              >
+                <input
+                  id="url-complete-consent"
+                  type="checkbox"
+                  checked={websiteConsent}
+                  onChange={(e) => setWebsiteConsent(e.target.checked)}
+                  className="mt-1 rounded border-hairline shrink-0"
+                />
+                <span>
+                  I consent to CyberShield performing passive URL structure analysis and retrieving eligible public HTML content via controlled security checks (no script execution, cookies, or form submission).
+                </span>
+              </label>
+
+              <Button
+                type="button"
+                variant="secondary"
+                size="md"
+                onClick={() => handleExplicitWebsiteInspect(true)}
+                isLoading={isInspectingWebsite}
+                className="w-full min-h-[44px]"
+              >
+                <SearchCheck className="h-4 w-4" />
+                Run Complete URL Assessment
+              </Button>
+            </div>
           </div>
         )}
 
@@ -486,10 +603,12 @@ export const AnalysisForm: React.FC = () => {
             Clear Form
           </Button>
 
-          <Button type="submit" variant="primary" size="md" isLoading={isAnalyzing} className="w-full sm:w-auto min-h-[44px]">
-            <Shield className="h-4 w-4" />
-            Analyze Threat Heuristics
-          </Button>
+          {activeTab !== 'url' && (
+            <Button type="submit" variant="primary" size="md" isLoading={isAnalyzing} className="w-full sm:w-auto min-h-[44px]">
+              <Shield className="h-4 w-4" />
+              Analyze Threat Heuristics
+            </Button>
+          )}
         </div>
       </form>
     </Card>

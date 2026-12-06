@@ -360,6 +360,46 @@ export const ThreatReportView: React.FC<ThreatReportViewProps> = ({ result }) =>
           </div>
         )}
 
+        {/* Optional Website Content Inspection Snapshot Summary */}
+        {result.websiteAnalysis && result.websiteAnalysis.status !== 'not_requested' && (
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold text-ink-muted uppercase tracking-wider">
+              Website Content Inspection Snapshot ({result.websiteAnalysis.status.toUpperCase()})
+            </h3>
+            <div className="bg-surface-1/40 p-4 rounded-lg border border-hairline space-y-2 text-xs">
+              {result.websiteAnalysis.extraction?.metadata ? (
+                <>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="p-2 bg-canvas rounded border border-hairline">
+                      <span className="text-3xs uppercase text-ink-muted block">Page Title</span>
+                      <strong>{result.websiteAnalysis.extraction.metadata.title || '(None)'}</strong>
+                    </div>
+                    <div className="p-2 bg-canvas rounded border border-hairline">
+                      <span className="text-3xs uppercase text-ink-muted block">HTTP Status / Type</span>
+                      <strong className="font-mono">
+                        {result.websiteAnalysis.extraction.metadata.httpStatus} · {result.websiteAnalysis.extraction.metadata.contentType}
+                      </strong>
+                    </div>
+                    <div className="p-2 bg-canvas rounded border border-hairline">
+                      <span className="text-3xs uppercase text-ink-muted block">Forms / Password Inputs</span>
+                      <strong className="font-mono">
+                        {result.websiteAnalysis.extraction.forms.length} forms / {result.websiteAnalysis.extraction.passwordFieldCount} pwd
+                      </strong>
+                    </div>
+                  </div>
+                  <div className="text-2xs font-mono text-ink-muted break-all">
+                    Final URL: {result.websiteAnalysis.extraction.metadata.finalUrl}
+                  </div>
+                </>
+              ) : (
+                <p className="text-ink-muted">
+                  {result.websiteAnalysis.errorMessage || 'Website content could not be retrieved.'}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* Section 4: Mathematical Scoring Breakdown */}
         {result.scoreBreakdown && (
           <div className="space-y-3">

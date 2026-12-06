@@ -47,6 +47,24 @@ export function formatAssessmentPlainText(
     lines.push('');
   }
 
+  if (result.websiteAnalysis && result.websiteAnalysis.status !== 'not_requested') {
+    lines.push('--- WEBSITE CONTENT INSPECTION SNAPSHOT ---');
+    lines.push(`Inspection Status: ${result.websiteAnalysis.status.toUpperCase()}`);
+    if (result.websiteAnalysis.extraction?.metadata) {
+      const m = result.websiteAnalysis.extraction.metadata;
+      lines.push(`Page Title: ${sanitize(m.title || '(none)')}`);
+      lines.push(`Final URL: ${m.finalUrl}`);
+      lines.push(`HTTP Status: ${m.httpStatus} (${m.contentType})`);
+      lines.push(
+        `Forms Detected: ${result.websiteAnalysis.extraction.forms.length} (Password Inputs: ${result.websiteAnalysis.extraction.passwordFieldCount})`
+      );
+      lines.push(`External Links: ${result.websiteAnalysis.extraction.externalLinkCount}`);
+    } else if (result.websiteAnalysis.errorMessage) {
+      lines.push(`Retrieval Note: ${result.websiteAnalysis.errorMessage}`);
+    }
+    lines.push('');
+  }
+
   lines.push('--- RECOMMENDED ACTIONS ---');
   result.actionChecklist.forEach((action, i) => lines.push(`${i + 1}. ${action}`));
   lines.push('');

@@ -18,7 +18,7 @@ export function deduplicateIndicatorsWithSavings(indicators: ThreatIndicator[]):
 
   const rawSum = indicators.reduce((acc, ind) => acc + ind.weight, 0);
 
-  // Map to hold unique rules by ruleId, taking highest weight if duplicate occurs
+  // Map to hold unique rules by ruleId, taking highest weight/specificity if duplicate occurs
   const ruleMap = new Map<string, ThreatIndicator>();
 
   for (const item of indicators) {
@@ -26,14 +26,39 @@ export function deduplicateIndicatorsWithSavings(indicators: ThreatIndicator[]):
     if (!existing) {
       ruleMap.set(item.ruleId, item);
     } else {
-      // If same rule triggered again, keep the one with longer/more specific evidence
-      if (item.matchedEvidence.length > existing.matchedEvidence.length) {
+      // If same rule triggered again, keep the one with higher weight or longer/more specific evidence
+      if (
+        item.weight > existing.weight ||
+        (item.weight === existing.weight && item.matchedEvidence.length > existing.matchedEvidence.length)
+      ) {
         ruleMap.set(item.ruleId, item);
       }
     }
   }
 
-  const uniqueList = Array.from(ruleMap.values());
+  // Collapse indicators sharing an explicit semantic dedupeGroup (cross-module deduplication)
+  const dedupeGroupMap = new Map<string, ThreatIndicator>();
+  const ungroupedOrWinning: ThreatIndicator[] = [];
+
+  for (const item of ruleMap.values()) {
+    if (!item.dedupeGroup) {
+      ungroupedOrWinning.push(item);
+      continue;
+    }
+
+    const existingGroupWinner = dedupeGroupMap.get(item.dedupeGroup);
+    if (!existingGroupWinner) {
+      dedupeGroupMap.set(item.dedupeGroup, item);
+    } else if (
+      item.weight > existingGroupWinner.weight ||
+      (item.weight === existingGroupWinner.weight &&
+        item.matchedEvidence.length > existingGroupWinner.matchedEvidence.length)
+    ) {
+      dedupeGroupMap.set(item.dedupeGroup, item);
+    }
+  }
+
+  const uniqueList = [...ungroupedOrWinning, ...Array.from(dedupeGroupMap.values())];
 
   // Filter overlapping spans: if rule A and rule B span the exact same region, keep higher weight
   const filtered: ThreatIndicator[] = [];

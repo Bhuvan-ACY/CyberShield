@@ -60,9 +60,14 @@ export const FindingsAccordion: React.FC<FindingsAccordionProps> = ({ findings }
           <div className="space-y-4">
             {/* Matched Evidence quote */}
             <div className="space-y-1.5">
-              <span className="text-xs font-semibold text-ink-primary uppercase tracking-wider block">
-                Matched Evidence Excerpt
-              </span>
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-xs font-semibold text-ink-primary uppercase tracking-wider block">
+                  Matched Evidence Excerpt
+                </span>
+                {finding.location && (
+                  <span className="code-chip text-3xs">Location: {finding.location}</span>
+                )}
+              </div>
               <div className="bg-canvas border border-hairline rounded-md p-3 font-mono text-xs sm:text-sm text-ink-dark overflow-x-auto select-all leading-relaxed">
                 "{finding.matchedEvidence}"
               </div>
@@ -75,6 +80,16 @@ export const FindingsAccordion: React.FC<FindingsAccordionProps> = ({ findings }
               </span>
               <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{finding.explanation}</p>
             </div>
+
+            {/* Why it matters (when provided by content/URL detector) */}
+            {finding.whyItMatters && (
+              <div className="space-y-1">
+                <span className="text-xs font-semibold text-ink-primary uppercase tracking-wider block">
+                  Why It Matters
+                </span>
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{finding.whyItMatters}</p>
+              </div>
+            )}
 
             {/* Recommendation */}
             <div className="bg-surface-1 border border-hairline rounded-lg p-3.5 space-y-1.5 leading-relaxed">

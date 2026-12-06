@@ -160,7 +160,7 @@ export const DetailedUrlInspectionCard: React.FC<DetailedUrlInspectionCardProps>
       <div className="flex items-center gap-2.5 text-xs text-ink-muted pt-3 border-t border-hairline/80 leading-relaxed">
         <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
         <span className="leading-relaxed">
-          CyberShield treats all submitted web addresses as inert text. Never clicks or dispatches HTTP requests.
+          Passive URL inspection evaluates submitted web addresses locally as inert text without connecting to the destination. Optional Website Content Inspection is triggered only on explicit user action.
         </span>
       </div>
     </div>

@@ -47,10 +47,10 @@ export const AnalyzePage: React.FC = () => {
         <div className="p-4 rounded-lg border border-hairline bg-canvas space-y-2">
           <div className="flex items-center gap-2 text-ink-dark font-semibold text-xs uppercase tracking-wider">
             <Eye className="h-4 w-4 text-cobalt" />
-            Static URL Security
+            Two-Layer URL Security
           </div>
           <p className="text-xs text-ink-muted leading-relaxed">
-            We inspect domain structure, non-standard ports, and brand lookalikes without connecting to or executing malicious destination web servers.
+            Passive URL parsing runs locally with zero network calls. Optional Website Inspection retrieves static public HTML through SSRF-restricted servers without executing scripts or submitting forms.
           </p>
         </div>
       </div>
