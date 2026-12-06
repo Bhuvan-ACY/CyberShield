@@ -242,9 +242,6 @@ export const BeyondVisibleThreatSection: React.FC = () => {
                     FORENSIC_TRIAGE_RUNNER // LIVE PARSER
                   </span>
                 </div>
-                <span className="font-mono text-3xs text-neutral-300 font-bold uppercase tracking-wider">
-                  CLIENT-SIDE HEURISTIC PASS
-                </span>
               </div>
 
               {/* Animated Horizontal Neutral Scanning Laser */}
