@@ -132,28 +132,27 @@ export const ResultsPage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Top action bar & View Toggle */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-hairline print:hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-outline-variant print:hidden">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="code-chip">TRIAGE VERDICT</span>
-            <span className="text-3xs font-mono text-ink-muted">
-              {currentResult.reportId || 'CS-LOCAL'}
-            </span>
+          <div className="mb-1">
+            <span className="code-chip whitespace-nowrap">TRIAGE VERDICT</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-ink-primary">Threat Assessment Result</h1>
-          <p className="text-xs text-ink-muted">Analyzed: {currentResult.analyzedAt} IST</p>
+          <h1 className="font-mono text-headline-md font-bold text-text-primary">
+            Threat Assessment Result
+          </h1>
+          <p className="text-body-sm text-on-surface-variant">Analyzed: {currentResult.analyzedAt} IST</p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0 flex-wrap w-full sm:w-auto">
           {/* View Tab Switcher */}
-          <div className="inline-flex rounded-lg border border-hairline p-1 bg-surface-1">
+          <div className="inline-flex rounded border border-outline-variant p-1 bg-surface-container-low w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setActiveTab('interactive')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono font-semibold transition-colors ${
                 activeTab === 'interactive'
-                  ? 'bg-canvas text-ink-primary shadow-sm'
-                  : 'text-ink-muted hover:text-ink-primary'
+                  ? 'bg-primary-container text-on-primary-container'
+                  : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
               <LayoutDashboard className="h-3.5 w-3.5" />
@@ -162,10 +161,10 @@ export const ResultsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('report')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono font-semibold transition-colors ${
                 activeTab === 'report'
-                  ? 'bg-canvas text-ink-primary shadow-sm'
-                  : 'text-ink-muted hover:text-ink-primary'
+                  ? 'bg-primary-container text-on-primary-container'
+                  : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
@@ -175,7 +174,7 @@ export const ResultsPage: React.FC = () => {
 
           <Link to="/app/analyze/checklist">
             <Button variant="outline" size="sm" className="shrink-0 gap-1.5">
-              <ShieldAlert className="h-3.5 w-3.5 text-orange-500" />
+              <ShieldAlert className="h-3.5 w-3.5 text-tertiary-container" />
               <span className="hidden sm:inline">Response Checklist</span>
               <span className="code-chip text-3xs font-mono ml-0.5">
                 {currentResult.actionChecklist.length}
@@ -213,45 +212,45 @@ export const ResultsPage: React.FC = () => {
 
               {/* Clear Separation of URL Structure, Website Content, Retrieval Status, and Combined Result */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-xl border border-hairline bg-canvas space-y-2">
+                <div className="p-4 rounded-xl border border-outline-variant bg-surface-container card-hover space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-2xs font-mono uppercase tracking-wider text-ink-secondary font-bold">
+                    <span className="text-label-sm font-mono uppercase tracking-wider text-on-surface-variant font-bold">
                       URL Parsing Score
                     </span>
                     <Badge variant={tierBadgeMap[urlStructureResult.tier]} size="sm">
                       {urlStructureResult.tier.toUpperCase().replace('_', ' ')}
                     </Badge>
                   </div>
-                  <div className="text-2xl font-mono font-extrabold text-ink-primary">
+                  <div className="text-2xl font-mono font-bold text-text-primary">
                     {currentResult.urlStructureScore ?? urlStructureResult.score}
-                    <span className="text-xs font-normal text-ink-muted">/100</span>
+                    <span className="text-xs font-normal text-on-surface-variant">/100</span>
                   </div>
-                  <p className="text-xs text-ink-muted leading-snug">
+                  <p className="text-body-sm text-on-surface-variant leading-snug">
                     Passive client-side inspection ({urlFindings.length} finding{urlFindings.length === 1 ? '' : 's'}). Runs independently without contacting any server.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-hairline bg-canvas space-y-2">
+                <div className="p-4 rounded-xl border border-outline-variant bg-surface-container card-hover space-y-2">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <span className="text-2xs font-mono uppercase tracking-wider text-ink-secondary font-bold">
+                    <span className="text-label-sm font-mono uppercase tracking-wider text-on-surface-variant font-bold">
                       Website Content Score
                     </span>
                     <Badge variant={retrievalBadge.variant} size="sm">
                       {retrievalBadge.label}
                     </Badge>
                   </div>
-                  <div className="text-2xl font-mono font-extrabold text-ink-primary">
+                  <div className="text-2xl font-mono font-bold text-text-primary">
                     {websiteResult.status === 'completed' ||
                     websiteResult.status === 'partially_completed' ? (
                       <>
                         {websiteResult.contentScore}
-                        <span className="text-xs font-normal text-ink-muted">/100</span>
+                        <span className="text-xs font-normal text-on-surface-variant">/100</span>
                       </>
                     ) : (
-                      <span className="text-base font-semibold text-ink-muted">Not Scored</span>
+                      <span className="text-base font-semibold text-on-surface-variant">Not Scored</span>
                     )}
                   </div>
-                  <p className="text-xs text-ink-muted leading-snug">
+                  <p className="text-body-sm text-on-surface-variant leading-snug">
                     {websiteResult.status === 'not_requested'
                       ? 'Optional HTML retrieval has not been requested.'
                       : websiteResult.status === 'pending'
@@ -279,20 +278,20 @@ export const ResultsPage: React.FC = () => {
                   )}
                 </div>
 
-                <div className="p-4 rounded-xl border border-hairline bg-surface-1/40 space-y-2">
+                <div className="p-4 rounded-xl border border-outline-variant bg-surface-elevated card-hover space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-2xs font-mono uppercase tracking-wider text-ink-secondary font-bold">
+                    <span className="text-label-sm font-mono uppercase tracking-wider text-primary font-bold">
                       Combined Assessment
                     </span>
                     <Badge variant={tierBadgeMap[currentResult.tier]} size="sm">
                       {currentResult.tier.toUpperCase().replace('_', ' ')}
                     </Badge>
                   </div>
-                  <div className="text-2xl font-mono font-extrabold text-ink-primary">
+                  <div className="text-2xl font-mono font-bold text-text-primary">
                     {currentResult.score}
-                    <span className="text-xs font-normal text-ink-muted">/100</span>
+                    <span className="text-xs font-normal text-on-surface-variant">/100</span>
                   </div>
-                  <p className="text-xs text-ink-muted leading-snug">
+                  <p className="text-body-sm text-on-surface-variant leading-snug">
                     {currentResult.assessmentMode === 'complete_assessment'
                       ? 'Deduplicated combined verdict merging URL structure + extracted page signals.'
                       : 'Currently reflects passive URL parsing only. Optional Website Inspection can add content context.'}
@@ -383,13 +382,13 @@ export const ResultsPage: React.FC = () => {
 
           {urlResultTab === 'recommendations' && (
             <div className="space-y-6">
-              <div className="border border-hairline rounded-lg bg-canvas p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-hairline">
+              <div className="border border-outline-variant rounded-xl bg-surface-container p-5 sm:p-6 space-y-4">
+                <div className="flex items-center justify-between gap-2 flex-wrap pb-3 border-b border-outline-variant">
                   <div>
-                    <h3 className="font-bold text-lg text-ink-primary">
+                    <h3 className="font-mono font-bold text-lg text-text-primary">
                       Context-Aware Security Recommendations
                     </h3>
-                    <p className="text-xs text-ink-muted">
+                    <p className="text-body-sm text-on-surface-variant">
                       Defensive guidance derived from combined URL structure and webpage content findings
                     </p>
                   </div>
@@ -406,12 +405,12 @@ export const ResultsPage: React.FC = () => {
                   {currentResult.recommendations.map((rec) => (
                     <div
                       key={rec.id}
-                      className="p-4 rounded-lg border border-hairline bg-surface-1/40 space-y-1.5"
+                      className="p-4 rounded-lg border border-outline-variant bg-surface-container-low space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                          <span className="font-bold text-sm text-ink-primary">{rec.title}</span>
+                          <CheckCircle2 className="h-4 w-4 text-primary-container shrink-0" />
+                          <span className="font-mono font-semibold text-sm text-text-primary">{rec.title}</span>
                         </div>
                         <Badge
                           variant={
@@ -502,7 +501,7 @@ export const ResultsPage: React.FC = () => {
           )}
 
           {/* Incident Response Checklist Link Card */}
-          <div className="border border-hairline rounded-lg bg-canvas p-6 sm:p-7 space-y-4 shadow-flat">
+          <div className="border border-outline-variant rounded-xl bg-surface-container p-6 sm:p-7 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2">
@@ -511,7 +510,7 @@ export const ResultsPage: React.FC = () => {
                     {currentResult.actionChecklist.length} ACTIONABLE STEPS
                   </Badge>
                 </div>
-                <h3 className="font-bold text-lg sm:text-xl text-ink-primary tracking-tight">
+                <h3 className="font-mono font-bold text-lg sm:text-xl text-text-primary tracking-tight">
                   Incident Response Checklist
                 </h3>
                 <p className="text-xs sm:text-sm text-ink-muted leading-relaxed max-w-xl">

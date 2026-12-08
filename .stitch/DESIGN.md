@@ -1,332 +1,358 @@
-# Project Design Language
+# DESIGN.md — Stitch Project Visual Design Language
 
-## 1. Design System Overview
-The **Documentation Native** design language (derived from the Drizzle ORM design system) establishes an engineering-first, high-density utilitarian aesthetic tailored for technical products, developer platforms, and data-intensive interfaces. It deliberately eschews marketing fluff, saturated brand gradients, and ornamental graphic devices in favor of structural clarity, information density, and typographical precision.
-
-- **Aesthetic Movement:** High-Density Utilitarian Minimalism / Engineering-Grade Specification.
-- **Achromatic Discipline:** The visual surface runs almost entirely on a cool charcoal-to-white gray ladder. The system possesses **no declared primary brand color** in its custom properties; its identity is defined by visual restraint, stark contrast, and precision alignment.
-- **Atmosphere & Density:** Reads like an impeccably formatted interactive technical specification or documentation workspace rather than a conventional marketing portal. High text density, small label tiers, and hairline-partitioned data grids dominate the visual hierarchy.
-- **Intended Experience:** Communicates uncompromising technical authenticity and reliability. Users evaluate data, code snippets, and structural findings without decorative friction.
+> **Authoritative Source:** Stitch Project `5430801479705139596` (`projects/5430801479705139596`)  
+> **Project Title:** `Cyberpunk Webflow Design System`  
+> **Design System Asset:** `assets/443959ccedca4d38b2db5099322fc997` (`Cyber Defense Core`, v1, `DARK`, `FIDELITY`)  
+> **Scope Note:** Extracted strictly from Stitch MCP project metadata, design system tokens/guidelines, and all retrieved screens. No unobserved application screens, components, or tokens have been invented.
 
 ---
 
-## 2. Design Principles
+## 1. Project Overview & Source Inventory
 
-1. **Achromatic Restraint as Brand Identity:**  
-   Color saturation is withheld by design. The interface relies on a multi-tiered gray scale (`#0a0a0a` to `#ffffff`) rather than loud brand accents, directing complete focus to data structures, code syntax, and documentation.
-2. **Platform & System Authenticity:**  
-   Avoid heavy web fonts. The interface leverages the platform's native `system-ui` stack for prose and two distinct monospace font tiers (`Menlo` at 9.75px and system monospace at 12px) for technical markers, integrating seamlessly into developer and workstation operating systems.
-3. **Planar Boundary Hierarchy:**  
-   Avoid faux depth, skeuomorphic bevels, or deep drop shadows. Separation is achieved through crisp 1px hairline borders (`#cfd9de` / `#e8e8e8`) flush against the `#ffffff` canvas.
-4. **Information Density & Label Dominance:**  
-   Prioritize compact information over excessive vertical whitespace. The workhorse typography level is `label-sm` (12px / 500 weight), allowing dense navigation trees, benchmark panels, and data tables to remain compact and readable.
-5. **Functional Chromatic Signaling:**  
-   Cobalt blue (`#006be6`) is the sole chromatic accent, strictly reserved for external reference links and anchor navigation. It is never used as a generic button fill or surface tint.
+### 1.1 Stitch Project Metadata
 
----
+| Field | Observed Value |
+|---|---|
+| Project Resource Name | `projects/5430801479705139596` |
+| Project ID | `5430801479705139596` |
+| Project Title | `Cyberpunk Webflow Design System` |
+| Project Type | `TEXT_TO_UI_PRO` |
+| Target Device Type | `DESKTOP` |
+| Color Mode | `DARK` |
+| Color Variant | `FIDELITY` |
+| Seed / Override Primary Color | `#00ff66` |
+| Seed / Override Secondary Color | `#39ff14` |
+| Seed / Override Neutral Color | `#0c100e` |
+| Custom Color | `#00ff66` |
+| Associated Design System Asset | `assets/443959ccedca4d38b2db5099322fc997` (`Cyber Defense Core`, `version: "1"`, `source: "harness"`) |
 
-## 3. Visual Identity
+### 1.2 Complete Screen Inventory
 
-- **Canvas & Surface Character:** Pure white `#ffffff` canvas with recessed utility items using `#e8e8e8` (Surface-1). Cards, tables, and sidebars sit flush on the canvas without elevation, bounded by 1px hairline strokes.
-- **Shape Language:** Strictly 8px-dominant (`rounded-lg`) for structural containers, buttons, panels, and input fields. Inline code annotations and micro-syntax tags utilize a tight 2px radius (`rounded-xxs`) to avoid disrupting body text line boxes. Modals use 12px (`rounded-xl`), and avatar elements use 50% (`rounded-full`).
-- **Contrast & Hierarchy:** High-contrast text rendering featuring dark charcoal ink (`#0a0a0a` / `#222222`) against white surfaces, balanced by muted slate text (`#444444`, `#71767b`, `#909090`) for secondary metadata and disabled states.
-
----
-
-## 4. Color System
-
-### 4.1 Structural & Ink Palette
-
-| Token | Hex Value | Role | Usage | Observed On |
-|---|---|---|---|---|
-| `color.ink-dark` | `#0a0a0a` | Deepest Ink | Primary CTA button fills, tightest headline weight, checked states | Primary buttons, hero titles |
-| `color.ink-primary` | `#222222` | Primary Text | Standard display headings, primary body headers, editor text | Section headings, card headers, code editor |
-| `color.ink-mid` | `#282b3b` | Structural Dark Gray | Sidebar tree navigation, documentation body copy | Sidebar items, directory file trees |
-| `color.ink-muted` | `#444444` | Secondary Text | Workhorse body paragraph copy, code punctuation, neutral borders | Body copy, table subtext |
-| `color.ink-secondary` | `#4b5563` | Tertiary Text | Metadata labels, timestamp markers, footer subtext | Captions, card metadata |
-| `color.ink-tertiary` | `#71767b` | Muted Ink | Secondary timestamps, contributor handles, minor labels | Card footers, version tags |
-| `color.ink-faint` | `#909090` | Disabled / Placeholder | Form input placeholders, disabled buttons, inactive markers | Search input placeholder |
-| `color.canvas` | `#ffffff` | Base Floor / Surface | Primary page background, card surfaces, dialog backgrounds | Page floor, card interiors |
-| `color.surface-1` | `#e8e8e8` | Recessed Utility Surface | Search box background, release badge background, light borders | Code chip fills, release badges |
-| `color.surface-muted` | `#808080` | Mid-Tone Surface | Secondary chart fills, neutral track indicators | Performance bar tracks |
-| `color.surface-dark` | `#333333` | Dark Surface Variant | Changelog timeline markers, terminal chrome | Timeline nodes, code header chrome |
-| `color.hairline` | `#cfd9de` | Structural Border | Standard 1px card separators, input borders, chip outlines | Card borders, table dividers |
-| `color.shadow` | `#000000` | Shadow Ink | Pure-black shadow tone for low-opacity modal overlays & halos | Modal drop-shadows |
-
-### 4.2 Accent & Semantic Colors
-
-| Token | Hex Value | Role | Usage | Observed On |
-|---|---|---|---|---|
-| `color.cobalt` | `#006be6` | Interactive Anchor Accent | External reference links, documentation citations | Outbound anchor tags |
-| `color.cobalt-light` | `#3e7ff0` | Hover Anchor Accent | Hover states on interactive reference links | Active link hover |
-| `color.error` | `#ba1a1a` | Semantic Danger / Error | Validation errors, high-risk badges | Error callouts |
-| `color.on-error` | `#ffffff` | On-Error Text | Text rendered on error surfaces | Error badge text |
-| `color.error-container`| `#ffdad6` | Error Background | Alert container fill for error states | Error banner background |
-| `color.on-error-container`| `#93000a`| On-Error Container Text | Heading text on error alert containers | Error alert headings |
-
----
-
-## 5. Typography System
-
-The typography architecture uses platform-native system font stacks to ensure instantaneous rendering, zero network overhead, and operating-system harmony.
-
-### 5.1 Font Families
-- **Primary Sans Stack (`font.sans`):** `system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif`  
-  *Behavior:* Resolves to San Francisco on macOS, Segoe UI on Windows, and Noto Sans on Linux.
-- **Inline Micro-Mono Stack (`font.mono-sm`):** `Menlo, ui-monospace, SFMono-Regular, Monaco, Consolas, 'Liberation Mono', monospace`  
-  *Behavior:* Scaled specifically to 9.75px for dense inline code chips within body prose.
-- **Navigation Monospace Stack (`font.mono-md`):** `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace`  
-  *Behavior:* Scaled to 12px for CLI commands, sidebar tree navigation, and status tags.
-
-### 5.2 Typography Scale & Hierarchy
-
-| Level | Size | Weight | Line Height | Letter Spacing | Font Family | Usage |
+| # | Screen Name | Screen ID | Screen Type | Device / Dimensions | Mime Type | Purpose & Available Data |
 |---|---|---|---|---|---|---|
-| `display-xl` | 40px | 700 | 48px | `0` | `font.sans` | Hero headlines ("ORM for you to settle") |
-| `display-xl-mobile` | 30px | 700 | 38px | `0` | `font.sans` | Hero headlines on mobile viewports ($< 768\text{px}$) |
-| `display-lg` | 32px | 600 | 48px | `0` | `font.sans` | Major section titles ("Performance", "Benchmarks") |
-| `display-lg-mobile` | 24px | 600 | 32px | `0` | `font.sans` | Section titles on mobile viewports |
-| `heading-md` | 20px | 500 | 30px | `0` | `font.sans` | Sub-section labels, category groupings |
-| `heading-sm` | 18px | 600 | 27px | `0` | `font.sans` | Feature card headings, panel headers |
-| `body-lg` | 16px | 400 | 24px | `0` | `font.sans` | Introductory copy, reading passages |
-| `body-md` | 14px | 400 | 21px | `0` | `font.sans` | Workhorse body paragraph copy |
-| `body-bold` | 14px | 700 | 21px | `0` | `font.sans` | Inline paragraph emphasis, bold table copy |
-| `button-md` | 14px | 600 | 21px | `0` | `font.sans` | Button labels, primary action triggers |
-| `label-md` | 14px | 600 | 21px | `0` | `font.sans` | Runtime chip labels, integration names |
-| `label-sm` | 12px | 500 | 17px | `0` | `font.sans` | Dominant UI label (navigation, metadata, table rows) |
-| `label-upper` | 10px | 600 | 15px | `0.05em` | `font.sans` | Uppercase section dividers, table column headers |
-| `mono-sm` | 9.75px | 500 | 14px | `0` | `font.mono-sm` | Inline code chips, micro syntax annotations |
-| `mono-md` | 12px | 500 | 16px | `0` | `font.mono-md` | Sidebar tree entries, CLI snippets, version tags |
+| 1 | `Extracted text from https://cordon.webflow.io/` | `3f966206483e49b7abd35de1dd04d902` | `DOCUMENT` | `0x0` (instance `600x600`) | `text/markdown` | Source content specification for the Cordon AI-powered security operations landing page (headline copy, 4 feature pillars, 3 capability tiers, workflow steps, telemetry hub copy, CTA, and footer links). |
+| 2 | `Cordon - AI-Powered Security Operations` | `f99aee767bbf40728972deedf3b4a1c2` | `DESIGN` | `DESKTOP` (`2560x9116`; instance `1280x4556`) | `text/html`, `image/png` | Complete desktop landing page implementation in Tailwind CSS + Google Fonts (`Inter`, `JetBrains Mono`) + `Material Symbols Outlined`, containing the full visual token configuration, layout grids, surface hierarchy, cards, navigation, banners, and footer. |
 
 ---
 
-## 6. Spacing System
+## 2. Visual Philosophy & Aesthetic Direction
 
-Spacing is built on an integrated **8px and 12px structural cadence**, creating a compact, rhythmically consistent developer-tool layout.
-
-| Token | Rem Value | Pixel Value | Typical Application |
-|---|---|---|---|
-| `space.xxs` | `0.125rem` | 2px | Micro padding, border offsets |
-| `space.xs` | `0.25rem` | 4px | Inline icon-to-text gap, compact chip vertical padding |
-| `space.sm` | `0.375rem` | 6px | Tight list item spacing, badge internal padding |
-| `space.md` | `0.5rem` | 8px | Vertical component padding (buttons, inputs), grid gaps |
-| `space.base` | `0.75rem` | 12px | Horizontal component padding (buttons, chips), card padding |
-| `space.lg` | `1rem` | 16px | Standard container gutter, card header gap |
-| `space.xl` | `1.25rem` | 20px | Section sub-gap, mobile page margin |
-| `space.2xl` | `2.5rem` | 40px | Section vertical separation, desktop page margin |
-| `space.3xl` | `4rem` | 64px | Major section breaks, hero vertical breathing room |
-
-- **Container Max-Width:** `1280px` bounded container.
-- **Page Margin:** `40px` (`space.2xl`) on desktop, collapsing to `20px` (`space.xl`) on mobile viewports.
-- **Component Padding Workhorse:** `8px 12px` (`space.md` vertically $\times$ `space.base` horizontally).
+- **Core Theme (`Cyber Defense Core`):** High-contrast, dark-mode-first tactical cybersecurity interface combining terminal-inspired monospace precision (`JetBrains Mono`) with clean editorial body legibility (`Inter`).
+- **Atmosphere & Polarity:** Deep obsidian-slate backgrounds (`#101412`, `#0b0f0d`, `#0c100e`) paired with phosphor-green / cyber-emerald interactive accents (`#00ff66`, `#edffe8`, `#2ff801`) and subtle sage-tinted borders (`#3b4b3a`, `#849581`).
+- **Tactile Hierarchy:** Depth is conveyed primarily through stepped dark surface containers (`#0b0f0d` -> `#101412` -> `#181c1a` -> `#1c201e` -> `#19272D` -> `#272b29` -> `#323633`) and hairline borders (`border-outline-variant` / `#3b4b3a`), reserving glow/elevation shadows (`shadow-lg`, `shadow-primary-container/20`) for focal interactive triggers and central telemetry hubs.
+- **Visual Assets Style:** Isometric and radial wireframe cyber-defense illustrations rendered in dark slate and phosphor-green accents inside bordered visual frames.
 
 ---
 
-## 7. Border Radius System
+## 3. Color System & Semantic Palette
 
-Corner geometry is standardized around an **8px dominant radius**, paired with a specialized **2px annotation tier** for micro code tokens.
+### 3.1 Seed & Brand Accent Colors
 
-| Token | Value | Typical Component Usage |
+| Token / Role | Hex | Usage in Observed Project |
 |---|---|---|
-| `radius.none` | `0px` | Full-bleed editorial containers, top navbar floor |
-| `radius.xxs` | `2px` | Inline code annotation chips (`code-inline`), micro syntax tags |
-| `radius.xs` | `3px` | Secondary small UI surfaces, micro badges |
-| `radius.sm` | `4px` | Form checkboxes, tree navigation active highlight |
-| `radius.md` | `5px` | Release progress badges, specialized status chips |
-| `radius.lg` | `8px` | **Dominant System Radius:** Standard cards, panels, buttons, text inputs, chip grids |
-| `radius.xl` | `12px` | Floating modal dialogs, search overlay panels |
-| `radius.full`| `50%` / `9999px` | User avatars, circular radio button indicators |
+| `primary-container` / `overridePrimaryColor` / `customColor` | `#00ff66` | Primary CTA button fill (`Book a demo`), logo mark square, active card border hover (`hover:border-primary-container`), section accent icon tint, full-bleed CTA banner background, telemetry hub icon tint. |
+| `primary` | `#edffe8` | High-luminance mint-white primary foreground accent (pill badge text, wireframe highlight tint, hover link text). |
+| `on-primary` | `#003911` | Dark forest foreground paired with `primary`. |
+| `on-primary-container` | `#007128` | Deep emerald foreground used on `primary-container` surfaces (e.g., CTA banner text, button text). |
+| `primary-fixed` | `#6bff83` | Fixed bright phosphor green accent. |
+| `on-primary-fixed` | `#002107` | Foreground on `primary-fixed`. |
+| `primary-fixed-dim` / `surface-tint` | `#00e55b` | Dimmed primary green / surface tint. |
+| `on-primary-fixed-variant` | `#00531b` | Secondary foreground on fixed primary surfaces. |
+| `secondary` | `#d7ffc5` | Pale cyber-lime secondary accent. |
+| `on-secondary` | `#053900` | Foreground on `secondary`. |
+| `secondary-container` / `overrideSecondaryColor` (approx `#39ff14`) | `#2ff801` | Secondary neon-green container accent (seed `#39ff14` in theme metadata). |
+| `on-secondary-container` | `#0f6d00` | Foreground on `secondary-container`. |
+| `secondary-fixed` | `#79ff5b` | Fixed neon-lime accent. |
+| `on-secondary-fixed` | `#022100` | Foreground on `secondary-fixed`. |
+| `secondary-fixed-dim` | `#2ae500` | Dimmed fixed secondary green. |
+| `on-secondary-fixed-variant` | `#095300` | Variant foreground on fixed secondary surfaces. |
+| `accent-lime` | `#E0FF91` | Custom lime highlight token in HTML Tailwind config. |
 
-*Rule:* Buttons never receive pill/full rounding. Buttons strictly match the card default of `8px` (`radius.lg`).
+### 3.2 Neutral, Surface & Text Hierarchy
 
----
+| Token | Hex | Observed Role |
+|---|---|---|
+| `surface-container-lowest` | `#0b0f0d` | Deepest recessed surface (sticky footer background, nested dark inset frames). |
+| `neutral` / `overrideNeutralColor` | `#0c100e` | Seed neutral base in Stitch theme metadata. |
+| `background` / `surface` / `surface-dim` | `#101412` | Primary page canvas background, sticky header backdrop (`bg-surface/80`), dark CTA button fill on `primary-container` banner. |
+| `surface-dark` | `#101820` | Deep navy-charcoal surface token defined in HTML Tailwind config. |
+| `surface-container-low` | `#181c1a` | Low-elevation container surface (central telemetry hub container, icon inset wells). |
+| `surface-container` | `#1c201e` | Default card container surface (`What is Cordon` cards, `Capabilities` cards, pill badge background, image frame background). |
+| `surface-elevated` | `#19272D` | Elevated slate-teal surface token defined in HTML Tailwind config. |
+| `surface-container-high` | `#272b29` | High-elevation container surface (hover/active stepped surface). |
+| `surface-container-highest` / `surface-variant` | `#323633` | Highest container fill / variant surface. |
+| `surface-bright` | `#363a38` | Brightest neutral surface step. |
+| `on-background` / `on-surface` | `#e0e3df` | Primary off-white text on dark backgrounds and surfaces. |
+| `text-primary` | `#FFFFFF` | Pure white high-emphasis heading/text token defined in HTML Tailwind config. |
+| `on-surface-variant` | `#b9ccb5` | Muted sage-gray secondary body copy, nav links, and footer links. |
+| `inverse-surface` | `#e0e3df` | Inverse light surface. |
+| `inverse-on-surface` | `#2d312f` | Text on inverse surface. |
+| `inverse-primary` | `#006e27` | Primary accent on inverse surface. |
 
-## 8. Border System
+### 3.3 Borders, Outlines, Tertiary & Semantic Error Tokens
 
-The visual structure relies on crisp hairline boundaries to organize content without background shading.
-
-- **Hairline Border Color:** `#cfd9de` (`color.hairline`).
-- **Internal Divider Color:** `#e8e8e8` (`color.surface-1`).
-- **Border Width:** Universally `1px` solid.
-- **Component Applications:**
-  - Cards, panels, and chips: `1px solid #cfd9de`.
-  - Secondary buttons and text inputs: `1px solid #cfd9de`.
-  - Panel dividers and table row borders: `1px solid #e8e8e8`.
-- **Focus / Active Stroke:** `border-color: #0a0a0a` with an outline of `2px solid rgba(10, 10, 10, 0.1)`.
-
----
-
-## 9. Elevation and Shadow System
-
-The system operates on an architectural **planar aesthetic**:
-1. **Flat Elevation (Level 0):** All editorial sections, card surfaces, panels, and buttons sit flush on the `#ffffff` canvas with zero drop shadow. Boundary definition is 100% border-driven.
-2. **Interactive Card Halo (Level 1):** Optional subtle halo for hover feedback on clickable cards:
-   ```css
-   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-   ```
-3. **Modal Overlay (Level 2):** Floating search modals and dialogs break the flat plane using a multi-tiered black shadow at 10% opacity:
-   ```css
-   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 20px 25px -5px rgba(0, 0, 0, 0.05);
-   ```
-
----
-
-## 10. Layout System
-
-- **Grid Geometry:** 12-column fluid grid within a `1280px` maximum bounding box.
-- **Section Distribution:**
-  - **Asymmetrical 2-Column Split (8/4):** Main content or interactive tool pane (66.6%) paired with a sidebar tree/metadata navigation pane (33.3%).
-  - **Balanced 2-Column Split (50/50):** Side-by-side performance benchmark cards or comparison panels.
-  - **Multi-Column Chip Grids:** Responsive 2 to 4 column grids for runtime integrations and database badges (`grid-cols-2 md:grid-cols-4 gap-3`).
-- **Full-Width Studio Panel:** Dedicated 100% width container for data-table exploration with fixed sidebar tree on the left and paginated table on the right.
-
----
-
-## 11. Responsive System
-
-- **Desktop ($\ge 1024\text{px}$):** Multi-column split layouts, horizontal top navigation, expanded 40px outer page margins, full 12-column grid.
-- **Tablet ($768\text{px} - 1023\text{px}$):** 2-column benchmark panels remain side-by-side or collapse based on container width; hero headline scales to 32px.
-- **Mobile ($< 768\text{px}$):**
-  - Side-by-side benchmark cards and split sections stack into a single vertical column (`flex-col`).
-  - Outer page margins collapse from 40px (`space-2xl`) to 20px (`space-xl`).
-  - Hero display typography drops from 40px (`display-xl`) to 30px (`display-xl-mobile`).
-  - Top navigation collapses into a compact bar or drawer.
+| Token | Hex | Observed Role |
+|---|---|---|
+| `outline-variant` | `#3b4b3a` | Primary 1px hairline border for cards, pill badge, image frames, header divider, and footer top border. |
+| `outline` | `#849581` | Higher-contrast muted sage border / divider token. |
+| `tertiary` | `#fff9f4` | Warm off-white tertiary token. |
+| `on-tertiary` | `#412d00` | Foreground on `tertiary`. |
+| `tertiary-container` | `#ffd892` | Warm amber-gold container accent. |
+| `on-tertiary-container` | `#795d23` | Foreground on `tertiary-container`. |
+| `tertiary-fixed` | `#ffdea5` | Fixed warm amber token. |
+| `on-tertiary-fixed` | `#271900` | Foreground on `tertiary-fixed`. |
+| `tertiary-fixed-dim` | `#e7c17d` | Dimmed fixed amber token. |
+| `on-tertiary-fixed-variant` | `#5c4209` | Variant foreground on fixed amber surfaces. |
+| `error` | `#ffb4ab` | Error foreground / alert accent. |
+| `on-error` | `#690005` | Text on `error`. |
+| `error-container` | `#93000a` | Deep crimson error container fill. |
+| `on-error-container` | `#ffdad6` | High-contrast text on `error-container`. |
 
 ---
 
-## 12. Component System
+## 4. Typography System
 
-### 12.1 Button Primary (`button-primary`)
-- **Purpose:** Primary call to action (e.g., "Run Analysis", "Get Started").
-- **Visuals:** Background `#0a0a0a`, text `#ffffff`, border `0`, border-radius `8px`, height `48px`, padding `8px 16px`, font `button-md` (14px / 600).
-- **States:** Hover background transitions to `#222222`. Active state adds slight inset opacity.
+### 4.1 Font Families
 
-### 12.2 Button Secondary (`button-secondary`)
-- **Purpose:** Secondary navigation and utility actions (e.g., "Documentation", "Load Sample").
-- **Visuals:** Background `#ffffff`, text `#222222`, border `1px solid #cfd9de`, border-radius `8px`, height `40px`, padding `8px 12px`, font `button-md` (14px / 600).
-- **States:** Hover shifts border to `#222222` and text to `#0a0a0a`.
+- **Display / Headings / Labels (`font-mono`):** `'JetBrains Mono', monospace` — loaded via Google Fonts (`wght@400;500;600;700`).
+- **Body / UI Copy (`font-sans`):** `'Inter', sans-serif` — loaded via Google Fonts (`wght@400;500;600;700`).
+- **Iconography:** `'Material Symbols Outlined'` (`wght,FILL@100..700,0..1`).
 
-### 12.3 Standard Card (`card`)
-- **Purpose:** Universal container for content blocks, features, and finding groups.
-- **Visuals:** Canvas fill `#ffffff`, border `1px solid #cfd9de`, border-radius `8px`, internal padding `12px`.
-- **States:** Static by default; clickable cards receive `box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04)` on hover.
+### 4.2 Type Scale (from `theme.namedTypographies` & Screen HTML)
 
-### 12.4 Studio Panel / Data Table (`studio-panel`)
-- **Purpose:** High-density data grid and structured threat findings.
-- **Visuals:** Canvas fill `#ffffff`, border `1px solid #cfd9de`, border-radius `8px`, padding `0`. Internal rows separated by `1px solid #e8e8e8` horizontal hairlines.
-
-### 12.5 Inline Code Chip (`code-inline`)
-- **Purpose:** Compact syntax tags, parameter names, and technical identifiers.
-- **Visuals:** Background `#e8e8e8`, text `#222222`, border `1px solid #cfd9de`, border-radius `2px`, padding `1px 3px`, typography `mono-sm` (9.75px / 500).
-
-### 12.6 Integration / Runtime Chip (`runtime-chip`)
-- **Purpose:** Display technology integrations, permissions, and categorized tags.
-- **Visuals:** Canvas fill `#ffffff`, border `1px solid #cfd9de`, border-radius `8px`, padding `8px 12px`, typography `label-md` (14px / 600). Includes integrated monochromatic icon.
-
-### 12.7 Text Input (`text-input`)
-- **Purpose:** Form fields and search inputs.
-- **Visuals:** Background `#ffffff`, text `#222222`, placeholder `#909090`, border `1px solid #cfd9de`, border-radius `8px`, height `40px`, padding `8px 12px`, typography `body-md` (14px / 400).
-- **Focus State:** `border-color: #0a0a0a`, outline `2px solid rgba(10, 10, 10, 0.1)`.
-
-### 12.8 Checkbox & Radio
-- **Checkbox:** $16 \times 16\text{px}$, border `1px solid #cfd9de`, border-radius `4px`, background `#ffffff`. Checked: fill `#0a0a0a`, check glyph `#ffffff`.
-- **Radio:** $16 \times 16\text{px}$, circular border `1px solid #cfd9de`, checked: centered `#0a0a0a` dot.
-
-### 12.9 Top Navigation (`top-nav`)
-- **Visuals:** Background `#ffffff`, height `48px`, border-bottom `1px solid #cfd9de`, horizontal padding `8px 16px`. Holds logo/wordmark left, links right.
-
-### 12.10 Tree Nav (`tree-nav`)
-- **Visuals:** Monospace navigation rows using `mono-md` (12px), text `#282b3b`, interactive padding `4px 8px`, border-radius `4px`. Active selection shifts font weight to 600 with subtle left border accent.
+| Role Token | Font Family | Size | Weight | Line Height | Letter Spacing | Observed Usage |
+|---|---|---|---|---|---|---|
+| `headline-lg` | `JetBrains Mono` | `32px` | `700` | `40px` | `-0.02em` | Section titles & major display headings (scaled up to `text-4xl` / `text-5xl` / `text-6xl` in hero & banner on desktop). |
+| `headline-md` | `JetBrains Mono` | `24px` | `600` | `32px` | `normal` | Subsection headings, telemetry hub title, capability group headers. |
+| `headline-sm` | `JetBrains Mono` | `18px` | `600` | `24px` | `normal` | Card titles (`What is Cordon`, `Capabilities`, `How it works` step titles). |
+| `body-lg` | `Inter` | `16px` | `400` | `24px` | `normal` | Hero lead paragraph, section subtitles, prominent descriptive copy. |
+| `body-md` | `Inter` | `14px` | `400` | `20px` | `normal` | Card descriptions, navigation links, primary button labels, footer links. |
+| `body-sm` | `Inter` | `12px` | `400` | `16px` | `normal` | Footer legal/copyright text and compact metadata captions. |
+| `label-md` | `JetBrains Mono` | `12px` | `500` | `16px` | `0.05em` | Eyebrow badges, status tags, monospace action labels, uppercase section tags. |
+| `label-sm` | `JetBrains Mono` | `10px` | `500` | `14px` | `0.05em` | Micro-labels, telemetry tags, compact technical annotations. |
 
 ---
 
-## 13. Interaction States
+## 5. Layout Architecture & Grid System
 
-- **Default:** Clean `#ffffff` surface, `#222222` text, `#cfd9de` hairline border.
-- **Hover:**
-  - Secondary buttons & inputs: border transitions to `#222222`.
-  - Primary button: background shifts from `#0a0a0a` to `#222222`.
-  - Cobalt links: text transitions to `#3e7ff0`.
-- **Focus:** High-visibility outline: `2px solid rgba(10, 10, 10, 0.1)` with `border-color: #0a0a0a`.
-- **Disabled:** Background `#ffffff`, text `#909090`, border `#e8e8e8`, cursor `not-allowed`.
-- **Selected:** Background `#e8e8e8`, border `#0a0a0a`, text `#0a0a0a`, bold font weight.
-
----
-
-## 14. Iconography
-
-- **Style:** Monochromatic, clean line icons (stroke-based, 1.5px to 2px stroke width).
-- **Color:** Matches surrounding text token (`#222222` or `#444444`). Never rendered in saturated colors.
-- **Standard Sizing:**
-  - Micro / Inline: $12 \times 12\text{px}$ or $14 \times 14\text{px}$
-  - Standard Component: $16 \times 16\text{px}$
-  - Action / Hero: $20 \times 20\text{px}$
-- **Alignment:** Aligned with text baseline with `gap: 6px` or `gap: 8px`.
+- **Target Viewport:** Desktop-first (`2560x9116` canvas / `1280x4556` viewport instance in Screen `f99aee767bbf40728972deedf3b4a1c2`).
+- **Container Constraint:** `max-w-7xl mx-auto` (`1280px` max content width) with horizontal padding `px-gutter` (`1.5rem` / `24px`).
+- **Grid Patterns Observed:**
+  - **4-Column Feature Grid:** `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6` (`What is Cordon` 4-card row).
+  - **3-Column Capability Grid:** `grid grid-cols-1 lg:grid-cols-3 gap-8` (`Detect`, `Investigate`, `Respond`).
+  - **12-Column Asymmetric Split (`4 / 4 / 4`):** `grid grid-cols-1 lg:grid-cols-12 gap-8 items-center` with `lg:col-span-4` left steps, `lg:col-span-4` central visual graphic, and `lg:col-span-4` right steps (`How it works` section).
+  - **Footer Multi-Column Grid:** `grid grid-cols-2 md:grid-cols-5 gap-8` (brand column + 4 link columns).
+- **Vertical Rhythm:** Generous section padding (`py-16` to `py-24`) separating full-width bands across the vertical landing page flow.
 
 ---
 
-## 15. Imagery & Illustration
+## 6. Spacing & Sizing Scale
 
-- **Restrained Artwork:** Zero 3D illustrations, photographic banners, or gradient meshes.
-- **Emoji Stacking (Hero Motif):** Three animated rain/drizzle emoji (💧💧💧) stacked above the headline represent the sole non-gray illustrative element.
-- **Avatars:** Contributor and team portraits are strictly circular (`radius.full`), $28 \times 28\text{px}$ or $32 \times 32\text{px}$ with a 1px `#cfd9de` hairline ring.
+Defined directly in `theme.spacings` and screen Tailwind config:
 
----
-
-## 16. Accessibility (WCAG 2.1 AA)
-
-- **Contrast Ratios:**
-  - `#0a0a0a` and `#222222` against `#ffffff` yield $> 14:1$ contrast ratio (exceeds AAA requirement).
-  - Muted text `#444444` against `#ffffff` yields $9.7:1$ contrast ratio.
-  - Cobalt `#006be6` against `#ffffff` yields $4.6:1$ contrast ratio (meets AA minimum).
-- **Focus Rings:** Distinct 2px focus ring on all interactive elements.
-- **Non-Color Indicators:** All status badges pair color with text labels and geometric icons.
-
----
-
-## 17. Page Composition Rules
-
-1. **Header Area:** Clean 48px top bar flush against canvas, featuring wordmark and compact monospace/label links.
-2. **Hero Presentation:** Low-ceremony layout: stacked emoji motif, 40px system-ui headline, immediate integration badge strip, and a two-column distribution.
-3. **Data Grid & Panels:** Content-heavy sections transition into 8px-rounded bordered cards or studio panels without full-bleed background tinting.
-4. **Footer:** Simple white-canvas footer with 40px vertical padding, hairline divider, and 12px muted metadata text.
-
----
-
-## 18. Design Do's
-
-- **DO** maintain the strict achromatic palette (`#0a0a0a` to `#ffffff`) for all primary UI components.
-- **DO** use system-ui at 40px / weight 700 for top-level display headings.
-- **DO** use Menlo at 9.75px for inline code chips and annotation tags.
-- **DO** standardize on 8px corner radiuses for cards, panels, inputs, and buttons.
-- **DO** use 1px hairline borders (`#cfd9de`) exclusively for surface separation.
-- **DO** reserve cobalt blue (`#006be6`) strictly for external links and documentation citations.
-
----
-
-## 19. Design Don'ts
-
-- **DON'T** introduce saturated brand colors (purple, green, orange, teal) on primary action buttons or containers.
-- **DON'T** apply drop shadows to marketing cards or panels.
-- **DON'T** use pill/full radius on buttons; buttons must use 8px.
-- **DON'T** use the 9.75px monospace tier for standard prose or body text.
-- **DON'T** add decorative background gradients or blur glassmorphism behind cards.
-- **DON'T** load heavy custom display web fonts; rely on system-ui.
-
----
-
-## 20. Stitch Screen References
-
-| Screen Name | Screen Resource ID | Purpose | Key Design Contributions |
+| Token | Value | Pixel Equivalent | Observed Usage |
 |---|---|---|---|
-| `DESIGN.md` | `projects/253019097841659487/screens/11622129644366656757` | Primary Design System Specification | Defines complete achromatic gray ladder, system-ui scale, 8px radius standard, and 16 component schemas. |
-| `drizzle.design.md` | `projects/253019097841659487/screens/11622129644366658723` | Canonical Design System Markdown Export | Provides exact machine-readable tokens, frequency counts, and explicit Do's & Don'ts. |
-| `Documentation Native` | `assets/198f7b46b7d34f4ebd379cd4b66d69b4` | Stitch Design System Asset | Establishes token mappings, light-mode palette variables, and component guidelines. |
+| `space-xs` | `0.25rem` | `4px` | Tight icon-to-text gaps, micro padding. |
+| `space-sm` | `0.5rem` | `8px` | Inline badge/button icon gaps (`gap-2`), compact vertical stacking. |
+| `space-md` | `1rem` | `16px` | Standard internal element gaps (`gap-4`), compact card spacing. |
+| `space-lg` / `gutter` | `1.5rem` | `24px` | Grid gutters (`gap-6`), container horizontal padding (`px-gutter`), card padding (`p-6`). |
+| `margin` | `2rem` | `32px` | Section column gaps (`gap-8`), larger container padding (`p-8`). |
+| `space-xl` | `2.5rem` | `40px` | Major vertical block separation. |
 
 ---
 
-## 21. Design Extraction Notes
+## 7. Shape, Border Radius & Elevation
 
-- **Directly Observed:** The absence of a declared brand color in CSS custom properties is confirmed by 1,849 occurrences of `#222222` and 978 occurrences of `#444444`, with `#006be6` occurring strictly 20 times on external reference links.
-- **Derived Cadence:** The 8px and 12px spacing rhythm and 8px dominant corner radius (141 occurrences) are directly verified from the Stitch screen definitions.
-- **Limitations in Stitch Data:** The captured Stitch project is light-mode only. While Drizzle Studio displays dark table interiors, no global dark-mode theme tokens were declared. Secondary navigation hover fills were derived from standard `#e8e8e8` surface tokens.
+### 7.1 Border Radii (Screen HTML `f99aee767bbf40728972deedf3b4a1c2`)
+
+| Token / Class | Value | Observed Usage |
+|---|---|---|
+| `rounded` (`DEFAULT`) | `0.25rem` (`4px`) | Primary CTA buttons, square icon containers (`w-10 h-10 rounded`), thumbnail preview frames. |
+| `rounded-lg` | `0.5rem` (`8px`) | Feature cards (`What is Cordon`), capability cards (`Detect`, `Investigate`, `Respond`). |
+| `rounded-xl` | `0.75rem` (`12px`) | Hero visual wireframe frame (`h-96 rounded-xl`), central `How it works` visual frame, shield/telemetry hub inner icon box. |
+| `rounded-2xl` | `1rem` (`16px`) | Unified Telemetry Hub container (`Connected Signals` section). |
+| `rounded-full` | `9999px` | Top hero eyebrow pill badge (`AI-powered security operations`). |
+
+> **Important Cross-Source Note:** The `Cyber Defense Core` `designMd` prose describes `"Sharp (0px roundedness)"` as an editorial guideline, whereas the actual generated Stitch Screen HTML (`f99aee767bbf40728972deedf3b4a1c2`) configures `borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" }` and applies `rounded`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, and `rounded-full`. See Section 17 & Section 21 for exact reconciliation guidance.
+
+### 7.2 Borders & Elevation
+
+- **Hairline Borders:** `border border-outline-variant` (`1px solid #3b4b3a`) is the default structural boundary on cards, badges, visual frames, and section dividers (`border-t border-outline-variant`, `border-b border-outline-variant`).
+- **Glow & Shadow Tokens:** Generally flat surface-stepped hierarchy; `shadow-lg` is applied selectively to the final banner CTA button (`bg-surface text-on-surface shadow-lg`) and `shadow-lg shadow-primary-container/20` is applied to the Unified Telemetry Hub icon box.
+
+---
+
+## 8. Surface & Container Hierarchy
+
+| Level | Token | Hex | Purpose |
+|---|---|---|---|
+| Level 0 (Recessed) | `surface-container-lowest` | `#0b0f0d` | Footer background, deepest inset regions. |
+| Level 1 (Canvas) | `surface` / `background` | `#101412` | Root page background, sticky header backdrop (`bg-surface/80 backdrop-blur-md`). |
+| Level 2 (Low) | `surface-container-low` | `#181c1a` | Telemetry hub outer panel, inset icon wells. |
+| Level 3 (Base Card) | `surface-container` | `#1c201e` | Primary card surfaces, pill badges, media frames. |
+| Level 4 (Elevated) | `surface-container-high` / `surface-elevated` | `#272b29` / `#19272D` | Elevated interactive states and secondary panel tokens. |
+| Level 5 (Highest) | `surface-container-highest` | `#323633` | Highest neutral container step. |
+
+---
+
+## 9. Navigation & Chrome Architecture
+
+- **Sticky Top Navigation Bar (`<header>`):**
+  - Positioning: `sticky top-0 z-50 border-b border-outline-variant bg-surface/80 backdrop-blur-md`.
+  - Inner container: `max-w-7xl mx-auto px-gutter h-16 flex items-center justify-between`.
+  - Brand Mark: `w-4 h-4 bg-primary-container` square indicator paired with monospace brand wordmark (`CORDON`).
+  - Desktop Nav Links: `hidden md:flex items-center gap-8 text-sm text-on-surface-variant` with `hover:text-on-surface transition-colors` (4 links: `Product`, `Capabilities`, `How it works`, `Company`).
+  - Header Action: Primary CTA button (`Book a demo`, `bg-primary-container text-on-primary-container px-4 py-2 rounded text-sm font-medium`).
+- **Footer (`<footer>`):**
+  - Background & Border: `bg-surface-container-lowest border-t border-outline-variant`.
+  - Multi-column link layout (`Product`, `Capabilities`, `Resources`, `Company`) plus bottom copyright & legal row in `text-xs text-on-surface-variant`.
+
+---
+
+## 10. Core UI Components (Observed Only)
+
+Only components directly observed in Screen `f99aee767bbf40728972deedf3b4a1c2` are documented below:
+
+### 10.1 Eyebrow Pill Badge
+- **Observed Usage:** Hero header tag (`"AI-powered security operations"`).
+- **Styling:** `inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-xs font-mono text-primary`.
+
+### 10.2 Primary & Inverted CTA Buttons
+- **Primary Neon Button:** `bg-primary-container text-on-primary-container font-medium px-6 py-3 rounded hover:opacity-90 transition-opacity` (or `px-4 py-2 text-sm` in header).
+- **Inverted Dark Button (on `primary-container` Banner):** `bg-surface text-on-surface font-medium px-6 py-3 rounded shadow-lg hover:opacity-90 transition-opacity`.
+- **Inline Text Action Link:** `inline-flex items-center gap-1 text-sm font-mono text-primary hover:underline` (used on capability cards).
+
+### 10.3 Feature Cards (`What is Cordon` — 4-Column Grid)
+- **Container:** `bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col justify-between hover:border-primary-container transition-colors group`.
+- **Icon Well:** `w-10 h-10 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary-container mb-4 group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors`.
+- **Typography:** `font-mono font-semibold text-lg text-on-surface mb-2` + `text-sm text-on-surface-variant mb-6`.
+- **Embedded Visual Frame:** `aspect-video rounded bg-surface-container-lowest border border-outline-variant overflow-hidden` containing wireframe illustration.
+
+### 10.4 Capability Cards (`Capabilities` — 3-Column Grid)
+- **Container:** `bg-surface-container border border-outline-variant rounded-lg p-6 flex flex-col`.
+- **Media Header:** Isometric wireframe preview inside `rounded bg-surface-container-lowest border border-outline-variant mb-6 overflow-hidden`.
+- **Content:** Monospace heading (`Detect`, `Investigate`, `Respond`), `body-md` description in `text-on-surface-variant`, and monospace `hover:underline` link.
+
+### 10.5 Step-List Items (`How it works` — 4-4-4 Grid)
+- **Structure:** Stacked numbered/titled items in left and right `lg:col-span-4` columns flanking a central `lg:col-span-4` `rounded-xl border border-outline-variant bg-surface-container` layered wireframe graphic.
+
+### 10.6 Unified Telemetry Hub Panel (`Connected Signals`)
+- **Container:** `bg-surface-container-low border border-outline-variant rounded-2xl p-8 md:p-12`.
+- **Focal Icon Box:** `w-16 h-16 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-center text-primary-container shadow-lg shadow-primary-container/20`.
+
+### 10.7 Full-Bleed Accent CTA Banner
+- **Container:** `bg-primary-container text-on-primary-container py-16 md:py-20` with centered `headline-lg` heading, `body-lg` subcopy, and inverted dark CTA button (`bg-surface text-on-surface shadow-lg`).
+
+---
+
+## 11. Interactive States & Motion
+
+Observed interactive state transitions in Screen `f99aee767bbf40728972deedf3b4a1c2`:
+- **Navigation & Footer Links:** `transition-colors` from `text-on-surface-variant` (`#b9ccb5`) to `text-on-surface` (`#e0e3df`) on hover.
+- **CTA Buttons:** `hover:opacity-90 transition-opacity`.
+- **Feature Cards:** `hover:border-primary-container transition-colors` (`#3b4b3a` -> `#00ff66`), synchronized with child `.group-hover` icon well inversion (`bg-surface-container-low text-primary-container` -> `bg-primary-container text-on-primary-container`).
+- **Inline Text Links:** `hover:underline`.
+- **No Unobserved States:** Focus rings, disabled states, active pressed states, loading skeletons, and modal transitions were not defined in the retrieved Stitch HTML or design system manifest.
+
+---
+
+## 12. Iconography & Imagery Rules
+
+- **Icon Library:** `Material Symbols Outlined` (`font-variation-settings` / variable axes `wght,FILL@100..700,0..1`).
+- **Icon Containers:** Always housed in bounded dark wells (`bg-surface-container-low` or `bg-surface-container` with `border-outline-variant`) rather than floating unframed on the canvas, except inline inside buttons/links.
+- **Illustration Style:** Technical dark-mode isometric and radial network wireframes using `#101412`/`#0b0f0d` backgrounds and `#00ff66`/`#edffe8` linework, framed inside `border-outline-variant` containers with `overflow-hidden`.
+
+---
+
+## 13. Responsive & Breakpoint Behavior
+
+Derived strictly from Tailwind responsive prefixes observed in Screen `f99aee767bbf40728972deedf3b4a1c2`:
+- **Mobile / Base (`< 640px` / `< sm`):** Single-column stacked grids (`grid-cols-1`), compact padding (`p-8`, `py-16`), desktop nav links hidden (`hidden md:flex`), footer 2-column grid (`grid-cols-2`).
+- **`sm` (`>= 640px`):** Horizontal button/action row alignment (`sm:flex-row`).
+- **`md` (`>= 768px`):** Header nav links visible (`md:flex`), 2-column feature grid (`md:grid-cols-2`), 5-column footer (`md:grid-cols-5`), expanded hub/banner padding (`md:p-12`, `md:py-20`).
+- **`lg` (`>= 1024px`):** 4-column feature grid (`lg:grid-cols-4`), 3-column capability grid (`lg:grid-cols-3`), 12-column `4-4-4` workflow split (`lg:grid-cols-12` + `lg:col-span-4`).
+
+---
+
+## 14. Accessibility & Contrast Considerations
+
+- **Dark Surface Polarity:** Primary text (`#e0e3df` and `#FFFFFF`) on `#101412` / `#1c201e` provides high luminance contrast for extended SOC/security reading.
+- **Neon Accent Foreground Pairing:** `#00ff66` (`primary-container`) is never paired with white text; it uses dark `#007128` (`on-primary-container`) or `#101412` (`surface`) for legible dark-on-neon contrast.
+- **Secondary Text:** `#b9ccb5` (`on-surface-variant`) is used for muted copy on `#101412` / `#1c201e`.
+- **Gap Note:** Explicit `:focus-visible` outline styling and ARIA landmarks beyond semantic `<header>`, `<main>`, `<footer>`, `<nav>`, and `<section>` were not specified in the Stitch HTML and should be added during implementation.
+
+---
+
+## 15. Content & Microcopy Tone
+
+- **Voice:** Authoritative, concise, operational, and engineering-centric (`"AI-powered security operations"`, `"Detect"`, `"Investigate"`, `"Respond"`, `"Book a demo"`).
+- **Formatting:** Short uppercase/monospace eyebrow labels (`label-md` with `0.05em` tracking) paired with crisp `Inter` explanations (`body-md` / `body-lg`).
+
+---
+
+## 16. Screen-by-Screen & Section Mapping
+
+| Source | Section / Artifact | Design Patterns Extracted |
+|---|---|---|
+| Screen `3f966206483e49b7abd35de1dd04d902` | Markdown Content Spec | Landing page narrative structure: Hero, 4 feature pillars, 3 capabilities (`Detect`, `Investigate`, `Respond`), `How it works` steps, `Connected Signals`, CTA banner, Footer. |
+| Screen `f99aee767bbf40728972deedf3b4a1c2` | Sticky Header | `bg-surface/80 backdrop-blur-md`, `border-b border-outline-variant`, `h-16`, `max-w-7xl`, square `#00ff66` mark. |
+| Screen `f99aee767bbf40728972deedf3b4a1c2` | Hero | Pill badge (`rounded-full`), `JetBrains Mono` display title, `Inter` lead copy, `#00ff66` CTA, `h-96 rounded-xl` radial wireframe. |
+| Screen `f99aee767bbf40728972deedf3b4a1c2` | What is Cordon | `lg:grid-cols-4`, `surface-container` cards, `hover:border-primary-container`, `group-hover` icon inversion, `aspect-video` wireframe frame. |
+| Screen `f99aee767bbf40728972deedf3b4a1c2` | Capabilities | `lg:grid-cols-3`, isometric card headers, monospace titles, `hover:underline` text links. |
+| Screen `f99aee767bbf40728972deedf3b4a1c2` | How it works | `lg:grid-cols-12` (`4-4-4`), flanked central `rounded-xl` diagram. |
+| Screen `f99aee767bbf40728972deedf3b4a1c2` | Connected Signals | `rounded-2xl bg-surface-container-low`, `shadow-lg shadow-primary-container/20` hub icon. |
+| Screen `f99aee767bbf40728972deedf3b4a1c2` | CTA Banner & Footer | Full-bleed `#00ff66` banner with `#101412` CTA; `#0b0f0d` 5-column footer. |
+
+---
+
+## 17. Cross-Source Consistency & Discrepancy Log
+
+1. **Corner Radius Discrepancy (Documented Exception):**
+   - `assets/443959ccedca4d38b2db5099322fc997` (`Cyber Defense Core` `designMd` text) states: *"Sharp (0px roundedness)"*.
+   - Screen `f99aee767bbf40728972deedf3b4a1c2` Tailwind config & markup actually use `0.25rem` (`rounded`), `0.5rem` (`rounded-lg`), `0.75rem` (`rounded-xl`), `1rem` (`rounded-2xl`), and `9999px` (`rounded-full`).
+   - **Resolution Rule:** Record both faithfully; treat Screen HTML radii (`0.25rem`–`1rem` + `9999px` pills) as the implemented visual token set while noting `0px` as an unapplied guideline in `designMd`.
+2. **Extra Utility Color Tokens in Screen HTML:**
+   - Screen HTML Tailwind config defines 4 extra tokens (`surface-dark: #101820`, `surface-elevated: #19272D`, `accent-lime: #E0FF91`, `text-primary: #FFFFFF`) not present in `theme.namedColors`. Both sets are preserved with explicit provenance.
+3. **Secondary Seed vs. Token Value:**
+   - Project seed metadata lists `overrideSecondaryColor: "#39ff14"` while `namedColors` resolves `secondary-container` to `#2ff801`.
+
+---
+
+## 18. Design Tokens Summary (Reference Table)
+
+- **Canvas / Surfaces:** `#0b0f0d` (`lowest`), `#0c100e` (`neutral` seed), `#101412` (`surface` / `background`), `#101820` (`surface-dark`), `#181c1a` (`low`), `#1c201e` (`container`), `#19272D` (`surface-elevated`), `#272b29` (`high`), `#323633` (`highest`), `#363a38` (`bright`).
+- **Accents:** `#00ff66` (`primary-container`), `#edffe8` (`primary`), `#007128` (`on-primary-container`), `#2ff801` (`secondary-container`), `#d7ffc5` (`secondary`), `#E0FF91` (`accent-lime`), `#ffd892` (`tertiary-container`), `#ffb4ab` (`error`), `#93000a` (`error-container`).
+- **Text & Borders:** `#FFFFFF` (`text-primary`), `#e0e3df` (`on-surface`), `#b9ccb5` (`on-surface-variant`), `#849581` (`outline`), `#3b4b3a` (`outline-variant`).
+- **Typography:** `JetBrains Mono` (`headline-lg` 32/40, `headline-md` 24/32, `headline-sm` 18/24, `label-md` 12/16, `label-sm` 10/14) + `Inter` (`body-lg` 16/24, `body-md` 14/20, `body-sm` 12/16).
+- **Spacing:** `4px`, `8px`, `16px`, `24px` (`gutter`), `32px` (`margin`), `40px`.
+- **Radii:** `0.25rem` (`4px`), `0.5rem` (`8px`), `0.75rem` (`12px`), `1rem` (`16px`), `9999px` (`full`).
+
+---
+
+## 19. Implementation Guardrails (For Future UI Work)
+
+- Do **not** mix pure `#000000` or light-mode white surfaces into the dark tactical canvas; preserve the `#0b0f0d` -> `#101412` -> `#1c201e` surface ladder.
+- Do **not** use white (`#FFFFFF` / `#e0e3df`) text on `#00ff66` (`primary-container`) buttons or banners; always pair with `#007128` (`on-primary-container`) or `#101412` (`surface`).
+- Preserve `JetBrains Mono` for headings, badges, and technical action links, and `Inter` for multi-line body prose.
+- Keep borders crisp at `1px` (`#3b4b3a` default, `#00ff66` on interactive card hover) and restrict box shadows to focal CTAs and telemetry hub icons.
+
+---
+
+## 20. Open Gaps & Unobserved Patterns
+
+Because Stitch Project `5430801479705139596` contains only a markdown content spec (`3f966206483e49b7abd35de1dd04d902`) and one desktop landing page (`f99aee767bbf40728972deedf3b4a1c2`), the following UI patterns are **not present** in the Stitch source and must not be claimed as observed:
+- Form inputs, textareas, selects, checkboxes, radio buttons, and validation error states
+- Data tables, pagination, filters, and search bars
+- Modals, drawers, toasts, tooltips, and dropdown menus
+- Focus-visible keyboard rings and disabled button states
+- Dedicated tablet/mobile Stitch screen frames beyond the responsive Tailwind classes in `f99aee767bbf40728972deedf3b4a1c2`
+
+---
+
+## 21. Validation Checklist & Traceability
+
+- [x] Verified Project ID `5430801479705139596` via `get_project`.
+- [x] Enumerated and inspected all 2 screens (`3f966206483e49b7abd35de1dd04d902`, `f99aee767bbf40728972deedf3b4a1c2`) via `list_screens`, `get_screen`, and `download_file`.
+- [x] Retrieved full design system asset `assets/443959ccedca4d38b2db5099322fc997` via `list_design_systems`.
+- [x] Documented all exact color hex codes, typography scales, spacing tokens, radii, layout grids, and components without inventing unobserved values.
+- [x] Explicitly logged the `0px` (`designMd`) vs. `0.25rem–1rem` (Screen HTML) radius discrepancy.

@@ -147,16 +147,16 @@ export const IncidentChecklistPage: React.FC = () => {
       <ActionableChecklist result={currentResult} />
 
       {/* Supplementary Evidence Preservation Protocol */}
-      <div className="border border-hairline rounded-lg bg-canvas p-6 sm:p-7 space-y-4 shadow-flat">
+      <div className="border border-outline-variant rounded-xl bg-surface-container p-6 sm:p-7 space-y-4">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-full bg-surface-1 border border-hairline flex items-center justify-center shrink-0">
-            <FileCheck2 className="h-4 w-4 text-cobalt" />
+          <div className="h-8 w-8 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+            <FileCheck2 className="h-4 w-4 text-primary-container" />
           </div>
           <div>
-            <h3 className="font-bold text-base text-ink-primary">
-              Evidence Preservation & Logging Standards
+            <h3 className="font-mono font-bold text-base text-text-primary">
+              Evidence Preservation &amp; Logging Standards
             </h3>
-            <p className="text-xs text-ink-muted">
+            <p className="text-body-sm text-on-surface-variant">
               Steps to ensure digital evidence is admissible for law enforcement (Section 65B compliance).
             </p>
           </div>

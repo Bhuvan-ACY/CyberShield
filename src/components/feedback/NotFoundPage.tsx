@@ -2,35 +2,34 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, FileQuestion } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { CyberBackground } from '@/features/landing/components/CyberBackground';
-import { useLenisScroll } from '@/hooks/useLenisScroll';
 
 export const NotFoundPage: React.FC = () => {
-  useLenisScroll();
-
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center text-center px-4 bg-black text-neutral-100 relative overflow-hidden">
-      <CyberBackground centerFade={0.45} />
-      <div className="relative z-10 p-8 rounded-2xl bg-neutral-950/80 border border-neutral-800/90 shadow-xl max-w-md w-full flex flex-col items-center">
-        <div className="h-14 w-14 rounded-2xl bg-neutral-900 text-neutral-400 flex items-center justify-center mb-4 border border-neutral-700/80">
-          <FileQuestion className="h-7 w-7 text-white" />
+    <div className="min-h-screen flex flex-col items-center justify-center text-center px-gutter bg-surface text-on-surface">
+      <div className="p-8 rounded-2xl bg-surface-container-low border border-outline-variant max-w-md w-full flex flex-col items-center">
+        <div className="h-14 w-14 rounded-xl bg-surface-container border border-outline-variant text-primary-container flex items-center justify-center mb-5">
+          <FileQuestion className="h-7 w-7" />
         </div>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-700/80 text-xs font-mono text-neutral-400 mb-3">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-label-md font-mono text-primary mb-3">
           404 NOT FOUND
         </span>
-        <h1 className="text-2xl font-bold text-white mb-2">Route not located</h1>
-        <p className="text-sm text-neutral-400 max-w-sm mb-6 leading-relaxed">
+        <h1 className="font-mono text-headline-md font-semibold text-text-primary mb-2">
+          Route not located
+        </h1>
+        <p className="text-body-md text-on-surface-variant max-w-sm mb-6 leading-relaxed">
           The requested resource or page does not exist. Please return to the CyberShield dashboard or start a threat analysis.
         </p>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
           <Link to="/">
-            <Button variant="outline" className="border-neutral-700 bg-neutral-900/60 hover:bg-neutral-800 text-neutral-300">
+            <Button variant="outline" size="md">
               <ArrowLeft className="h-4 w-4" />
               Home
             </Button>
           </Link>
           <Link to="/app/analyze">
-            <Button className="bg-white hover:bg-neutral-200 text-black font-bold">Analyze Threats</Button>
+            <Button variant="primary" size="md">
+              Analyze Threats
+            </Button>
           </Link>
         </div>
       </div>

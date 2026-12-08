@@ -23,15 +23,15 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className, size = 'sm'
       aria-label={label}
       title={label}
       className={cn(
-        'relative inline-flex items-center justify-center rounded-lg border border-hairline bg-surface-1/70 text-ink-primary hover:text-ink-dark hover:bg-surface-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt shrink-0 select-none cursor-pointer',
+        'relative inline-flex items-center justify-center rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:text-text-primary hover:border-primary-container transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container shrink-0 select-none cursor-pointer',
         size === 'sm' ? 'h-8 w-8' : 'h-9 w-9',
         className
       )}
     >
       {isDark ? (
-        <Sun className="h-4 w-4 text-amber-400 transition-transform duration-200 hover:rotate-45" />
+        <Sun className="h-4 w-4 text-tertiary-container" />
       ) : (
-        <Moon className="h-4 w-4 text-ink-muted transition-transform duration-200 hover:-rotate-12" />
+        <Moon className="h-4 w-4 text-on-surface-variant" />
       )}
       <span className="sr-only">{label}</span>
     </button>

@@ -30,19 +30,19 @@ export const ActionableChecklist: React.FC<ActionableChecklistProps> = ({ result
   };
 
   return (
-    <div className="border border-hairline rounded-lg bg-canvas p-6 sm:p-7 space-y-6 shadow-flat">
+    <div className="border border-outline-variant rounded-xl bg-surface-container p-6 sm:p-7 space-y-6">
       {/* Header and Progress Indicator */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-hairline">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-outline-variant">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h3 className="font-bold text-base sm:text-lg text-ink-primary">
-              Containment & Mitigation Tasks
+            <h3 className="font-mono font-bold text-base sm:text-lg text-text-primary">
+              Containment &amp; Mitigation Tasks
             </h3>
             <span className="code-chip text-3xs font-mono">
               {completedCount}/{totalCount} COMPLETED
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+          <p className="text-body-sm text-on-surface-variant leading-relaxed">
             Execute these high-priority defensive countermeasures in sequence to neutralize immediate account risks.
           </p>
         </div>
@@ -55,7 +55,7 @@ export const ActionableChecklist: React.FC<ActionableChecklistProps> = ({ result
         >
           {isCopied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-600" />
+              <Check className="h-3.5 w-3.5 text-primary-container" />
               <span>Summary Copied</span>
             </>
           ) : (
@@ -69,13 +69,13 @@ export const ActionableChecklist: React.FC<ActionableChecklistProps> = ({ result
 
       {/* Progress Track Bar */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-2xs text-ink-muted font-medium">
+        <div className="flex items-center justify-between text-label-md font-mono text-on-surface-variant">
           <span>Task Progress</span>
           <span>{progressPercent}% Complete</span>
         </div>
-        <div className="w-full h-1.5 bg-surface-1 rounded-full overflow-hidden border border-hairline">
+        <div className="w-full h-1.5 bg-surface-container-lowest rounded-full overflow-hidden border border-outline-variant">
           <div
-            className="h-full bg-emerald-600 transition-all duration-300"
+            className="h-full bg-primary-container transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>

@@ -13,22 +13,26 @@ export const Badge: React.FC<BadgeProps> = ({
   children,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center font-sans font-medium rounded-md tracking-tight select-none';
+  const baseStyles =
+    'inline-flex items-center font-mono font-medium rounded-full tracking-wide select-none';
 
   const variants = {
-    default: 'bg-ink-dark text-canvas',
-    surface: 'bg-surface-1 text-ink-primary border border-hairline',
-    outline: 'border border-hairline text-ink-muted bg-canvas',
-    low: 'bg-emerald-50 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
-    moderate: 'bg-amber-50 text-amber-800 border border-amber-300 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
-    high: 'bg-orange-50 text-orange-800 border border-orange-300 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800',
-    critical: 'bg-red-50 text-red-800 border border-red-300 dark:bg-red-950/60 dark:text-red-300 dark:border-red-800',
-    cobalt: 'bg-blue-50 text-cobalt border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800',
+    default: 'bg-primary-container text-on-primary-container',
+    surface: 'bg-surface-container-low text-primary border border-outline-variant',
+    outline: 'border border-outline-variant text-on-surface-variant bg-surface-container-lowest',
+    low: 'bg-emerald-50 text-emerald-900 border border-emerald-300 dark:bg-surface-container-low dark:text-primary-fixed dark:border-primary-container/50',
+    moderate:
+      'bg-amber-50 text-amber-900 border border-amber-300 dark:bg-surface-container-low dark:text-tertiary-container dark:border-tertiary-container/50',
+    high: 'bg-orange-50 text-orange-900 border border-orange-300 dark:bg-surface-container-low dark:text-orange-300 dark:border-orange-500/50',
+    critical:
+      'bg-red-50 text-red-900 border border-red-300 dark:bg-error-container dark:text-on-error-container dark:border-error/50',
+    cobalt:
+      'bg-emerald-50 text-emerald-900 border border-emerald-300 dark:bg-surface-elevated dark:text-primary dark:border-outline',
   };
 
   const sizes = {
-    sm: 'text-xs px-2.5 py-0.5 font-medium',
-    md: 'text-sm px-3 py-1 font-medium',
+    sm: 'text-[11px] px-2.5 py-0.5',
+    md: 'text-xs px-3 py-1',
   };
 
   return (

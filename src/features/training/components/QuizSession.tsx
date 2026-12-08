@@ -135,9 +135,9 @@ export const QuizSession: React.FC = () => {
         </div>
 
         {/* Progress bar */}
-        <div className="w-full bg-surface-1 h-2 rounded-full overflow-hidden">
+        <div className="w-full bg-surface-container-lowest border border-outline-variant h-2 rounded-full overflow-hidden">
           <div
-            className="bg-ink-dark h-full transition-all duration-300"
+            className="bg-primary-container h-full transition-all duration-300"
             style={{ width: `${((currentIndex + 1) / QUIZ_QUESTIONS.length) * 100}%` }}
           />
         </div>
@@ -152,18 +152,18 @@ export const QuizSession: React.FC = () => {
         <div className="space-y-2.5">
           {question.options.map((option, idx) => {
             const isSelected = selectedOption === idx;
-            let optionStyles = 'border-hairline bg-canvas hover:bg-surface-1/40 text-ink-primary';
+            let optionStyles = 'border-outline-variant bg-surface-container-low hover:border-primary-container text-on-surface';
 
             if (isAnswerSubmitted) {
               if (idx === question.correctIndex) {
-                optionStyles = 'border-emerald-500 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/50 dark:border-emerald-700 dark:text-emerald-200 font-semibold';
+                optionStyles = 'border-emerald-500 bg-emerald-50 text-emerald-950 dark:bg-surface-container-low dark:border-primary-container dark:text-primary font-semibold';
               } else if (isSelected && !isCurrentCorrect) {
-                optionStyles = 'border-red-400 bg-red-50 text-red-950 dark:bg-red-950/50 dark:border-red-700 dark:text-red-200';
+                optionStyles = 'border-red-400 bg-red-50 text-red-950 dark:bg-error-container/60 dark:border-error dark:text-on-error-container';
               } else {
-                optionStyles = 'border-hairline bg-canvas opacity-50 text-ink-faint';
+                optionStyles = 'border-outline-variant bg-surface-container-lowest opacity-50 text-on-surface-variant';
               }
             } else if (isSelected) {
-              optionStyles = 'border-ink-dark bg-surface-1/80 text-ink-dark font-semibold';
+              optionStyles = 'border-primary-container bg-surface-container-high text-text-primary font-semibold';
             }
 
             return (
@@ -172,7 +172,7 @@ export const QuizSession: React.FC = () => {
                 type="button"
                 onClick={() => handleSelectOption(idx)}
                 disabled={isAnswerSubmitted}
-                className={`w-full text-left p-3.5 rounded-lg border text-sm sm:text-base transition-all flex items-start gap-3 ${optionStyles}`}
+                className={`w-full text-left p-3.5 rounded-lg border text-sm sm:text-base transition-colors flex items-start gap-3 ${optionStyles}`}
               >
                 <span className="font-mono text-sm font-bold text-ink-secondary mt-0.5 shrink-0">
                   {String.fromCharCode(65 + idx)}.

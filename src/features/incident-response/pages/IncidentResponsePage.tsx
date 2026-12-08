@@ -147,14 +147,14 @@ export const IncidentResponsePage: React.FC = () => {
                 key={cat.id}
                 type="button"
                 onClick={() => handleSelectCategory(cat.id)}
-                className="flex items-start gap-3.5 p-4 rounded-xl border border-hairline bg-canvas hover:border-ink-dark/40 hover:bg-surface-1/40 transition-all text-left group shadow-flat focus:outline-none focus:ring-1 focus:ring-ink-dark"
+                className="flex items-start gap-3.5 p-4 rounded-lg border border-outline-variant bg-surface-container card-hover text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
               >
-                <div className="p-2.5 rounded-lg bg-surface-1 border border-hairline text-ink-primary group-hover:border-ink-dark/30 transition-colors shrink-0">
+                <div className="p-2.5 rounded bg-surface-container-low border border-outline-variant text-primary-container group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors shrink-0">
                   {ICON_MAP[cat.iconName]}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-1">
-                    <h3 className="text-sm font-bold text-ink-primary group-hover:text-cobalt transition-colors truncate">
+                    <h3 className="font-mono text-sm font-bold text-text-primary group-hover:text-primary transition-colors truncate">
                       {cat.title}
                     </h3>
                     {cat.urgencyLevel === 'critical' && (
@@ -272,18 +272,18 @@ export const IncidentResponsePage: React.FC = () => {
 
           {/* Golden Hour Urgent Callout */}
           {guidance.isGoldenHour && (
-            <div className="border-2 border-red-500/40 bg-red-500/10 rounded-xl p-5 sm:p-6 space-y-3 animate-pulse-subtle">
-              <div className="flex items-center gap-2 text-red-700 dark:text-red-400 font-bold text-sm sm:text-base uppercase tracking-wider">
+            <div className="border border-error/50 bg-error-container/25 rounded-xl p-5 sm:p-6 space-y-3">
+              <div className="flex items-center gap-2 text-error font-mono font-bold text-sm sm:text-base uppercase tracking-wider">
                 <AlertTriangle className="h-5 w-5 shrink-0" />
                 <span>GOLDEN HOUR ACTIVE: Funds May Be Frozen in Intermediary Accounts</span>
               </div>
-              <p className="text-xs sm:text-sm text-ink-primary leading-relaxed">
+              <p className="text-body-md text-on-surface leading-relaxed">
                 Transactions within the last 2 hours can be halted across beneficiary mule banks if reported immediately to the <strong>1930 National Cyber Crime Helpline</strong>. The operator issues an instant lien command through the Indian Financial Cyber Fraud Management System (CFCFRMS).
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <a
                   href="tel:1930"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider shadow-flat transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded bg-error-container text-on-error-container border border-error/40 font-mono font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity"
                 >
                   <PhoneCall className="h-4 w-4" />
                   Dial Helpline 1930 Now (Toll Free)
@@ -292,7 +292,7 @@ export const IncidentResponsePage: React.FC = () => {
                   href="https://cybercrime.gov.in"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-red-500/30 text-xs font-semibold text-ink-primary hover:bg-surface-1"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-outline-variant bg-surface-container text-xs font-mono font-semibold text-on-surface hover:border-primary-container transition-colors"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   cybercrime.gov.in

@@ -22,17 +22,17 @@ export const ScoreBreakdownCard: React.FC<ScoreBreakdownCardProps> = ({
   };
 
   return (
-    <div className="border border-hairline rounded-lg bg-canvas p-5 space-y-4 shadow-flat">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-hairline">
-        <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-full bg-surface-1 border border-hairline flex items-center justify-center shrink-0">
-            <Calculator className="h-4 w-4 text-cobalt" />
+    <div className="border border-outline-variant rounded-xl bg-surface-container p-5 sm:p-6 space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-outline-variant">
+        <div className="flex items-center gap-2.5">
+          <div className="h-8 w-8 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+            <Calculator className="h-4 w-4 text-primary-container" />
           </div>
           <div>
-            <h3 className="font-bold text-sm sm:text-base text-ink-primary">
+            <h3 className="font-mono font-semibold text-sm sm:text-base text-text-primary">
               Explainable Risk Scoring Breakdown
             </h3>
-            <p className="text-xs text-ink-muted">
+            <p className="text-body-sm text-on-surface-variant">
               Deterministic mathematical calculation without probabilistic black boxes
             </p>
           </div>
@@ -45,45 +45,45 @@ export const ScoreBreakdownCard: React.FC<ScoreBreakdownCardProps> = ({
 
       {/* Math Formula Summary Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-        <div className="bg-surface-1 p-3 rounded-lg border border-hairline">
-          <span className="block text-2xs uppercase tracking-wider text-ink-muted font-bold">
+        <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant">
+          <span className="block text-label-sm font-mono uppercase tracking-wider text-on-surface-variant font-bold">
             Base Points
           </span>
-          <span className="text-lg font-mono font-bold text-ink-primary">
+          <span className="text-lg font-mono font-bold text-text-primary">
             {scoreBreakdown.baseScore}
           </span>
-          <span className="block text-3xs text-ink-faint">Sum of matched rules</span>
+          <span className="block text-3xs text-outline">Sum of matched rules</span>
         </div>
 
-        <div className="bg-surface-1 p-3 rounded-lg border border-hairline">
-          <span className="block text-2xs uppercase tracking-wider text-ink-muted font-bold">
+        <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant">
+          <span className="block text-label-sm font-mono uppercase tracking-wider text-on-surface-variant font-bold">
             Deduplication
           </span>
-          <span className="text-lg font-mono font-bold text-emerald-600 dark:text-emerald-400">
+          <span className="text-lg font-mono font-bold text-primary-container">
             -{scoreBreakdown.deduplicationSavings}
           </span>
-          <span className="block text-3xs text-ink-faint">Overlapping rules saved</span>
+          <span className="block text-3xs text-outline">Overlapping rules saved</span>
         </div>
 
-        <div className="bg-surface-1 p-3 rounded-lg border border-hairline">
-          <span className="block text-2xs uppercase tracking-wider text-ink-muted font-bold">
+        <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant">
+          <span className="block text-label-sm font-mono uppercase tracking-wider text-on-surface-variant font-bold">
             Context Factor
           </span>
-          <span className="text-lg font-mono font-bold text-cobalt">
+          <span className="text-lg font-mono font-bold text-primary">
             {scoreBreakdown.contextMultiplier}x
           </span>
-          <span className="block text-3xs text-ink-faint">Compound / advisory scale</span>
+          <span className="block text-3xs text-outline">Compound / advisory scale</span>
         </div>
 
-        <div className="bg-surface-1 p-3 rounded-lg border border-hairline ring-1 ring-hairline">
-          <span className="block text-2xs uppercase tracking-wider text-ink-muted font-bold">
+        <div className="bg-surface-container-low p-3 rounded-lg border border-primary-container/50">
+          <span className="block text-label-sm font-mono uppercase tracking-wider text-primary font-bold">
             Final Score
           </span>
-          <span className="text-lg font-mono font-bold text-ink-dark">
+          <span className="text-lg font-mono font-bold text-text-primary">
             {scoreBreakdown.finalScore}
-            <span className="text-xs text-ink-faint">/100</span>
+            <span className="text-xs text-on-surface-variant">/100</span>
           </span>
-          <span className="block text-3xs text-ink-faint">Clamped range [0, 100]</span>
+          <span className="block text-3xs text-outline">Clamped range [0, 100]</span>
         </div>
       </div>
 

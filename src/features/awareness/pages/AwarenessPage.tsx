@@ -40,22 +40,22 @@ export const AwarenessPage: React.FC = () => {
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-1 border border-hairline text-xs font-semibold text-ink-primary">
-          <BookOpen className="h-3.5 w-3.5 text-cobalt" />
-          <span>Knowledge & Defense Center</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-label-md font-mono text-primary">
+          <BookOpen className="h-3.5 w-3.5 text-primary-container" />
+          <span>Knowledge &amp; Defense Center</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-primary">
+        <h1 className="font-mono text-headline-lg sm:text-4xl font-bold tracking-tight text-text-primary">
           Cyber Threat Awareness Guides
         </h1>
-        <p className="text-sm text-ink-muted leading-relaxed">
-          Master the psychological manipulation patterns, technical indicators, and legal realities behind modern scams targeting digital citizens in India.
+        <p className="text-body-md text-on-surface-variant leading-relaxed">
+          Learn the warning signs and legal facts behind common scams in India.
         </p>
       </div>
 
       {/* Search and Filters */}
       <div className="space-y-4">
         <div className="relative max-w-md mx-auto">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-ink-faint" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-outline" />
           <Input
             type="text"
             value={searchQuery}
@@ -71,10 +71,10 @@ export const AwarenessPage: React.FC = () => {
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3 py-2 rounded-lg text-xs font-medium border transition-colors select-none min-h-[38px] ${
+              className={`px-3.5 py-2 rounded text-xs font-mono font-medium border transition-colors select-none min-h-[38px] ${
                 selectedCategory === cat.id
-                  ? 'bg-ink-dark text-canvas border-ink-dark'
-                  : 'bg-canvas text-ink-muted border-hairline hover:bg-surface-1 hover:text-ink-primary'
+                  ? 'bg-primary-container text-on-primary-container border-primary-container font-semibold'
+                  : 'bg-surface-container text-on-surface-variant border-outline-variant hover:border-primary-container hover:text-on-surface'
               }`}
             >
               {cat.label}

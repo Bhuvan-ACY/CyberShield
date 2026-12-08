@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { RiskTier } from '@/engine/types';
 import { Badge } from '@/components/ui/Badge';
 import { ShieldAlert, ShieldCheck, AlertTriangle } from 'lucide-react';
@@ -25,73 +24,66 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
 
   const colorConfig = {
     low: {
-      stroke: '#16a34a',
-      bg: 'text-emerald-500',
+      stroke: 'var(--color-primary-container)',
       badgeVariant: 'low' as const,
       label: 'Low Risk',
-      icon: <ShieldCheck className="h-6 w-6 text-emerald-600" />,
+      icon: <ShieldCheck className="h-6 w-6 text-primary-container" />,
     },
     moderate: {
-      stroke: '#ca8a04',
-      bg: 'text-amber-500',
+      stroke: 'var(--color-tertiary-container)',
       badgeVariant: 'moderate' as const,
       label: 'Moderate Risk',
-      icon: <AlertTriangle className="h-6 w-6 text-amber-600" />,
+      icon: <AlertTriangle className="h-6 w-6 text-tertiary-container" />,
     },
     high: {
-      stroke: '#ea580c',
-      bg: 'text-orange-500',
+      stroke: '#fb923c',
       badgeVariant: 'high' as const,
       label: 'High Risk',
-      icon: <AlertTriangle className="h-6 w-6 text-orange-600" />,
+      icon: <AlertTriangle className="h-6 w-6 text-orange-400" />,
     },
     very_high: {
-      stroke: '#ba1a1a',
-      bg: 'text-red-600',
+      stroke: 'var(--color-error)',
       badgeVariant: 'critical' as const,
       label: 'Very High Risk',
-      icon: <ShieldAlert className="h-6 w-6 text-red-600" />,
+      icon: <ShieldAlert className="h-6 w-6 text-error" />,
     },
   };
 
   const currentConfig = colorConfig[tier];
 
   return (
-    <div className="flex flex-col sm:flex-row items-center gap-6 p-6 border border-hairline rounded-lg bg-canvas shadow-flat">
-      {/* Animated Radial SVG Gauge */}
+    <div className="flex flex-col sm:flex-row items-center gap-6 p-6 border border-outline-variant rounded-xl bg-surface-container-low">
+      {/* Static Radial SVG Gauge */}
       <div className="relative flex items-center justify-center shrink-0">
         <svg width="170" height="170" className="transform -rotate-90">
-          {/* Background circle */}
           <circle
             cx="85"
             cy="85"
             r={radius}
-            stroke="var(--color-surface-1)"
+            stroke="var(--color-surface-container-highest)"
             strokeWidth={strokeWidth}
             fill="transparent"
           />
-          {/* Progress circle */}
-          <motion.circle
+          <circle
             cx="85"
             cy="85"
             r={radius}
-            stroke={isInconclusive ? '#909090' : currentConfig.stroke}
+            stroke={isInconclusive ? 'var(--color-outline)' : currentConfig.stroke}
             strokeWidth={strokeWidth}
             strokeDasharray={circumference}
-            initial={{ strokeDashoffset: circumference }}
-            animate={{ strokeDashoffset: isInconclusive ? circumference : strokeDashoffset }}
-            transition={{ duration: 1.2, ease: 'easeOut' }}
+            strokeDashoffset={isInconclusive ? circumference : strokeDashoffset}
             strokeLinecap="round"
             fill="transparent"
+            className="transition-all duration-300"
           />
         </svg>
 
         {/* Inner Score Display */}
         <div className="absolute flex flex-col items-center justify-center text-center">
-          <span className="text-5xl font-extrabold tracking-tight text-ink-dark">
+          <span className="font-mono text-5xl font-bold tracking-tight text-text-primary">
             {isInconclusive ? '—' : score}
           </span>
-          <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider">
+          <span className="font-mono text-label-sm text-on-surface-variant uppercase tracking-wider">
             out of 100
           </span>
         </div>
@@ -112,14 +104,14 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
           <span className="code-chip">Score: {score}/100</span>
         </div>
 
-        <h2 className="text-2xl font-bold tracking-tight text-ink-primary leading-snug">
+        <h2 className="font-mono text-headline-md font-semibold text-text-primary leading-snug">
           {headline}
         </h2>
 
-        <p className="text-xs text-ink-secondary leading-relaxed">
+        <p className="text-body-sm text-on-surface-variant leading-relaxed">
           {isInconclusive
             ? 'The evaluation engine could not establish definitive threat markers due to sparse input.'
-            : `Assessed across 4 heuristic rule categories. Score normalized using contextual weighting and indicator deduplication.`}
+            : 'Assessed across heuristic rule categories. Score normalized using contextual weighting and indicator deduplication.'}
         </p>
       </div>
     </div>

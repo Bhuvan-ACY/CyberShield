@@ -87,14 +87,14 @@ export const ThreatReportView: React.FC<ThreatReportViewProps> = ({ result }) =>
   return (
     <div className="space-y-6">
       {/* Action Toolbar (Hidden during print) */}
-      <div className="print:hidden flex flex-wrap items-center justify-between gap-3 p-4 bg-canvas border border-hairline rounded-lg shadow-flat">
-        <div className="flex items-center gap-2">
-          <FileText className="h-5 w-5 text-cobalt" />
+      <div className="print:hidden flex flex-wrap items-center justify-between gap-3 p-4 bg-surface-container border border-outline-variant rounded-xl">
+        <div className="flex items-center gap-2.5">
+          <FileText className="h-5 w-5 text-primary-container" />
           <div>
-            <h2 className="font-bold text-sm sm:text-base text-ink-primary">
+            <h2 className="font-mono font-bold text-sm sm:text-base text-text-primary">
               Formal Threat Triage Report
             </h2>
-            <p className="text-xs text-ink-muted">
+            <p className="text-body-sm text-on-surface-variant">
               Structured incident dossier formatted for official reporting and documentation
             </p>
           </div>
@@ -157,7 +157,7 @@ export const ThreatReportView: React.FC<ThreatReportViewProps> = ({ result }) =>
       </div>
 
       {/* Formal Printable Document Canvas */}
-      <div className="bg-canvas border border-hairline rounded-lg p-6 sm:p-8 space-y-6 shadow-sm print:border-none print:p-0 print:shadow-none text-ink-primary">
+      <div className="bg-surface-container border border-outline-variant rounded-xl p-6 sm:p-8 space-y-6 print:bg-white print:text-black print:border-none print:p-0 text-on-surface">
         {/* Document Header */}
         <div className="border-b-2 border-hairline pb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>

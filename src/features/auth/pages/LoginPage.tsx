@@ -6,11 +6,8 @@ import { Input } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
 import { useAuth } from '../context/AuthContext';
 import { ThemeToggle } from '@/features/theme';
-import { CyberBackground } from '@/features/landing/components/CyberBackground';
-import { useLenisScroll } from '@/hooks/useLenisScroll';
 
 export const LoginPage: React.FC = () => {
-  useLenisScroll();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -82,14 +79,13 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 bg-black text-neutral-100 relative overflow-hidden">
-      <CyberBackground centerFade={0.45} />
-      <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md">
+    <div className="min-h-screen flex flex-col justify-center py-12 px-gutter bg-surface text-on-surface">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Link back to public site & Theme Toggle */}
         <div className="mb-6 flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-body-md font-medium text-on-surface-variant hover:text-on-surface transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Public Website
@@ -100,23 +96,23 @@ export const LoginPage: React.FC = () => {
         {/* Brand identity */}
         <div className="text-center">
           <Link to="/" className="inline-flex items-center gap-2.5 group">
-            <div className="h-10 w-10 rounded-lg bg-white text-black flex items-center justify-center transition-transform group-hover:scale-105">
-              <Shield className="h-6 w-6" />
+            <div className="h-10 w-10 rounded bg-surface-container border border-outline-variant text-primary-container flex items-center justify-center group-hover:border-primary-container transition-colors">
+              <Shield className="h-5 w-5" />
             </div>
-            <span className="font-bold text-xl tracking-tight text-white">CyberShield</span>
+            <span className="font-mono font-bold text-headline-md text-text-primary">CyberShield</span>
           </Link>
 
-          <h2 className="mt-6 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h2 className="mt-6 font-mono text-headline-lg font-bold text-text-primary">
             Welcome Back
           </h2>
-          <p className="mt-2 text-sm text-neutral-400">
-            Sign in to access your threat analysis workspace and defensive training.
+          <p className="mt-2 text-body-md text-on-surface-variant">
+            Sign in to access your threat analysis workspace.
           </p>
         </div>
       </div>
 
-      <div className="relative z-10 mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-neutral-950/80 py-8 px-6 sm:px-10 border border-neutral-800/90 rounded-2xl shadow-xl">
+      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-surface-container py-8 px-6 sm:px-10 border border-outline-variant rounded-xl">
           {formError && (
             <div className="mb-6">
               <Alert variant="error" title="Sign In Error">
@@ -132,7 +128,7 @@ export const LoginPage: React.FC = () => {
             size="lg"
             onClick={handleGoogleSignIn}
             disabled={isGoogleSubmitting || isSubmitting}
-            className="w-full justify-center text-sm font-semibold flex items-center gap-2.5 bg-canvas hover:bg-surface-1 border-hairline shadow-flat transition-colors"
+            className="w-full justify-center text-sm font-semibold flex items-center gap-2.5"
           >
             {isGoogleSubmitting ? (
               <>
@@ -167,10 +163,10 @@ export const LoginPage: React.FC = () => {
           {/* Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-hairline" />
+              <div className="w-full border-t border-outline-variant" />
             </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-canvas px-3 text-ink-secondary font-medium">Or continue with email</span>
+            <div className="relative flex justify-center text-label-md font-mono uppercase">
+              <span className="bg-surface-container px-3 text-on-surface-variant">Or continue with email</span>
             </div>
           </div>
 

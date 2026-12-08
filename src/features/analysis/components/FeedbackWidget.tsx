@@ -41,15 +41,15 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
 
   if (isSubmitted) {
     return (
-      <div className="border border-hairline rounded-lg p-4 bg-canvas flex items-center justify-center gap-2 text-xs text-ink-primary">
-        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+      <div className="border border-outline-variant rounded-xl p-4 bg-surface-container flex items-center justify-center gap-2 text-xs font-mono text-primary">
+        <CheckCircle2 className="h-4 w-4 text-primary-container" />
         <span>Thank you for your feedback! Anonymous telemetry helps refine heuristic accuracy.</span>
       </div>
     );
   }
 
   return (
-    <div className="border border-hairline rounded-lg p-5 bg-canvas space-y-3 shadow-flat">
+    <div className="border border-outline-variant rounded-xl p-5 bg-surface-container space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h4 className="text-sm font-bold text-ink-primary uppercase tracking-wider">
@@ -60,7 +60,7 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
             variant={feedbackType === 'helpful' ? 'primary' : 'outline'}
@@ -99,14 +99,14 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
         </div>
       </div>
 
-      <div className="pt-2 border-t border-surface-1">
+      <div className="pt-2 border-t border-outline-variant/60">
         <input
           type="text"
           value={comment}
           maxLength={500}
           onChange={(e) => setComment(e.target.value)}
           placeholder="Optional: Add a brief note (e.g., 'Missed electricity cutoff keyword') - max 500 chars"
-          className="w-full px-3 py-1.5 text-xs rounded border border-hairline bg-surface-1/30 text-ink-primary placeholder:text-ink-faint focus:outline-none focus:ring-1 focus:ring-ink-dark"
+          className="w-full px-3 py-1.5 text-xs rounded border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container"
         />
       </div>
     </div>

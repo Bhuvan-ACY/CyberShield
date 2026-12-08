@@ -2,19 +2,12 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
-import { useLenisScroll } from '@/hooks/useLenisScroll';
-import { CyberBackground } from '@/features/landing/components/CyberBackground';
 
 export const AppLayout: React.FC = () => {
-  useLenisScroll();
-
   return (
-    <div className="min-h-screen flex flex-col bg-black text-neutral-100 font-sans antialiased selection:bg-white/20 relative overflow-x-hidden w-full max-w-full">
-      {/* Cyber Heuristic Letter Glitch Atmospheric Background */}
-      <CyberBackground centerFade={0.2} />
-
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface font-sans antialiased selection:bg-primary-container selection:text-on-primary-container w-full max-w-full">
       <Header />
-      <main className="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-gutter py-8">
         <Outlet />
       </main>
       <Footer variant="landing" />

@@ -1,14 +1,45 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   AlertTriangle,
   Globe,
   MessageSquareWarning,
   Smartphone,
+  ShieldAlert,
   CheckCircle2,
   ChevronRight,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
+
+const threatPillars = [
+  {
+    id: 'sms',
+    icon: MessageSquareWarning,
+    title: 'Message Triage',
+    description: 'Detects phishing lures, artificial KYC deadlines, and OTP theft prompts.',
+    sampleLabel: 'TRIGGER: URGENCY_COERCION',
+  },
+  {
+    id: 'url',
+    icon: Globe,
+    title: 'URL Forensics',
+    description: 'Flags homoglyphs, raw IPv4 hostnames, non-standard ports, and @ spoofing.',
+    sampleLabel: 'TRIGGER: LOOKALIKE_APEX',
+  },
+  {
+    id: 'apk',
+    icon: Smartphone,
+    title: 'App Hygiene',
+    description: 'Audits sideloaded APK installs requesting Accessibility and SMS read access.',
+    sampleLabel: 'TRIGGER: ACCESSIBILITY_ABUSE',
+  },
+  {
+    id: 'arrest',
+    icon: ShieldAlert,
+    title: 'Digital Arrest Defense',
+    description: 'Identifies fake CBI/Police video coercion and connects victims to 1930.',
+    sampleLabel: 'PROTOCOL: GOLDEN_HOUR_1930',
+  },
+];
 
 export const BeyondVisibleThreatSection: React.FC = () => {
   const [activeInspector, setActiveInspector] = useState<'message' | 'url' | 'app'>('message');
@@ -16,363 +47,304 @@ export const BeyondVisibleThreatSection: React.FC = () => {
   return (
     <section
       id="visible-threat"
-      className="relative py-24 sm:py-32 border-t border-neutral-800/80 overflow-hidden"
+      className="py-14 sm:py-20 px-4 sm:px-gutter max-w-7xl mx-auto border-t border-outline-variant/40 space-y-10 sm:space-y-14"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-700/70 text-neutral-300 font-mono text-xs uppercase tracking-wider">
-            <span>SECTION 02 — THREAT FORENSICS</span>
-          </div>
+      {/* Section Header */}
+      <div className="max-w-3xl space-y-3">
+        <span className="text-label-md font-mono text-primary uppercase tracking-wider block">
+          SECTION 02 — THREAT FORENSICS
+        </span>
+        <h2 className="font-mono font-bold text-headline-md sm:text-headline-lg text-text-primary">
+          Beyond the Visible Threat
+        </h2>
+        <p className="text-body-lg text-on-surface-variant leading-relaxed">
+          Examine suspicious messages, deceptive links, and untrusted apps to uncover hidden threat indicators.
+        </p>
+      </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
-            Beyond the Visible Threat
-          </h2>
+      {/* 4-Column Feature Grid (.stitch/DESIGNSYSTEM.md §6.5) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+        {threatPillars.map((pillar) => {
+          const Icon = pillar.icon;
+          return (
+            <div
+              key={pillar.id}
+              className="bg-surface-elevated border border-outline-variant p-6 rounded-lg flex flex-col justify-between card-hover group"
+            >
+              <div>
+                <div className="w-10 h-10 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary-container mb-4 group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-mono text-headline-sm font-semibold text-text-primary mb-2">
+                  {pillar.title}
+                </h3>
+                <p className="text-body-sm text-on-surface-variant leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+              <div className="mt-6 px-3 py-2.5 bg-surface-container-lowest rounded border border-outline-variant/60 font-mono text-[11px] text-primary truncate">
+                {pillar.sampleLabel}
+              </div>
+            </div>
+          );
+        })}
+      </div>
 
-          <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-            Not every cyber threat looks dangerous. Fraudulent messages, deceptive links, impersonation attempts, and malicious applications can appear legitimate. CyberShield helps users examine suspicious digital content and understand the indicators behind potential threats.
-          </p>
+      {/* Interactive Threat Inspection Terminal */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Vector Selector Tabs (Left Col) */}
+        <div className="lg:col-span-4 space-y-3">
+          <span className="text-label-md uppercase tracking-wider text-on-surface-variant font-mono font-semibold block mb-2">
+            Select Threat Surface:
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setActiveInspector('message')}
+            className={`group w-full text-left p-4 rounded-lg border transition-colors flex items-center justify-between gap-3.5 ${
+              activeInspector === 'message'
+                ? 'bg-surface-container border-primary-container text-text-primary'
+                : 'bg-surface-elevated border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-on-surface'
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              <div
+                className={`p-2 rounded border transition-colors shrink-0 ${
+                  activeInspector === 'message'
+                    ? 'bg-primary-container text-on-primary-container border-primary-container'
+                    : 'bg-surface-container-low border-outline-variant text-primary-container group-hover:bg-primary-container group-hover:text-on-primary-container'
+                }`}
+              >
+                <MessageSquareWarning className="h-4 w-4" />
+              </div>
+              <div className="space-y-1">
+                <div className="font-mono font-semibold text-sm text-text-primary">
+                  Social Engineering &amp; SMS
+                </div>
+                <div className="text-body-sm text-on-surface-variant leading-snug">
+                  Impersonation, coercive urgency, OTP harvest prompts
+                </div>
+              </div>
+            </div>
+            <ChevronRight
+              className={`h-4 w-4 shrink-0 ${
+                activeInspector === 'message' ? 'text-primary-container' : 'text-outline'
+              }`}
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveInspector('url')}
+            className={`group w-full text-left p-4 rounded-lg border transition-colors flex items-center justify-between gap-3.5 ${
+              activeInspector === 'url'
+                ? 'bg-surface-container border-primary-container text-text-primary'
+                : 'bg-surface-elevated border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-on-surface'
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              <div
+                className={`p-2 rounded border transition-colors shrink-0 ${
+                  activeInspector === 'url'
+                    ? 'bg-primary-container text-on-primary-container border-primary-container'
+                    : 'bg-surface-container-low border-outline-variant text-primary-container group-hover:bg-primary-container group-hover:text-on-primary-container'
+                }`}
+              >
+                <Globe className="h-4 w-4" />
+              </div>
+              <div className="space-y-1">
+                <div className="font-mono font-semibold text-sm text-text-primary">
+                  Deceptive Lookalike URLs
+                </div>
+                <div className="text-body-sm text-on-surface-variant leading-snug">
+                  Homoglyphs, raw IP hostnames, '@' authentication syntax
+                </div>
+              </div>
+            </div>
+            <ChevronRight
+              className={`h-4 w-4 shrink-0 ${
+                activeInspector === 'url' ? 'text-primary-container' : 'text-outline'
+              }`}
+            />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveInspector('app')}
+            className={`group w-full text-left p-4 rounded-lg border transition-colors flex items-center justify-between gap-3.5 ${
+              activeInspector === 'app'
+                ? 'bg-surface-container border-primary-container text-text-primary'
+                : 'bg-surface-elevated border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-on-surface'
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              <div
+                className={`p-2 rounded border transition-colors shrink-0 ${
+                  activeInspector === 'app'
+                    ? 'bg-primary-container text-on-primary-container border-primary-container'
+                    : 'bg-surface-container-low border-outline-variant text-primary-container group-hover:bg-primary-container group-hover:text-on-primary-container'
+                }`}
+              >
+                <Smartphone className="h-4 w-4" />
+              </div>
+              <div className="space-y-1">
+                <div className="font-mono font-semibold text-sm text-text-primary">
+                  Malicious APK Sideloading
+                </div>
+                <div className="text-body-sm text-on-surface-variant leading-snug">
+                  High-hazard Android permissions &amp; fake publisher tags
+                </div>
+              </div>
+            </div>
+            <ChevronRight
+              className={`h-4 w-4 shrink-0 ${
+                activeInspector === 'app' ? 'text-primary-container' : 'text-outline'
+              }`}
+            />
+          </button>
         </div>
 
-        {/* Interactive Threat Inspection Visualizer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Vector Selector Tabs (Left Col) */}
-          <div className="lg:col-span-4 space-y-3">
-            <span className="text-2xs uppercase tracking-wider text-neutral-400 font-mono font-bold block mb-2">
-              Select Threat Surface:
-            </span>
-
-            <button
-              type="button"
-              onClick={() => setActiveInspector('message')}
-              className={`group relative w-full text-left p-4 rounded-xl border transition-all duration-300 ease-out flex items-center justify-between gap-3.5 overflow-hidden ${
-                activeInspector === 'message'
-                  ? 'bg-neutral-900 border-neutral-500 shadow-xl shadow-black/40 text-white translate-x-1 sm:translate-x-1.5'
-                  : 'bg-neutral-950/70 border-neutral-800/90 text-neutral-400 hover:bg-neutral-900/80 hover:border-neutral-600 hover:text-neutral-200 hover:shadow-xl hover:shadow-black/40 hover:translate-x-1 sm:hover:translate-x-1.5 hover:-translate-y-0.5'
-              }`}
-            >
-              {/* Left Accent Indicator */}
-              <div
-                className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full transition-all duration-300 ${
-                  activeInspector === 'message'
-                    ? 'bg-white opacity-100 shadow-[0_0_8px_rgba(255,255,255,0.6)]'
-                    : 'bg-neutral-400 opacity-0 group-hover:opacity-100'
-                }`}
-              />
-
-              {/* Top ambient shine on hover */}
-              <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:via-white/30 transition-all duration-300" />
-
-              <div className="flex items-start gap-3.5 pl-1.5">
-                <div
-                  className={`p-2.5 rounded-lg border transition-all duration-300 shrink-0 ${
-                    activeInspector === 'message'
-                      ? 'bg-neutral-800 border-neutral-600 text-white shadow-sm'
-                      : 'bg-neutral-900/90 border-neutral-800 text-neutral-400 group-hover:bg-neutral-800 group-hover:border-neutral-700 group-hover:text-white group-hover:scale-105'
-                  }`}
-                >
-                  <MessageSquareWarning className="h-4 w-4" />
-                </div>
-                <div className="space-y-1">
-                  <div
-                    className={`font-bold text-sm transition-colors duration-200 ${
-                      activeInspector === 'message'
-                        ? 'text-white'
-                        : 'text-neutral-200 group-hover:text-white'
-                    }`}
-                  >
-                    Social Engineering & SMS
-                  </div>
-                  <div
-                    className={`text-xs transition-colors duration-200 leading-snug ${
-                      activeInspector === 'message'
-                        ? 'text-neutral-300'
-                        : 'text-neutral-400 group-hover:text-neutral-300'
-                    }`}
-                  >
-                    Impersonation, coercive urgency, OTP harvest prompts
-                  </div>
-                </div>
+        {/* Static Forensic Terminal Panel (Right Col) */}
+        <div className="lg:col-span-8">
+          <div className="rounded-xl bg-surface-container-low border border-outline-variant overflow-hidden">
+            {/* Terminal Titlebar */}
+            <div className="px-5 py-3 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2.5 h-2.5 rounded-[2px] bg-primary-container inline-block" />
+                <span className="font-mono text-label-md text-on-surface-variant">
+                  FORENSIC_TRIAGE_RUNNER // STATIC PARSER
+                </span>
               </div>
+              <span className="font-mono text-label-sm text-primary">IN-MEMORY</span>
+            </div>
 
-              <ChevronRight
-                className={`h-4 w-4 shrink-0 transition-all duration-200 mr-0.5 ${
-                  activeInspector === 'message'
-                    ? 'text-white opacity-100 translate-x-0'
-                    : 'text-neutral-500 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-neutral-300'
-                }`}
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveInspector('url')}
-              className={`group relative w-full text-left p-4 rounded-xl border transition-all duration-300 ease-out flex items-center justify-between gap-3.5 overflow-hidden ${
-                activeInspector === 'url'
-                  ? 'bg-neutral-900 border-neutral-500 shadow-xl shadow-black/40 text-white translate-x-1 sm:translate-x-1.5'
-                  : 'bg-neutral-950/70 border-neutral-800/90 text-neutral-400 hover:bg-neutral-900/80 hover:border-neutral-600 hover:text-neutral-200 hover:shadow-xl hover:shadow-black/40 hover:translate-x-1 sm:hover:translate-x-1.5 hover:-translate-y-0.5'
-              }`}
-            >
-              {/* Left Accent Indicator */}
-              <div
-                className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full transition-all duration-300 ${
-                  activeInspector === 'url'
-                    ? 'bg-white opacity-100 shadow-[0_0_8px_rgba(255,255,255,0.6)]'
-                    : 'bg-neutral-400 opacity-0 group-hover:opacity-100'
-                }`}
-              />
-
-              {/* Top ambient shine on hover */}
-              <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:via-white/30 transition-all duration-300" />
-
-              <div className="flex items-start gap-3.5 pl-1.5">
-                <div
-                  className={`p-2.5 rounded-lg border transition-all duration-300 shrink-0 ${
-                    activeInspector === 'url'
-                      ? 'bg-neutral-800 border-neutral-600 text-white shadow-sm'
-                      : 'bg-neutral-900/90 border-neutral-800 text-neutral-400 group-hover:bg-neutral-800 group-hover:border-neutral-700 group-hover:text-white group-hover:scale-105'
-                  }`}
-                >
-                  <Globe className="h-4 w-4" />
-                </div>
-                <div className="space-y-1">
-                  <div
-                    className={`font-bold text-sm transition-colors duration-200 ${
-                      activeInspector === 'url'
-                        ? 'text-white'
-                        : 'text-neutral-200 group-hover:text-white'
-                    }`}
-                  >
-                    Deceptive Lookalike URLs
-                  </div>
-                  <div
-                    className={`text-xs transition-colors duration-200 leading-snug ${
-                      activeInspector === 'url'
-                        ? 'text-neutral-300'
-                        : 'text-neutral-400 group-hover:text-neutral-300'
-                    }`}
-                  >
-                    Homoglyphs, raw IP hostnames, '@' authentication syntax
-                  </div>
-                </div>
-              </div>
-
-              <ChevronRight
-                className={`h-4 w-4 shrink-0 transition-all duration-200 mr-0.5 ${
-                  activeInspector === 'url'
-                    ? 'text-white opacity-100 translate-x-0'
-                    : 'text-neutral-500 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-neutral-300'
-                }`}
-              />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveInspector('app')}
-              className={`group relative w-full text-left p-4 rounded-xl border transition-all duration-300 ease-out flex items-center justify-between gap-3.5 overflow-hidden ${
-                activeInspector === 'app'
-                  ? 'bg-neutral-900 border-neutral-500 shadow-xl shadow-black/40 text-white translate-x-1 sm:translate-x-1.5'
-                  : 'bg-neutral-950/70 border-neutral-800/90 text-neutral-400 hover:bg-neutral-900/80 hover:border-neutral-600 hover:text-neutral-200 hover:shadow-xl hover:shadow-black/40 hover:translate-x-1 sm:hover:translate-x-1.5 hover:-translate-y-0.5'
-              }`}
-            >
-              {/* Left Accent Indicator */}
-              <div
-                className={`absolute left-0 top-3 bottom-3 w-1 rounded-r-full transition-all duration-300 ${
-                  activeInspector === 'app'
-                    ? 'bg-white opacity-100 shadow-[0_0_8px_rgba(255,255,255,0.6)]'
-                    : 'bg-neutral-400 opacity-0 group-hover:opacity-100'
-                }`}
-              />
-
-              {/* Top ambient shine on hover */}
-              <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:via-white/30 transition-all duration-300" />
-
-              <div className="flex items-start gap-3.5 pl-1.5">
-                <div
-                  className={`p-2.5 rounded-lg border transition-all duration-300 shrink-0 ${
-                    activeInspector === 'app'
-                      ? 'bg-neutral-800 border-neutral-600 text-white shadow-sm'
-                      : 'bg-neutral-900/90 border-neutral-800 text-neutral-400 group-hover:bg-neutral-800 group-hover:border-neutral-700 group-hover:text-white group-hover:scale-105'
-                  }`}
-                >
-                  <Smartphone className="h-4 w-4" />
-                </div>
-                <div className="space-y-1">
-                  <div
-                    className={`font-bold text-sm transition-colors duration-200 ${
-                      activeInspector === 'app'
-                        ? 'text-white'
-                        : 'text-neutral-200 group-hover:text-white'
-                    }`}
-                  >
-                    Malicious APK Sideloading
-                  </div>
-                  <div
-                    className={`text-xs transition-colors duration-200 leading-snug ${
-                      activeInspector === 'app'
-                        ? 'text-neutral-300'
-                        : 'text-neutral-400 group-hover:text-neutral-300'
-                    }`}
-                  >
-                    High-hazard Android permissions & fake publisher tags
-                  </div>
-                </div>
-              </div>
-
-              <ChevronRight
-                className={`h-4 w-4 shrink-0 transition-all duration-200 mr-0.5 ${
-                  activeInspector === 'app'
-                    ? 'text-white opacity-100 translate-x-0'
-                    : 'text-neutral-500 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-neutral-300'
-                }`}
-              />
-            </button>
-          </div>
-
-          {/* Interactive Inspection Terminal (Right Col) */}
-          <div className="lg:col-span-8">
-            <div className="relative rounded-2xl bg-neutral-950/90 border border-neutral-800/90 shadow-2xl overflow-hidden">
-              {/* Terminal Titlebar */}
-              <div className="px-5 py-3.5 bg-neutral-900/90 border-b border-neutral-800 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="h-3 w-3 rounded-full bg-red-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-amber-500/80" />
-                  <div className="h-3 w-3 rounded-full bg-emerald-500/80" />
-                  <span className="font-mono text-2xs text-neutral-400 ml-2">
-                    FORENSIC_TRIAGE_RUNNER // LIVE PARSER
-                  </span>
-                </div>
-              </div>
-
-              {/* Animated Horizontal Neutral Scanning Laser */}
-              <div className="relative h-1 w-full bg-neutral-900 overflow-hidden">
-                <motion.div
-                  className="h-full w-40 bg-gradient-to-r from-transparent via-white/70 to-transparent shadow-[0_0_12px_rgba(255,255,255,0.5)]"
-                  animate={{ x: ['-100%', '800%'] }}
-                  transition={{ repeat: Infinity, duration: 2.8, ease: 'linear' }}
-                />
-              </div>
-
-              {/* Terminal Content Body */}
-              <div className="p-6 sm:p-8 space-y-6">
-                {activeInspector === 'message' && (
-                  <div className="space-y-5">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-2xs font-mono uppercase text-neutral-400">
-                          Intercepted Inbound SMS:
-                        </span>
-                        <Badge variant="critical" size="sm">
-                          HIGH-RISK PHISHING
-                        </Badge>
-                      </div>
-                      <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 font-mono text-xs sm:text-sm text-neutral-200 leading-relaxed select-all">
-                        "URGENT: SBI Account will be blocked today due to pending KYC verification. Click to update immediately: <span className="text-red-400 underline font-bold">http://sbi-kyc-update.support-login.top/auth</span>"
-                      </div>
-                    </div>
-
-                    <div className="space-y-3 pt-2">
-                      <span className="text-2xs font-mono uppercase tracking-wider text-neutral-400 font-bold block">
-                        Isolated Heuristic Markers:
+            {/* Terminal Content Body */}
+            <div className="p-4 sm:p-8 space-y-6">
+              {activeInspector === 'message' && (
+                <div className="space-y-5">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-label-md font-mono uppercase text-on-surface-variant">
+                        Intercepted Inbound SMS:
                       </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 hover:border-red-500/40 hover:bg-red-500/15 transition-all duration-200 text-xs space-y-1">
-                          <div className="font-bold text-red-400 flex items-center gap-1.5">
-                            <AlertTriangle className="h-3.5 w-3.5" />
-                            <span>Artificial Urgency Coercion</span>
-                          </div>
-                          <p className="text-neutral-300 text-2xs leading-relaxed">
-                            Matched tokens: "URGENT", "blocked today", "immediately"
-                          </p>
+                      <Badge variant="critical" size="sm">
+                        HIGH-RISK PHISHING
+                      </Badge>
+                    </div>
+                    <div className="p-4 rounded bg-surface-container-lowest border border-outline-variant font-mono text-xs sm:text-sm text-on-surface leading-[1.9] break-words select-all">
+                      "URGENT: SBI Account will be blocked today due to pending KYC verification. Click to update immediately:{' '}
+                      <span className="text-error underline font-bold break-all">
+                        http://sbi-kyc-update.support-login.top/auth
+                      </span>"
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 pt-1">
+                    <span className="text-label-md font-mono uppercase tracking-wider text-on-surface-variant block">
+                      Isolated Heuristic Markers:
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="p-3.5 rounded-lg bg-error-container/40 border border-error/40 text-xs space-y-1">
+                        <div className="font-mono font-bold text-error flex items-center gap-1.5">
+                          <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                          <span>Artificial Urgency Coercion</span>
                         </div>
+                        <p className="text-on-surface-variant text-body-sm leading-relaxed">
+                          Matched tokens: "URGENT", "blocked today", "immediately"
+                        </p>
+                      </div>
 
-                        <div className="p-3 rounded-lg bg-orange-500/10 border border-orange-500/20 hover:border-orange-500/40 hover:bg-orange-500/15 transition-all duration-200 text-xs space-y-1">
-                          <div className="font-bold text-orange-400 flex items-center gap-1.5">
-                            <Globe className="h-3.5 w-3.5" />
-                            <span>High-Risk TLD & Spoofed Subdomain</span>
-                          </div>
-                          <p className="text-neutral-300 text-2xs leading-relaxed">
-                            Apex domain is "support-login.top", not official "onlinesbi.sbi"
-                          </p>
+                      <div className="p-3.5 rounded-lg bg-surface-container border border-tertiary-container/40 text-xs space-y-1">
+                        <div className="font-mono font-bold text-tertiary-container flex items-center gap-1.5">
+                          <Globe className="h-3.5 w-3.5 shrink-0" />
+                          <span>High-Risk TLD &amp; Spoofed Subdomain</span>
                         </div>
+                        <p className="text-on-surface-variant text-body-sm leading-relaxed">
+                          Apex domain is "support-login.top", not official "onlinesbi.sbi"
+                        </p>
                       </div>
                     </div>
                   </div>
-                )}
-
-                {activeInspector === 'url' && (
-                  <div className="space-y-5">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-2xs font-mono uppercase text-neutral-400">
-                          Suspicious Web Address:
-                        </span>
-                        <Badge variant="critical" size="sm">
-                          ANOMALIES DETECTED
-                        </Badge>
-                      </div>
-                      <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 font-mono text-xs sm:text-sm text-neutral-200 leading-relaxed break-all select-all">
-                        https://secure-login.hdfcbank.com<span className="text-amber-400 font-bold">@</span><span className="text-red-400 font-bold">192.168.1.1:9090</span>/netbanking/auth
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">
-                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/80 transition-all duration-200">
-                        <span className="block text-3xs text-neutral-500 uppercase">PROTOCOL</span>
-                        <span className="font-bold text-neutral-200">HTTPS</span>
-                      </div>
-                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/80 transition-all duration-200">
-                        <span className="block text-3xs text-neutral-500 uppercase">PORT</span>
-                        <span className="font-bold text-amber-400">9090 (Non-std)</span>
-                      </div>
-                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/80 transition-all duration-200">
-                        <span className="block text-3xs text-neutral-500 uppercase">HOST TYPE</span>
-                        <span className="font-bold text-red-400">Raw IPv4</span>
-                      </div>
-                      <div className="p-2.5 rounded-lg bg-neutral-900 border border-neutral-800 hover:border-neutral-700 hover:bg-neutral-800/80 transition-all duration-200">
-                        <span className="block text-3xs text-neutral-500 uppercase">SYNTAX ATTACK</span>
-                        <span className="font-bold text-red-400">@ Misdirection</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {activeInspector === 'app' && (
-                  <div className="space-y-5">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-2xs font-mono uppercase text-neutral-400">
-                          Sideloaded Package Metadata:
-                        </span>
-                        <Badge variant="high" size="sm">
-                          HIGH-HAZARD RISK
-                        </Badge>
-                      </div>
-                      <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800 font-mono text-xs sm:text-sm text-neutral-200 leading-relaxed">
-                        Package: <strong className="text-white">com.mumbai.police.digital.warrant.support</strong> <br />
-                        Install Source: <span className="text-red-400">Browser Sideload (Unknown Sources)</span>
-                      </div>
-                    </div>
-
-                    <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 hover:border-red-500/40 hover:bg-red-500/15 transition-all duration-200 text-xs space-y-2">
-                      <span className="font-bold text-red-400 block">Dangerous Privileges Requested:</span>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-2xs text-neutral-300 font-mono">
-                        <li className="flex items-center gap-1.5">• BIND_ACCESSIBILITY_SERVICE</li>
-                        <li className="flex items-center gap-1.5">• READ_SMS & RECEIVE_SMS</li>
-                        <li className="flex items-center gap-1.5">• SYSTEM_ALERT_WINDOW (Overlay)</li>
-                        <li className="flex items-center gap-1.5">• BIND_NOTIFICATION_LISTENER</li>
-                      </ul>
-                    </div>
-                  </div>
-                )}
-
-                {/* Footer Assurance Notice */}
-                <div className="pt-2 flex items-center gap-2 text-2xs font-mono text-neutral-400 border-t border-neutral-800/80">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                  <span>
-                    CyberShield treats all user input as inert string literals. Never executes payloads or pings external target servers.
-                  </span>
                 </div>
+              )}
+
+              {activeInspector === 'url' && (
+                <div className="space-y-5">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-label-md font-mono uppercase text-on-surface-variant">
+                        Suspicious Web Address:
+                      </span>
+                      <Badge variant="critical" size="sm">
+                        ANOMALIES DETECTED
+                      </Badge>
+                    </div>
+                    <div className="p-4 rounded bg-surface-container-lowest border border-outline-variant font-mono text-xs sm:text-sm text-on-surface leading-[1.9] break-all select-all">
+                      https://secure-login.hdfcbank.com
+                      <span className="text-tertiary-container font-bold">@</span>
+                      <span className="text-error font-bold">192.168.1.1:9090</span>/netbanking/auth
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+                    <div className="p-3 rounded bg-surface-container border border-outline-variant">
+                      <span className="block text-label-sm text-on-surface-variant uppercase">PROTOCOL</span>
+                      <span className="font-bold text-on-surface">HTTPS</span>
+                    </div>
+                    <div className="p-3 rounded bg-surface-container border border-outline-variant">
+                      <span className="block text-label-sm text-on-surface-variant uppercase">PORT</span>
+                      <span className="font-bold text-tertiary-container">9090 (Non-std)</span>
+                    </div>
+                    <div className="p-3 rounded bg-surface-container border border-outline-variant">
+                      <span className="block text-label-sm text-on-surface-variant uppercase">HOST TYPE</span>
+                      <span className="font-bold text-error">Raw IPv4</span>
+                    </div>
+                    <div className="p-3 rounded bg-surface-container border border-outline-variant">
+                      <span className="block text-label-sm text-on-surface-variant uppercase">SYNTAX ATTACK</span>
+                      <span className="font-bold text-error">@ Misdirection</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeInspector === 'app' && (
+                <div className="space-y-5">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-label-md font-mono uppercase text-on-surface-variant">
+                        Sideloaded Package Metadata:
+                      </span>
+                      <Badge variant="high" size="sm">
+                        HIGH-HAZARD RISK
+                      </Badge>
+                    </div>
+                    <div className="p-4 rounded bg-surface-container-lowest border border-outline-variant font-mono text-xs sm:text-sm text-on-surface leading-[1.9]">
+                      Package: <strong className="text-text-primary">com.mumbai.police.digital.warrant.support</strong>
+                      <br />
+                      Install Source: <span className="text-error">Browser Sideload (Unknown Sources)</span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-error-container/40 border border-error/40 text-xs space-y-2">
+                    <span className="font-mono font-bold text-error block">
+                      Dangerous Privileges Requested:
+                    </span>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-body-sm text-on-surface font-mono">
+                      <li>• BIND_ACCESSIBILITY_SERVICE</li>
+                      <li>• READ_SMS &amp; RECEIVE_SMS</li>
+                      <li>• SYSTEM_ALERT_WINDOW (Overlay)</li>
+                      <li>• BIND_NOTIFICATION_LISTENER</li>
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {/* Footer Assurance Notice */}
+              <div className="pt-3 flex items-center gap-2 text-body-sm font-mono text-on-surface-variant border-t border-outline-variant">
+                <CheckCircle2 className="h-4 w-4 text-primary-container shrink-0" />
+                <span>
+                  CyberShield treats all user input as inert string literals. Passive URL parsing never pings external servers.
+                </span>
               </div>
             </div>
           </div>

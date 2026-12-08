@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Shield,
@@ -14,8 +14,8 @@ import {
   LifeBuoy,
   Award,
   Info,
+  ArrowRight,
 } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/features/auth/context/AuthContext';
 import { ThemeToggle } from '@/features/theme';
@@ -40,18 +40,14 @@ interface NavItem {
 
 export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<string>('');
 
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const shouldReduceMotion = useReducedMotion();
-  const navContainerRef = useRef<HTMLElement | null>(null);
 
   const isLanding = variant === 'landing';
 
-  // Navigation Items according to application context
   const appNavLinks: NavItem[] = [
     { id: 'analyze', to: '/app/analyze', label: 'Analyze Threats', icon: Search },
     { id: 'incident', to: '/app/incident-response', label: 'Incident Response', icon: ShieldAlert },
@@ -63,31 +59,34 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
 
   const landingNavLinks: NavItem[] = [
     { id: 'hero', href: '#hero', label: 'Overview', icon: Shield },
-    { id: 'visible-threat', href: '#visible-threat', label: 'Threat Forensics', icon: Search },
+    { id: 'visible-threat', href: '#visible-threat', label: 'Forensics', icon: Search },
     { id: 'capabilities', href: '#capabilities', label: 'Capabilities', icon: ShieldAlert },
-    { id: 'evidence-pipeline', href: '#evidence-pipeline', label: 'Evidence Pipeline', icon: BookOpen },
+    { id: 'evidence-pipeline', href: '#evidence-pipeline', label: 'How It Works', icon: BookOpen },
     { id: 'risk-assessment', href: '#risk-assessment', label: 'Risk Model', icon: Award },
     { id: 'final-cta', href: '#final-cta', label: 'Get Started', icon: LifeBuoy },
   ];
 
   const currentNavLinks = isLanding ? landingNavLinks : appNavLinks;
 
-  // Landing page scroll spy to highlight the currently visible section
   useEffect(() => {
     if (!isLanding) return;
 
-    const sectionIds = ['threats', 'phishing-analysis', 'digital-arrest', 'how-it-works', 'scoring', 'safety'];
+    const sectionIds = [
+      'hero',
+      'visible-threat',
+      'capabilities',
+      'evidence-pipeline',
+      'risk-assessment',
+      'final-cta',
+    ];
 
     const handleScrollSpy = () => {
       const scrollPosition = window.scrollY + 140;
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i]);
-        if (el) {
-          const top = el.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(`#${sectionIds[i]}`);
-            return;
-          }
+        if (el && scrollPosition >= el.offsetTop) {
+          setActiveSection(`#${sectionIds[i]}`);
+          return;
         }
       }
       if (window.scrollY < 100) {
@@ -101,7 +100,6 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
     return () => window.removeEventListener('scroll', handleScrollSpy);
   }, [isLanding]);
 
-  // Close mobile menu on Escape key press for accessible keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && mobileMenuOpen) {
@@ -113,12 +111,10 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Determine if a navigation link is actively selected
   const isItemActive = useCallback(
     (item: NavItem) => {
       if (isLanding) {
@@ -141,192 +137,130 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
   };
 
   return (
-    <motion.header
-      initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+    <header
       className={cn(
-        'sticky top-0 z-50 transition-all duration-300 bg-transparent shadow-none',
+        'sticky top-0 z-50 border-b border-outline-variant bg-surface/80 backdrop-blur-md transition-colors',
         className
       )}
     >
-      {/* =========================================================================
-          EMERGENCY HELPLINE SAFETY BANNER (Indian Citizen Escalation)
-          ========================================================================= */}
+      {/* Emergency Helpline Safety Banner on App Routes */}
       {!isLanding && (
         <div
           id="safety-banner"
-          className="bg-neutral-950/80 border-b border-neutral-800/80 text-white text-xs py-1.5 px-4 text-center hidden md:flex flex-wrap items-center justify-center gap-2"
+          className="bg-surface-container-lowest border-b border-outline-variant text-on-surface text-xs py-1.5 px-gutter text-center hidden md:flex flex-wrap items-center justify-center gap-2"
         >
-          <AlertOctagon className="h-3.5 w-3.5 text-amber-400 shrink-0 animate-pulse" />
-          <span className="font-medium text-[11px] sm:text-xs text-neutral-300">
+          <AlertOctagon className="h-3.5 w-3.5 text-tertiary-container shrink-0" />
+          <span className="font-mono text-[11px] sm:text-xs text-on-surface-variant">
             Facing an active digital arrest scam or urgent financial fraud? Dial National Helpline{' '}
-            <strong className="underline text-amber-300">1930</strong> immediately.
+            <strong className="underline text-primary">1930</strong> immediately.
           </span>
           <a
             href="tel:1930"
-            className="ml-1 sm:ml-2 inline-flex items-center gap-1 bg-amber-400 text-[#0a0a0a] px-2.5 py-0.5 rounded text-[11px] sm:text-xs font-bold hover:bg-amber-300 transition-colors shadow-none shrink-0"
+            className="ml-1 sm:ml-2 inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-mono px-2.5 py-0.5 rounded text-[11px] sm:text-xs font-bold hover:opacity-90 transition-opacity shrink-0"
           >
-            <PhoneCall className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            <PhoneCall className="h-3 w-3" />
             <span>Call 1930</span>
           </a>
         </div>
       )}
 
-      {/* =========================================================================
-          MAIN NAVIGATION BAR (Full Width to keep Logo in Left Corner)
-          ========================================================================= */}
-      <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14">
-          {/* Brand Logo: Clean single-line layout matching original font, positioned in the left corner */}
+      {/* Main Navigation Bar (Full width so brand logo stays in the left corner) */}
+      <div className="w-full px-4 sm:px-gutter">
+        <div className="flex items-center justify-between h-16 gap-3">
+          {/* Brand Logo Lockup */}
           <Link
             to={isLanding ? '/' : '/app'}
-            className="flex items-center gap-2.5 group select-none shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt"
+            className="flex items-center gap-2 sm:gap-2.5 group select-none shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
             aria-label="CyberShield Home"
           >
-            <div className="h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-lg bg-surface-1 border border-hairline flex items-center justify-center text-ink-dark group-hover:border-ink-muted/50 transition-colors shrink-0">
-              <Shield className="h-4.5 w-4.5 sm:h-5 sm:w-5 transition-transform duration-300 group-hover:scale-105" />
+            <div className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary-container group-hover:border-primary-container transition-colors shrink-0">
+              <Shield className="h-4 w-4" />
             </div>
-            <span className="font-bold text-base sm:text-lg tracking-tight text-ink-dark whitespace-nowrap">
+            <span className="font-mono font-bold text-base sm:text-headline-sm text-text-primary whitespace-nowrap">
               CyberShield
             </span>
           </Link>
 
-          {/* Desktop Navigation Links with animated sliding hover pill & active indicators (Single-line whitespace-nowrap) */}
+          {/* Desktop Navigation Links (xl+ prevents crowding/clipping on 1024px-1279px laptops) */}
           <nav
-            ref={navContainerRef}
-            onMouseLeave={() => setHoveredKey(null)}
-            className="hidden lg:flex items-center gap-1 relative py-1 mx-4"
+            className="hidden xl:flex items-center gap-6 2xl:gap-7"
             aria-label="Main Navigation"
           >
             {currentNavLinks.map((item) => {
               const active = isItemActive(item);
-              const isHovered = hoveredKey === item.id;
               const linkClasses = cn(
-                'relative px-3 py-1.5 text-xs font-medium transition-colors duration-150 inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt',
-                active ? 'text-ink-dark dark:text-ink-primary font-semibold' : 'text-ink-muted hover:text-ink-primary'
-              );
-
-              const content = (
-                <>
-                  {/* Floating Hover Pill via Framer Motion layoutId */}
-                  {isHovered && !shouldReduceMotion && (
-                    <motion.div
-                      layoutId="navbar-hover-pill"
-                      className="absolute inset-0 rounded-lg bg-surface-1/60 dark:bg-surface-1/40 -z-10"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ type: 'spring', bounce: 0.15, duration: 0.25 }}
-                    />
-                  )}
-
-                  {/* Active baseline accent bar */}
-                  {active && (
-                    <motion.div
-                      layoutId="navbar-active-bar"
-                      className="absolute -bottom-1 left-2.5 right-2.5 h-0.5 rounded-full bg-ink-dark dark:bg-ink-primary"
-                      transition={{ type: 'spring', bounce: 0.2, duration: 0.3 }}
-                    />
-                  )}
-
-                  <span>{item.label}</span>
-                </>
+                'relative py-1 text-label-md font-mono transition-colors inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container border-b-2',
+                active
+                  ? 'text-primary border-primary-container font-semibold'
+                  : 'text-on-surface-variant border-transparent hover:text-on-surface'
               );
 
               if (item.href) {
                 return (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    onMouseEnter={() => setHoveredKey(item.id)}
-                    className={linkClasses}
-                  >
-                    {content}
+                  <a key={item.id} href={item.href} className={linkClasses}>
+                    <span>{item.label}</span>
                   </a>
                 );
               }
 
               return (
-                <Link
-                  key={item.id}
-                  to={item.to || '/app'}
-                  onMouseEnter={() => setHoveredKey(item.id)}
-                  className={linkClasses}
-                >
-                  {content}
+                <Link key={item.id} to={item.to || '/app'} className={linkClasses}>
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Action Controls (Desktop Right): Clean and balanced, eliminating duplicate CTA clashes */}
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+          {/* Desktop Right Controls */}
+          <div className="hidden sm:flex items-center gap-3 shrink-0">
             <ThemeToggle size="sm" />
-            <div className="h-4 w-px bg-hairline mx-0.5" />
+            <div className="h-4 w-px bg-outline-variant" />
 
             {isLanding ? (
-              // Public Landing Page CTAs
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
                 <Link
                   to="/login"
-                  className="px-2.5 py-1 text-xs font-medium text-ink-muted hover:text-ink-dark hover:bg-surface-1/50 rounded-md transition-colors whitespace-nowrap select-none"
-                >
-                  Sign In
-                </Link>
-                <motion.div
-                  whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                >
-                  <Link to="/signup">
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      className="h-8 px-3.5 text-xs font-semibold rounded-lg shadow-none whitespace-nowrap shrink-0"
-                    >
-                      Get Started
-                    </Button>
-                  </Link>
-                </motion.div>
-              </div>
-            ) : user ? (
-              // Authenticated User Controls: User Profile Chip + Sign Out (no duplicate "Analyze Threat" button clutter)
-              <div className="flex items-center gap-2.5">
-                <div
-                  className="h-8 w-8 rounded-lg bg-surface-1 border border-hairline flex items-center justify-center text-ink-muted hover:text-ink-dark transition-colors select-none shrink-0"
-                  title={user.email || 'Citizen Account'}
-                  aria-label={user.email || 'Citizen Account'}
-                >
-                  <UserIcon className="h-4 w-4 text-ink-muted" />
-                </div>
-
-                <motion.button
-                  whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                  type="button"
-                  onClick={handleSignOut}
-                  title="Sign Out of CyberShield"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-error px-2.5 py-1.5 rounded-lg hover:bg-surface-1 transition-colors whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
-                >
-                  <LogOut className="h-3.5 w-3.5 shrink-0" />
-                  <span>Sign Out</span>
-                </motion.button>
-              </div>
-            ) : (
-              // Unauthenticated visitor on application route
-              <div className="flex items-center gap-2">
-                <Link
-                  to="/login"
-                  className="px-2.5 py-1 text-xs font-medium text-ink-muted hover:text-ink-dark hover:bg-surface-1/50 rounded-md transition-colors whitespace-nowrap select-none"
+                  className="px-2.5 py-1.5 font-mono text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap select-none rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
                 >
                   Sign In
                 </Link>
                 <Link to="/signup">
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    className="h-8 px-3.5 text-xs font-semibold rounded-lg shadow-none whitespace-nowrap shrink-0"
-                  >
+                  <Button variant="primary" size="sm" className="gap-1.5 whitespace-nowrap">
+                    <span>Get Started</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Button>
+                </Link>
+              </div>
+            ) : user ? (
+              <div className="flex items-center gap-2.5">
+                <div
+                  className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:border-primary-container transition-colors select-none shrink-0"
+                  title={user.email || 'Citizen Account'}
+                  aria-label={user.email || 'Citizen Account'}
+                >
+                  <UserIcon className="h-4 w-4" />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  title="Sign Out of CyberShield"
+                  aria-label="Sign Out of CyberShield"
+                  className="h-8 w-8 rounded border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error/50 transition-colors select-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                >
+                  <LogOut className="h-4 w-4 shrink-0" />
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-3">
+                <Link
+                  to="/login"
+                  className="px-2.5 py-1.5 font-mono text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap select-none"
+                >
+                  Sign In
+                </Link>
+                <Link to="/signup">
+                  <Button variant="primary" size="sm" className="whitespace-nowrap">
                     Get Started
                   </Button>
                 </Link>
@@ -334,178 +268,136 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
             )}
           </div>
 
-          {/* Mobile Navigation Trigger & Theme Toggle */}
-          <div className="lg:hidden flex items-center gap-1.5">
-            <ThemeToggle size="sm" />
-            <motion.button
+          {/* Mobile & Tablet Navigation Trigger & Theme Toggle */}
+          <div className="xl:hidden flex items-center gap-2">
+            <ThemeToggle size="sm" className="sm:hidden" />
+            <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
-              className="p-2 rounded-lg text-ink-muted hover:text-ink-primary hover:bg-surface-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt min-h-[44px] min-w-[44px] flex items-center justify-center transition-colors"
+              className="p-2 rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-primary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
               aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
             >
-              <AnimatePresence mode="wait" initial={false}>
-                {mobileMenuOpen ? (
-                  <motion.div
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <X className="h-5 w-5" />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <Menu className="h-5 w-5" />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.button>
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* =========================================================================
-          MOBILE NAVIGATION DRAWER
-          Smoothly animated slide & expand with staggered link entries
-          ========================================================================= */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            id="mobile-navigation"
-            role="region"
-            aria-label="Mobile Navigation"
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden border-t border-hairline bg-canvas dark:bg-black px-4 pt-3 pb-6 space-y-2 shadow-modal overflow-hidden"
-          >
-            {/* Authenticated user status row */}
-            {user && (
-              <div className="px-3.5 py-2.5 rounded-lg bg-surface-1/60 border border-hairline text-xs text-ink-secondary flex items-center justify-between">
-                <div className="flex items-center gap-2 truncate">
-                  <UserIcon className="h-3.5 w-3.5 text-ink-muted shrink-0" />
-                  <span className="truncate font-mono text-[11px]">{user.email}</span>
-                </div>
-                <span className="code-chip shrink-0">Authenticated</span>
+      {/* Mobile & Tablet Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div
+          id="mobile-navigation"
+          role="region"
+          aria-label="Mobile Navigation"
+          className="xl:hidden border-t border-outline-variant bg-surface-container-lowest px-4 sm:px-gutter pt-3 pb-6 space-y-2"
+        >
+          {user && (
+            <div className="px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-xs text-on-surface-variant flex items-center justify-between">
+              <div className="flex items-center gap-2 truncate">
+                <UserIcon className="h-3.5 w-3.5 text-primary-container shrink-0" />
+                <span className="truncate font-mono text-[11px] text-on-surface">{user.email}</span>
               </div>
-            )}
-
-            {/* Navigation links list */}
-            <div className="space-y-1 pt-1">
-              {currentNavLinks.map((item, index) => {
-                const active = isItemActive(item);
-                const IconComponent = item.icon;
-
-                const linkClasses = cn(
-                  'flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-colors',
-                  active
-                    ? 'bg-surface-1 text-ink-dark font-semibold border-l-2 border-ink-dark'
-                    : 'text-ink-muted hover:text-ink-primary hover:bg-surface-1/60'
-                );
-
-                const itemContent = (
-                  <>
-                    <div className="flex items-center gap-2.5">
-                      <IconComponent className={cn('h-4 w-4', active ? 'text-ink-dark' : 'text-ink-muted')} />
-                      <span>{item.label}</span>
-                    </div>
-                    {active && (
-                      <span className="text-[10px] uppercase font-mono font-bold tracking-wider px-1.5 py-0.5 rounded bg-surface-1 border border-hairline text-ink-dark">
-                        Active
-                      </span>
-                    )}
-                  </>
-                );
-
-                return (
-                  <motion.div
-                    key={item.id}
-                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.03, duration: 0.2 }}
-                  >
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={linkClasses}
-                      >
-                        {itemContent}
-                      </a>
-                    ) : (
-                      <Link
-                        to={item.to || '/app'}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={linkClasses}
-                      >
-                        {itemContent}
-                      </Link>
-                    )}
-                  </motion.div>
-                );
-              })}
+              <span className="code-chip shrink-0">Authenticated</span>
             </div>
+          )}
 
-            {/* Mobile Actions section */}
-            <div className="pt-3 border-t border-hairline space-y-2">
-              {isLanding ? (
-                <>
-                  <Link
-                    to="/signup"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center w-full min-h-[44px] text-center px-4 py-2.5 text-sm font-semibold rounded-lg bg-ink-dark text-canvas hover:bg-ink-primary transition-colors"
-                  >
-                    Get Started
-                  </Link>
-                  <Link
-                    to="/login"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center w-full min-h-[44px] text-center px-4 py-2.5 text-sm font-medium rounded-lg border border-hairline text-ink-primary hover:bg-surface-1 transition-colors"
-                  >
-                    Sign In
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <Link
-                    to="/app/analyze"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-2 w-full min-h-[44px] text-center px-4 py-2.5 text-sm font-semibold rounded-lg bg-ink-dark text-canvas hover:bg-ink-primary transition-colors"
-                  >
-                    <Search className="h-4 w-4" />
-                    <span>Analyze Threat</span>
-                  </Link>
+          <div className="space-y-1 pt-1">
+            {currentNavLinks.map((item) => {
+              const active = isItemActive(item);
+              const IconComponent = item.icon;
 
-                  {user && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        handleSignOut();
-                      }}
-                      className="w-full min-h-[44px] text-center px-4 py-2.5 text-sm font-medium text-error border border-error/30 rounded-lg hover:bg-error/10 transition-colors flex items-center justify-center gap-2"
-                    >
-                      <LogOut className="h-4 w-4" />
-                      <span>Sign Out</span>
-                    </button>
+              const linkClasses = cn(
+                'flex items-center justify-between px-3.5 py-2.5 rounded text-body-md font-mono font-medium min-h-[44px] transition-colors border',
+                active
+                  ? 'bg-surface-container text-primary border-primary-container'
+                  : 'text-on-surface-variant border-transparent hover:text-on-surface hover:bg-surface-container/60'
+              );
+
+              const itemContent = (
+                <>
+                  <div className="flex items-center gap-2.5">
+                    <IconComponent className={cn('h-4 w-4', active ? 'text-primary-container' : 'text-on-surface-variant')} />
+                    <span>{item.label}</span>
+                  </div>
+                  {active && (
+                    <span className="text-label-sm uppercase font-mono font-bold px-1.5 py-0.5 rounded bg-surface-container-low border border-outline-variant text-primary">
+                      Active
+                    </span>
                   )}
                 </>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+              );
+
+              return item.href ? (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={linkClasses}
+                >
+                  {itemContent}
+                </a>
+              ) : (
+                <Link
+                  key={item.id}
+                  to={item.to || '/app'}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={linkClasses}
+                >
+                  {itemContent}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="pt-3 border-t border-outline-variant space-y-2">
+            {isLanding ? (
+              <>
+                <Link
+                  to="/signup"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center w-full min-h-[44px] px-4 py-2.5 text-sm font-mono font-semibold rounded bg-primary-container text-on-primary-container hover:opacity-90 transition-opacity"
+                >
+                  Get Started
+                </Link>
+                <Link
+                  to="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center w-full min-h-[44px] px-4 py-2.5 text-sm font-mono font-medium rounded border border-outline-variant text-on-surface hover:border-primary-container transition-colors"
+                >
+                  Sign In
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/app/analyze"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 text-sm font-mono font-semibold rounded bg-primary-container text-on-primary-container hover:opacity-90 transition-opacity"
+                >
+                  <Search className="h-4 w-4" />
+                  <span>Analyze Threat</span>
+                </Link>
+
+                {user && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleSignOut();
+                    }}
+                    className="w-full min-h-[44px] px-4 py-2.5 text-sm font-mono font-medium text-on-error-container bg-error-container/50 border border-error/40 rounded hover:bg-error-container transition-colors flex items-center justify-center gap-2"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>Sign Out</span>
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </header>
   );
 };

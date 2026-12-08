@@ -15,17 +15,17 @@ export const DetailedUrlInspectionCard: React.FC<DetailedUrlInspectionCardProps>
   }
 
   return (
-    <div className="border border-hairline rounded-lg bg-canvas p-6 sm:p-7 space-y-6 shadow-flat">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-hairline">
+    <div className="border border-outline-variant rounded-xl bg-surface-container p-6 sm:p-7 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-outline-variant">
         <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-full bg-surface-1 border border-hairline flex items-center justify-center shrink-0">
-            <Globe className="h-4.5 w-4.5 text-cobalt" />
+          <div className="h-9 w-9 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+            <Globe className="h-4.5 w-4.5 text-primary-container" />
           </div>
           <div>
-            <h3 className="font-bold text-base sm:text-lg text-ink-primary tracking-tight">
-              Static URL Structural & Domain Inspection ({urlAnalyses.length})
+            <h3 className="font-mono font-bold text-base sm:text-lg text-text-primary tracking-tight">
+              Static URL Structural &amp; Domain Inspection ({urlAnalyses.length})
             </h3>
-            <p className="text-xs sm:text-sm text-ink-muted mt-1 leading-relaxed">
+            <p className="text-body-sm text-on-surface-variant mt-1 leading-relaxed">
               Analyzed in-memory for lookalike spoofing, ports, and obfuscation. Never automatically visited.
             </p>
           </div>

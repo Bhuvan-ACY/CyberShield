@@ -28,57 +28,59 @@ export const SafetyGuidePage: React.FC = () => {
     <div className="space-y-12 max-w-5xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-xs font-semibold text-error">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-error/40 text-label-md font-mono text-error">
           <ShieldAlert className="h-3.5 w-3.5 text-error" />
           <span>Emergency Incident Escalation</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-primary">
-          Safety Guide & Official Indian Reporting
+        <h1 className="font-mono text-headline-lg sm:text-4xl font-bold tracking-tight text-text-primary">
+          Safety Guide &amp; Official Indian Reporting
         </h1>
-        <p className="text-sm text-ink-muted leading-relaxed">
-          Immediate, practical response steps for citizens facing active fraud, extortion, or unauthorized bank debits, connected to verified Indian authorities.
+        <p className="text-body-md text-on-surface-variant leading-relaxed">
+          Immediate response steps for fraud, extortion, or unauthorized bank debits.
         </p>
       </div>
 
       {/* Emergency Callout Card: 1930 */}
-      <div className="border-2 border-error/80 bg-red-50/50 dark:bg-red-950/20 rounded-lg p-6 sm:p-8 space-y-4">
+      <div className="border border-error/50 bg-error-container/25 rounded-xl p-6 sm:p-8 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1">
-            <span className="code-chip bg-error text-canvas">CRITICAL EMERGENCY</span>
-            <h2 className="text-xl sm:text-2xl font-bold text-ink-dark">
+          <div className="space-y-1.5">
+            <span className="inline-block px-2.5 py-0.5 rounded font-mono text-label-sm font-bold bg-error-container text-on-error-container border border-error/40">
+              CRITICAL EMERGENCY
+            </span>
+            <h2 className="font-mono text-headline-md font-bold text-text-primary">
               National Cyber Crime Helpline: 1930
             </h2>
-            <p className="text-xs sm:text-sm text-ink-muted max-w-xl leading-relaxed">
-              Operated by the Indian Cyber Crime Coordination Centre (I4C), MHA. Dial 1930 immediately to block and freeze fraudulent transactions across Indian banks before the money leaves the financial system.
+            <p className="text-body-md text-on-surface-variant max-w-xl leading-relaxed">
+              Operated by I4C (MHA). Call 1930 immediately to freeze fraudulent bank transfers.
             </p>
           </div>
 
           <a href="tel:1930" className="shrink-0 w-full sm:w-auto">
-            <Button variant="danger" size="lg" className="w-full sm:w-auto shadow-md min-h-[44px]">
+            <Button variant="danger" size="lg" className="w-full sm:w-auto min-h-[44px]">
               <PhoneCall className="h-5 w-5" />
               Dial 1930 (Free Hotline)
             </Button>
           </a>
         </div>
 
-        <div className="pt-3 border-t border-error/20 flex flex-wrap gap-4 text-xs text-ink-primary">
-          <span><strong>Operates:</strong> 24 hours a day, 7 days a week</span>
-          <span><strong>Languages:</strong> All major Indian regional languages</span>
-          <span><strong>Coverage:</strong> All 36 States & Union Territories</span>
+        <div className="pt-3 border-t border-error/30 flex flex-wrap gap-4 text-xs font-mono text-on-surface">
+          <span><strong>Operates:</strong> 24/7</span>
+          <span><strong>Languages:</strong> Regional Languages</span>
+          <span><strong>Coverage:</strong> All 36 States &amp; UTs</span>
         </div>
       </div>
 
       {/* Interactive Incident Assistant Banner */}
-      <div className="p-5 rounded-xl border border-hairline bg-surface-1/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-flat">
-        <div className="space-y-1">
-          <span className="text-3xs font-mono uppercase px-2 py-0.5 rounded bg-surface-2 border border-hairline text-ink-primary font-bold">
+      <div className="p-5 sm:p-6 rounded-xl border border-outline-variant bg-surface-container-low flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="space-y-1.5">
+          <span className="code-chip text-label-sm">
             TAILORED ESCALATION WIZARD
           </span>
-          <h3 className="text-sm sm:text-base font-bold text-ink-primary">
+          <h3 className="font-mono text-headline-sm font-semibold text-text-primary">
             Interactive Incident Response Assistant
           </h3>
-          <p className="text-xs text-ink-muted max-w-xl leading-relaxed">
-            Answer 2–3 questions about your exact situation (money transferred, OTP disclosed, digital arrest extortion, or suspicious APK) for a customized containment action plan and evidence preservation checklist.
+          <p className="text-body-sm text-on-surface-variant max-w-xl leading-relaxed">
+            Answer a few quick questions for a tailored containment and evidence plan.
           </p>
         </div>
         <Link to="/app/incident-response" className="shrink-0 w-full sm:w-auto">
@@ -92,8 +94,10 @@ export const SafetyGuidePage: React.FC = () => {
       <div className="space-y-4">
         <div>
           <span className="code-chip mb-1">INTERACTIVE GUIDE</span>
-          <h2 className="text-xl font-bold text-ink-primary">Immediate Victim Action Checklist</h2>
-          <p className="text-xs text-ink-muted">
+          <h2 className="font-mono text-headline-md font-bold text-text-primary">
+            Immediate Victim Action Checklist
+          </h2>
+          <p className="text-body-sm text-on-surface-variant">
             Tick off each critical task to ensure forensic preservation and financial containment.
           </p>
         </div>
@@ -105,18 +109,18 @@ export const SafetyGuidePage: React.FC = () => {
               <div
                 key={step.stepNumber}
                 onClick={() => toggleStep(step.stepNumber)}
-                className={`p-4 rounded-lg border cursor-pointer transition-all ${
+                className={`p-4 rounded-lg border cursor-pointer ${
                   isDone
-                    ? 'bg-surface-1/40 border-hairline opacity-75'
-                    : 'bg-canvas border-hairline hover:shadow-halo'
+                    ? 'bg-surface-container-lowest border-outline-variant/60 opacity-75 transition-colors'
+                    : 'bg-surface-container border-outline-variant card-hover'
                 }`}
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="mt-0.5 shrink-0 text-ink-primary">
+                  <div className="mt-0.5 shrink-0 text-on-surface">
                     {isDone ? (
-                      <CheckSquare className="h-5 w-5 text-emerald-600" />
+                      <CheckSquare className="h-5 w-5 text-primary-container" />
                     ) : (
-                      <Square className="h-5 w-5 text-ink-muted" />
+                      <Square className="h-5 w-5 text-on-surface-variant" />
                     )}
                   </div>
 
@@ -124,19 +128,19 @@ export const SafetyGuidePage: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <span className="code-chip">Step {step.stepNumber}</span>
                       <h4
-                        className={`text-sm font-semibold ${
-                          isDone ? 'line-through text-ink-faint' : 'text-ink-primary'
+                        className={`font-mono text-sm font-semibold ${
+                          isDone ? 'line-through text-outline' : 'text-text-primary'
                         }`}
                       >
                         {step.title}
                       </h4>
                     </div>
 
-                    <p className="text-sm text-ink-muted leading-relaxed">
+                    <p className="text-body-md text-on-surface-variant leading-relaxed">
                       {step.description}
                     </p>
 
-                    <div className="text-xs font-semibold text-cobalt bg-surface-1/60 rounded px-2.5 py-1 inline-block">
+                    <div className="text-xs font-mono font-semibold text-primary bg-surface-container-low border border-outline-variant rounded px-2.5 py-1 inline-block">
                       {step.actionLabel}
                     </div>
                   </div>
@@ -148,28 +152,30 @@ export const SafetyGuidePage: React.FC = () => {
       </div>
 
       {/* Forensic Evidence Checklist */}
-      <div className="border border-hairline rounded-lg p-6 bg-canvas space-y-4">
+      <div className="border border-outline-variant rounded-xl p-6 bg-surface-container space-y-4">
         <div className="flex items-center gap-2">
-          <Camera className="h-5 w-5 text-ink-dark" />
-          <h3 className="text-base font-bold text-ink-primary">Forensic Evidence Documentation Guide</h3>
+          <Camera className="h-5 w-5 text-primary-container" />
+          <h3 className="font-mono text-headline-sm font-semibold text-text-primary">
+            Forensic Evidence Documentation Guide
+          </h3>
         </div>
-        <p className="text-xs text-ink-muted leading-relaxed">
+        <p className="text-body-sm text-on-surface-variant leading-relaxed">
           Before blocking fraudsters or deleting apps, gather these essential items required by cyber police officers when filing your formal complaint:
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div className="p-3.5 rounded-lg bg-surface-1/40 border border-hairline space-y-1">
-            <span className="font-semibold text-xs text-ink-dark block">1. Financial Evidence</span>
-            <ul className="list-disc pl-4 text-xs text-ink-muted space-y-0.5">
+          <div className="p-4 rounded-lg bg-surface-container-low border border-outline-variant space-y-1.5">
+            <span className="font-mono font-semibold text-xs text-primary block">1. Financial Evidence</span>
+            <ul className="list-disc pl-4 text-body-sm text-on-surface-variant space-y-1">
               <li>Bank statement showing debit entry</li>
               <li>12-digit UTR (Unique Transaction Reference) number</li>
               <li>Suspect's UPI handle, QR code, or beneficiary account number</li>
             </ul>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-surface-1/40 border border-hairline space-y-1">
-            <span className="font-semibold text-xs text-ink-dark block">2. Communication Evidence</span>
-            <ul className="list-disc pl-4 text-xs text-ink-muted space-y-0.5">
+          <div className="p-4 rounded-lg bg-surface-container-low border border-outline-variant space-y-1.5">
+            <span className="font-mono font-semibold text-xs text-primary block">2. Communication Evidence</span>
+            <ul className="list-disc pl-4 text-body-sm text-on-surface-variant space-y-1">
               <li>Uncropped screenshots of WhatsApp or Skype chat histories</li>
               <li>Call logs showing timestamps and suspect's phone numbers</li>
               <li>Raw SMS text containing sender headers (e.g. AX-SBINB)</li>

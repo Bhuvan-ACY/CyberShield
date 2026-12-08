@@ -229,11 +229,11 @@ export const AnalysisForm: React.FC = () => {
   };
 
   return (
-    <Card className="max-w-3xl mx-auto shadow-flat border-hairline">
+    <Card className="max-w-3xl mx-auto border-outline-variant bg-surface-container">
       {/* Sample Scenarios Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-surface-1">
-        <div className="flex items-center gap-1.5 text-xs text-ink-primary font-medium">
-          <Sparkles className="h-4 w-4 text-cobalt" />
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-outline-variant">
+        <div className="flex items-center gap-2 text-xs font-mono text-primary font-medium">
+          <Sparkles className="h-4 w-4 text-primary-container" />
           <span>Load Realistic Incident Scenario:</span>
         </div>
 
@@ -242,7 +242,7 @@ export const AnalysisForm: React.FC = () => {
             if (e.target.value) handleSelectSample(e.target.value);
           }}
           defaultValue=""
-          className="w-full sm:w-auto min-h-[38px] text-xs bg-surface-1 border border-hairline rounded-lg px-3 py-1.5 text-ink-primary focus:outline-none focus:ring-1 focus:ring-ink-dark"
+          className="w-full sm:w-auto min-h-[38px] text-xs font-mono bg-surface-container-lowest border border-outline-variant rounded px-3 py-1.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container"
         >
           <option value="" disabled>
             Select a sample incident...
@@ -267,18 +267,18 @@ export const AnalysisForm: React.FC = () => {
         {/* Tab 1: Message Text */}
         {activeTab === 'message' && (
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <label htmlFor="message-input" className="text-sm font-semibold text-ink-primary uppercase tracking-wider">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+              <label htmlFor="message-input" className="font-mono text-xs font-semibold text-on-surface uppercase tracking-wider">
                 Paste SMS, WhatsApp, or Email Text
               </label>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between sm:justify-end gap-3">
                 {messageText.trim().length > 0 && messageText.length <= 5000 && (
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-mono border border-hairline bg-surface-1 text-emerald-400">
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-mono border border-primary-container/40 bg-surface-container-low text-primary-container">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>Input Validated</span>
                   </div>
                 )}
-                <span className={`text-xs font-mono ${messageText.length > 5000 ? 'text-error font-bold' : 'text-ink-secondary'}`}>
+                <span className={`text-xs font-mono ${messageText.length > 5000 ? 'text-error font-bold' : 'text-on-surface-variant'}`}>
                   {messageText.length} / 5,000 characters
                 </span>
               </div>
@@ -293,15 +293,15 @@ export const AnalysisForm: React.FC = () => {
                 aria-label="Input validation"
               />
               {!messageText && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3 text-ink-muted select-none">
-                  <ShieldCheck className="h-6 w-6 text-emerald-400 shrink-0" />
-                  <span className="text-lg font-medium text-ink-muted tracking-wide">Input validation</span>
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3 text-on-surface-variant select-none">
+                  <ShieldCheck className="h-6 w-6 text-primary-container shrink-0" />
+                  <span className="font-mono text-base font-medium text-on-surface-variant tracking-wide">Input validation</span>
                 </div>
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-ink-secondary">
-              <Lock className="h-4 w-4 text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
+              <Lock className="h-4 w-4 text-primary-container shrink-0" />
               <span>Zero-knowledge client analysis: Raw message text is processed in-memory and never sent to remote servers or saved.</span>
             </div>
           </div>
@@ -310,7 +310,7 @@ export const AnalysisForm: React.FC = () => {
         {/* Tab 2: Standalone URL */}
         {activeTab === 'url' && (
           <div className="space-y-4">
-            <label htmlFor="url-input" className="text-xs font-semibold text-ink-primary uppercase tracking-wider block">
+            <label htmlFor="url-input" className="font-mono text-xs font-semibold text-on-surface uppercase tracking-wider block">
               Enter Web Link or Domain to Inspect
             </label>
 
@@ -322,21 +322,19 @@ export const AnalysisForm: React.FC = () => {
               placeholder="https://sbi-verification.top/login or https://incometax.gov.in.security-update.xyz"
             />
 
-            <Alert variant="info" title="Passive Analysis & Controlled Website Inspection Notice">
-              CyberShield performs passive URL structure analysis without contacting the target website. If you explicitly choose Website Inspection, CyberShield may retrieve eligible public webpage content through a controlled security process. It performs static analysis only and does not execute scripts, submit forms, or interact with the website.
-            </Alert>
+            <Alert variant="info" title="Passive Analysis & Controlled Website Inspection Notice" />
 
             {/* Two Distinct Analysis Actions */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
-              <div className="p-4 rounded-xl border border-hairline bg-surface-1/40 flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-lg border border-outline-variant bg-surface-container-low flex flex-col justify-between space-y-3">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-ink-primary">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-text-primary">
                       Layer 1 — Zero-Network
                     </span>
                     <span className="code-chip text-3xs">PASSIVE ONLY</span>
                   </div>
-                  <p className="text-xs text-ink-muted leading-relaxed">
+                  <p className="text-body-sm text-on-surface-variant leading-relaxed">
                     Analyze the URL structure without contacting the target website.
                   </p>
                 </div>
@@ -354,18 +352,18 @@ export const AnalysisForm: React.FC = () => {
                 </Button>
               </div>
 
-              <div className="p-4 rounded-xl border border-hairline bg-surface-1/40 flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-lg border border-outline-variant bg-surface-container-low flex flex-col justify-between space-y-3">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-ink-primary">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-text-primary">
                       Layer 2 — Static Snapshot
                     </span>
                     <span className="code-chip text-3xs">EXPLICIT ACTION</span>
                   </div>
-                  <p className="text-xs text-ink-muted leading-relaxed">
+                  <p className="text-body-sm text-on-surface-variant leading-relaxed">
                     Retrieve and inspect eligible public webpage content for additional threat indicators.
                   </p>
-                  <p className="text-2xs text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-md px-2.5 py-1.5 leading-snug">
+                  <p className="text-2xs text-amber-800 dark:text-tertiary-container bg-amber-50 dark:bg-surface-container border border-amber-300 dark:border-tertiary-container/30 rounded px-2.5 py-1.5 leading-snug">
                     Warning: Retrieves the public webpage response through SSRF-restricted servers, but never executes scripts, submits forms, or interacts with the site.
                   </p>
                 </div>
@@ -385,17 +383,17 @@ export const AnalysisForm: React.FC = () => {
             </div>
 
             {/* Combined Two-Layer Assessment Workflow */}
-            <div className="p-4 rounded-xl border border-hairline bg-surface-1/20 space-y-3">
+            <div className="p-4 rounded-lg border border-outline-variant bg-surface-container-lowest space-y-3">
               <label
                 htmlFor="url-complete-consent"
-                className="flex items-start gap-2.5 text-xs text-ink-primary cursor-pointer select-none leading-relaxed"
+                className="flex items-start gap-2.5 text-body-sm text-on-surface cursor-pointer select-none leading-relaxed"
               >
                 <input
                   id="url-complete-consent"
                   type="checkbox"
                   checked={websiteConsent}
                   onChange={(e) => setWebsiteConsent(e.target.checked)}
-                  className="mt-1 rounded border-hairline shrink-0"
+                  className="mt-1 rounded border-outline-variant accent-primary-container shrink-0"
                 />
                 <span>
                   I consent to CyberShield performing passive URL structure analysis and retrieving eligible public HTML content via controlled security checks (no script execution, cookies, or form submission).
@@ -420,7 +418,7 @@ export const AnalysisForm: React.FC = () => {
         {/* Tab 3: QR Code (Quishing) Local Decoder */}
         {activeTab === 'qr' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <label className="text-xs font-semibold text-ink-primary uppercase tracking-wider block">
                 Upload Suspicious QR Code Image (Quishing Analysis)
               </label>
@@ -438,12 +436,12 @@ export const AnalysisForm: React.FC = () => {
                 }}
                 className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
                   isDecodingQr
-                    ? 'border-ink-muted bg-surface-1/40'
-                    : 'border-hairline hover:border-ink-muted bg-canvas'
+                    ? 'border-primary-container bg-surface-container-low'
+                    : 'border-outline-variant hover:border-primary-container bg-surface-container-lowest'
                 }`}
               >
                 <div className="flex flex-col items-center justify-center gap-3">
-                  <div className="p-3 bg-surface-1 rounded-full border border-hairline text-ink-primary">
+                  <div className="p-3 bg-surface-container rounded border border-outline-variant text-primary-container">
                     <UploadCloud className="h-6 w-6" />
                   </div>
                   <div>
@@ -455,7 +453,7 @@ export const AnalysisForm: React.FC = () => {
                     </p>
                   </div>
 
-                  <label className="mt-2 inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-medium bg-ink-primary text-canvas hover:opacity-90 cursor-pointer shadow-flat transition-opacity">
+                  <label className="mt-2 inline-flex items-center justify-center px-4 py-2 rounded text-xs font-mono font-semibold bg-primary-container text-on-primary-container hover:opacity-90 cursor-pointer transition-opacity">
                     <input
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/jpg"
@@ -473,8 +471,8 @@ export const AnalysisForm: React.FC = () => {
               </div>
             ) : (
               <div className="border border-hairline rounded-xl p-4 bg-surface-1/30 space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     <span className="text-sm font-semibold text-ink-primary">
                       Successfully Decoded QR Matrix
@@ -560,7 +558,7 @@ export const AnalysisForm: React.FC = () => {
                 <select
                   value={installationSource}
                   onChange={(e) => setInstallationSource(e.target.value as AppMetadataPayload['installationSource'])}
-                  className="w-full h-10 rounded-lg border border-hairline bg-canvas px-3 py-2 text-sm text-ink-primary focus:outline-none focus:ring-1 focus:ring-ink-dark"
+                  className="w-full h-10 rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container"
                 >
                   <option value="Google Play Store">Google Play Store (Official)</option>
                   <option value="Apple App Store">Apple App Store (Official)</option>
@@ -575,19 +573,19 @@ export const AnalysisForm: React.FC = () => {
               <label className="text-xs font-semibold text-ink-primary uppercase tracking-wider block mb-2">
                 Requested Android Permissions
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 border border-hairline rounded-lg p-3 bg-canvas">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 border border-outline-variant rounded-lg p-3 bg-surface-container-lowest">
                 {COMMON_PERMISSIONS.map((perm) => (
                   <label
                     key={perm.id}
-                    className="flex items-start gap-2.5 p-1.5 text-xs text-ink-primary hover:bg-surface-1/40 rounded cursor-pointer select-none"
+                    className="flex items-start gap-2.5 p-1.5 text-xs text-on-surface hover:bg-surface-container rounded cursor-pointer select-none"
                   >
                     <input
                       type="checkbox"
                       checked={selectedPermissions.includes(perm.id)}
                       onChange={() => handleTogglePermission(perm.id)}
-                      className="mt-0.5 rounded border-hairline"
+                      className="mt-0.5 rounded border-outline-variant accent-primary-container"
                     />
-                    <span className={perm.highRisk ? 'font-semibold text-ink-dark' : 'text-ink-muted'}>
+                    <span className={perm.highRisk ? 'font-semibold text-text-primary' : 'text-on-surface-variant'}>
                       {perm.label}
                     </span>
                   </label>

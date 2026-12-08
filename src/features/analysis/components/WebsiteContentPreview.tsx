@@ -53,15 +53,15 @@ export const WebsiteContentPreview: React.FC<WebsiteContentPreviewProps> = ({
 
   if (status === 'pending' || isInspecting) {
     return (
-      <div className="border border-hairline rounded-lg bg-canvas p-6 sm:p-8 space-y-4 shadow-flat">
+      <div className="border border-outline-variant rounded-xl bg-surface-container p-6 sm:p-8 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Loader2 className="h-5 w-5 animate-spin text-cobalt shrink-0" />
+            <Loader2 className="h-5 w-5 animate-spin text-primary-container shrink-0" />
             <div>
-              <h3 className="font-bold text-base text-ink-primary">
+              <h3 className="font-mono font-bold text-base text-text-primary">
                 Retrieving Safe Public Webpage Snapshot...
               </h3>
-              <p className="text-xs text-ink-muted mt-0.5">
+              <p className="text-body-sm text-on-surface-variant mt-0.5">
                 Validating DNS, enforcing SSRF restrictions, and parsing static HTML without executing scripts.
               </p>
             </div>
@@ -74,11 +74,11 @@ export const WebsiteContentPreview: React.FC<WebsiteContentPreviewProps> = ({
 
   if (status === 'not_requested') {
     return (
-      <div className="border border-hairline rounded-lg bg-canvas p-6 sm:p-7 space-y-4 shadow-flat">
+      <div className="border border-outline-variant rounded-xl bg-surface-container p-6 sm:p-7 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-full bg-surface-1 border border-hairline flex items-center justify-center shrink-0">
-              <Globe className="h-4 w-4 text-ink-muted" />
+            <div className="h-9 w-9 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+              <Globe className="h-4 w-4 text-on-surface-variant" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -180,11 +180,11 @@ export const WebsiteContentPreview: React.FC<WebsiteContentPreviewProps> = ({
   return (
     <div className="space-y-6">
       {/* Section 1 — Website Information */}
-      <div className="border border-hairline rounded-lg bg-canvas p-5 sm:p-6 space-y-5 shadow-flat">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-hairline">
+      <div className="border border-outline-variant rounded-xl bg-surface-container p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-outline-variant">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-full bg-surface-1 border border-hairline flex items-center justify-center shrink-0">
-              <Globe className="h-4 w-4 text-cobalt" />
+            <div className="h-8 w-8 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+              <Globe className="h-4 w-4 text-primary-container" />
             </div>
             <div>
               <h3 className="font-bold text-base text-ink-primary">
@@ -278,11 +278,11 @@ export const WebsiteContentPreview: React.FC<WebsiteContentPreviewProps> = ({
       </div>
 
       {/* Section 2 — Extracted Page Content */}
-      <div className="border border-hairline rounded-lg bg-canvas p-5 sm:p-6 space-y-5 shadow-flat">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-hairline">
+      <div className="border border-outline-variant rounded-xl bg-surface-container p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-outline-variant">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-full bg-surface-1 border border-hairline flex items-center justify-center shrink-0">
-              <FileText className="h-4 w-4 text-cobalt" />
+            <div className="h-8 w-8 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+              <FileText className="h-4 w-4 text-primary-container" />
             </div>
             <div>
               <h3 className="font-bold text-base text-ink-primary">
@@ -422,10 +422,10 @@ export const WebsiteContentPreview: React.FC<WebsiteContentPreviewProps> = ({
       </div>
 
       {/* Section 3 — Forms & Links Safe Summary */}
-      <div className="border border-hairline rounded-lg bg-canvas p-5 sm:p-6 space-y-5 shadow-flat">
-        <div className="flex items-center gap-2.5 pb-3 border-b border-hairline">
-          <div className="h-8 w-8 rounded-full bg-surface-1 border border-hairline flex items-center justify-center shrink-0">
-            <FormInput className="h-4 w-4 text-cobalt" />
+      <div className="border border-outline-variant rounded-xl bg-surface-container p-5 sm:p-6 space-y-5">
+        <div className="flex items-center gap-2.5 pb-3 border-b border-outline-variant">
+          <div className="h-8 w-8 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
+            <FormInput className="h-4 w-4 text-primary-container" />
           </div>
           <div>
             <h3 className="font-bold text-base text-ink-primary">

@@ -9,20 +9,23 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', isLoading = false, children, disabled, ...props }, ref) => {
-    const baseStyles = 'inline-flex items-center justify-center font-sans font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-dark/20 disabled:pointer-events-none disabled:opacity-50 select-none';
+    const baseStyles =
+      'inline-flex items-center justify-center font-mono font-semibold rounded transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container disabled:pointer-events-none disabled:opacity-50 select-none';
 
     const variants = {
-      primary: 'bg-ink-dark text-canvas hover:bg-ink-primary active:bg-ink-mid shadow-flat',
-      secondary: 'bg-surface-1 text-ink-primary hover:bg-hairline/60 active:bg-hairline',
-      outline: 'border border-hairline bg-canvas text-ink-primary hover:bg-surface-1 active:bg-hairline/40 shadow-flat',
-      ghost: 'text-ink-primary hover:bg-surface-1 active:bg-hairline/30',
-      danger: 'bg-error text-canvas hover:bg-error-on active:bg-error-on/90',
+      primary: 'bg-primary-container text-on-primary-container hover:opacity-90 active:opacity-80',
+      secondary:
+        'bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary-container',
+      outline:
+        'border border-outline-variant bg-surface-container text-on-surface hover:border-primary-container hover:text-primary',
+      ghost: 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container',
+      danger: 'bg-error-container text-on-error-container border border-error/40 hover:opacity-90',
     };
 
     const sizes = {
       sm: 'text-xs h-8 px-3 py-1 gap-1.5',
       md: 'text-sm h-10 px-4 py-2 gap-2',
-      lg: 'text-base h-12 px-6 py-3 gap-2.5',
+      lg: 'text-sm sm:text-base h-12 px-6 py-3 gap-2.5',
     };
 
     return (

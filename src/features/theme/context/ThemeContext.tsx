@@ -6,16 +6,16 @@ export const THEME_STORAGE_KEY = 'cybershield-theme';
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function getSystemTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'dark' : 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
 
   try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
@@ -26,12 +26,12 @@ function getInitialTheme(): Theme {
     // Ignore storage errors (private mode, quota, etc.)
   }
 
-  // If the anti-flash script already set the DOM class, respect it
+  // Respect DOM class if already initialized by index.html, otherwise default to dark per Cyber Defense Core
   if (document.documentElement.classList.contains('dark')) {
     return 'dark';
   }
 
-  return getSystemTheme();
+  return 'dark';
 }
 
 function applyThemeToDOM(theme: Theme) {

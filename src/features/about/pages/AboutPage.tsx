@@ -15,68 +15,66 @@ export const AboutPage: React.FC = () => {
     <div className="space-y-12 max-w-4xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-surface-1 border border-hairline text-xs font-semibold text-ink-primary">
-          <FileText className="h-3.5 w-3.5 text-ink-dark" />
-          <span>Transparency & Methodology</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-label-md font-mono text-primary">
+          <FileText className="h-3.5 w-3.5 text-primary-container" />
+          <span>Transparency &amp; Methodology</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-primary">
-          About CyberShield Architecture & Privacy
+        <h1 className="font-mono text-headline-lg sm:text-4xl font-bold tracking-tight text-text-primary">
+          About CyberShield Architecture &amp; Privacy
         </h1>
-        <p className="text-sm text-ink-muted leading-relaxed">
-          Full technical disclosure of our heuristic scoring formula, privacy guarantees, zero-fetch URL inspection model, and operational limitations.
+        <p className="text-body-md text-on-surface-variant leading-relaxed">
+          How our scoring formula, client-side privacy, and URL inspection work.
         </p>
       </div>
 
       {/* Section 1: Transparent Mathematical Scoring Model */}
-      <Card className="shadow-flat border-hairline space-y-4">
+      <Card className="border-outline-variant space-y-4">
         <CardHeader className="pb-3 border-none">
           <div className="flex items-center gap-2">
-            <Calculator className="h-5 w-5 text-cobalt" />
-            <CardTitle className="text-lg">Deterministic Risk Scoring Model</CardTitle>
+            <Calculator className="h-5 w-5 text-primary-container" />
+            <CardTitle>Deterministic Risk Scoring Model</CardTitle>
           </div>
-          <p className="text-xs text-ink-muted">
+          <p className="text-body-sm text-on-surface-variant">
             CyberShield rejects opaque "black-box" AI confidence scores. Every risk rating is derived from a transparent, reproducible formula.
           </p>
         </CardHeader>
 
-        <CardContent className="space-y-4 pt-0 text-sm sm:text-base text-ink-primary leading-relaxed">
-          <div className="bg-surface-1/60 border border-hairline rounded-lg p-4 font-mono text-sm sm:text-base text-ink-dark">
+        <CardContent className="space-y-4 pt-0 text-body-md text-on-surface leading-relaxed">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 font-mono text-sm sm:text-base text-primary">
             S = min(100, max(0, round(( &Sigma; w_i ) &times; C_context )))
           </div>
 
-          <p>
-            Where:
-          </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-sm text-ink-muted">
-            <li><strong>w_i:</strong> The static calibrated weight (5 to 40) assigned to the i-th deduplicated triggered rule.</li>
-            <li><strong>C_context:</strong> The contextual multiplier (0.4 for educational/advisory text, 1.15 for compounding multi-category extortion, 1.0 baseline).</li>
-            <li><strong>Deduplication:</strong> Repeating instances of the same keyword do not inflate the score. If rules share the exact same text span, only the highest-weight indicator fires.</li>
+          <p>Where:</p>
+          <ul className="list-disc pl-5 space-y-1.5 text-sm text-on-surface-variant">
+            <li><strong className="text-on-surface">w_i:</strong> The static calibrated weight (5 to 40) assigned to the i-th deduplicated triggered rule.</li>
+            <li><strong className="text-on-surface">C_context:</strong> The contextual multiplier (0.4 for educational/advisory text, 1.15 for compounding multi-category extortion, 1.0 baseline).</li>
+            <li><strong className="text-on-surface">Deduplication:</strong> Repeating instances of the same keyword do not inflate the score. If rules share the exact same text span, only the highest-weight indicator fires.</li>
           </ul>
 
           {/* Classification Tiers Table */}
           <div className="pt-2">
-            <span className="font-semibold text-sm text-ink-primary uppercase tracking-wider block mb-2">
+            <span className="font-mono font-semibold text-label-md text-primary uppercase tracking-wider block mb-2">
               Qualitative Risk Classification Tiers
             </span>
-            <div className="border border-hairline rounded-lg overflow-x-auto touch-pan-x">
+            <div className="border border-outline-variant rounded-lg overflow-x-auto touch-pan-x bg-surface-container-low">
               <table className="w-full min-w-[500px] text-left text-sm">
-                <thead className="bg-surface-1 border-b border-hairline font-semibold text-ink-primary">
+                <thead className="bg-surface-container-lowest border-b border-outline-variant font-mono font-semibold text-on-surface">
                   <tr>
                     <th className="p-3">Score Range</th>
                     <th className="p-3">Classification</th>
                     <th className="p-3">Operational Meaning</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-hairline">
+                <tbody className="divide-y divide-outline-variant/60">
                   {scoringTiers.map((t, idx) => (
-                    <tr key={idx} className="hover:bg-surface-1/20">
-                      <td className="p-3 font-mono font-medium">{t.range}</td>
+                    <tr key={idx} className="hover:bg-surface-container-high/40 transition-colors">
+                      <td className="p-3 font-mono font-medium text-text-primary">{t.range}</td>
                       <td className="p-3">
                         <Badge variant={t.variant} size="md">
                           {t.tier}
                         </Badge>
                       </td>
-                      <td className="p-3 text-ink-muted">{t.meaning}</td>
+                      <td className="p-3 text-on-surface-variant">{t.meaning}</td>
                     </tr>
                   ))}
                 </tbody>

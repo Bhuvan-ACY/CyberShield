@@ -129,20 +129,20 @@ export const EvidenceHighlighter: React.FC<EvidenceHighlighterProps> = ({
   };
 
   return (
-    <div className="border border-hairline rounded-lg p-4 sm:p-5 bg-canvas space-y-3">
+    <div className="border border-outline-variant rounded-xl p-4 sm:p-5 bg-surface-container space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-bold text-ink-primary uppercase tracking-wider">
-          <Eye className="h-4 w-4 text-cobalt" />
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-text-primary uppercase tracking-wider">
+          <Eye className="h-4 w-4 text-primary-container" />
           Threat Evidence Extraction ({intervals.length} Highlighted Indicators)
         </div>
-        <span className="text-xs text-ink-muted">
+        <span className="text-xs text-on-surface-variant">
           Click highlighted spans to inspect underlying threat reasoning
         </span>
       </div>
 
       {/* Highlighted text container */}
       <div
-        className="p-3 sm:p-4 bg-surface-1 rounded-lg border border-hairline font-mono text-xs sm:text-sm text-ink-dark leading-relaxed whitespace-pre-wrap break-words select-text"
+        className="p-3 sm:p-4 bg-surface-container-lowest rounded-lg border border-outline-variant font-mono text-xs sm:text-sm text-on-surface leading-relaxed whitespace-pre-wrap break-words select-text"
         aria-label="Submitted text with highlighted threat indicators"
       >
         {segments.map((seg, i) => {

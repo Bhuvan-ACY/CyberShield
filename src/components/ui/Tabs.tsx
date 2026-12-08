@@ -16,7 +16,12 @@ export interface TabsProps {
 
 export const Tabs: React.FC<TabsProps> = ({ items, activeTab, onChange, className }) => {
   return (
-    <div className={cn('flex border-b border-hairline overflow-x-auto no-scrollbar touch-pan-x scroll-smooth', className)}>
+    <div
+      className={cn(
+        'flex border-b border-outline-variant overflow-x-auto no-scrollbar touch-pan-x scroll-smooth',
+        className
+      )}
+    >
       {items.map((tab) => {
         const isActive = tab.id === activeTab;
         return (
@@ -25,10 +30,10 @@ export const Tabs: React.FC<TabsProps> = ({ items, activeTab, onChange, classNam
             type="button"
             onClick={() => onChange(tab.id)}
             className={cn(
-              'flex items-center gap-2 py-3 px-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 min-h-[44px]',
+              'flex items-center gap-2 py-3 px-4 text-xs sm:text-sm font-mono font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container',
               isActive
-                ? 'border-ink-dark text-ink-dark font-semibold'
-                : 'border-transparent text-ink-muted hover:text-ink-primary hover:border-hairline'
+                ? 'border-primary-container text-primary font-semibold'
+                : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline'
             )}
           >
             {tab.icon}

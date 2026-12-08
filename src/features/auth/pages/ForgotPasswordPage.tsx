@@ -6,11 +6,8 @@ import { Input } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
 import { useAuth } from '../context/AuthContext';
 import { ThemeToggle } from '@/features/theme';
-import { CyberBackground } from '@/features/landing/components/CyberBackground';
-import { useLenisScroll } from '@/hooks/useLenisScroll';
 
 export const ForgotPasswordPage: React.FC = () => {
-  useLenisScroll();
   const [email, setEmail] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -46,13 +43,12 @@ export const ForgotPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 bg-black text-neutral-100 relative overflow-hidden">
-      <CyberBackground centerFade={0.45} />
-      <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md">
+    <div className="min-h-screen flex flex-col justify-center py-12 px-gutter bg-surface text-on-surface">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="mb-6 flex items-center justify-between">
           <Link
             to="/login"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-body-md font-medium text-on-surface-variant hover:text-on-surface transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Sign In
@@ -62,23 +58,23 @@ export const ForgotPasswordPage: React.FC = () => {
 
         <div className="text-center">
           <Link to="/" className="inline-flex items-center gap-2.5 group">
-            <div className="h-10 w-10 rounded-lg bg-white text-black flex items-center justify-center transition-transform group-hover:scale-105">
-              <Shield className="h-6 w-6" />
+            <div className="h-10 w-10 rounded bg-surface-container border border-outline-variant text-primary-container flex items-center justify-center group-hover:border-primary-container transition-colors">
+              <Shield className="h-5 w-5" />
             </div>
-            <span className="font-bold text-xl tracking-tight text-white">CyberShield</span>
+            <span className="font-mono font-bold text-headline-md text-text-primary">CyberShield</span>
           </Link>
 
-          <h2 className="mt-6 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <h2 className="mt-6 font-mono text-headline-lg font-bold text-text-primary">
             Reset Your Password
           </h2>
-          <p className="mt-2 text-sm text-neutral-400">
-            Enter your registered email address to receive password recovery instructions.
+          <p className="mt-2 text-body-md text-on-surface-variant">
+            Enter your email to receive a password reset link.
           </p>
         </div>
       </div>
 
-      <div className="relative z-10 mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-neutral-950/80 py-8 px-6 sm:px-10 border border-neutral-800/90 rounded-2xl shadow-xl">
+      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-surface-container py-8 px-6 sm:px-10 border border-outline-variant rounded-xl">
           {isSuccess ? (
             <div className="space-y-5 text-center">
               <div className="h-12 w-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">

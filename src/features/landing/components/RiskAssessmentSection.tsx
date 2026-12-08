@@ -1,172 +1,171 @@
 import React from 'react';
-import {
-  ShieldAlert,
-  AlertTriangle,
-  Check,
-} from 'lucide-react';
+import { ShieldAlert, AlertTriangle, Check, Shield } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 
 export const RiskAssessmentSection: React.FC = () => {
   return (
     <section
       id="risk-assessment"
-      className="relative py-24 sm:py-32 border-t border-neutral-800/80 overflow-hidden"
+      className="py-14 sm:py-20 px-4 sm:px-gutter max-w-7xl mx-auto border-t border-outline-variant/40 space-y-10 sm:space-y-12"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-700/70 text-neutral-300 font-mono text-xs uppercase tracking-wider">
-            <span>SECTION 05 — DETERMINISTIC EVALUATION</span>
-          </div>
+      {/* Section Header */}
+      <div className="text-center max-w-2xl mx-auto space-y-3">
+        <span className="text-label-md font-mono text-primary uppercase tracking-wider block">
+          SECTION 05 — DETERMINISTIC EVALUATION
+        </span>
+        <h2 className="font-mono font-bold text-headline-md sm:text-headline-lg text-text-primary">
+          Know the Threat. Make the Right Move.
+        </h2>
+        <p className="text-body-lg text-on-surface-variant leading-relaxed">
+          Clear risk scores and immediate next steps for any threat.
+        </p>
+      </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
-            Know the Threat. <br />
-            Make the Right Move.
-          </h2>
-
-          <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-            Cybersecurity awareness is not just about identifying suspicious activity. It is about understanding why something may be dangerous and knowing what action to take next through verifiable risk scores and actionable playbooks.
-          </p>
-        </div>
-
-        {/* Live Interface Preview Mockup (Clearly labelled as Illustrative Demonstration Data) */}
-        <div className="p-6 sm:p-10 rounded-3xl bg-neutral-950/90 border border-neutral-800 shadow-2xl space-y-8">
-          {/* Header Bar of the Mockup */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-800">
+      {/* Unified Telemetry Hub Container (.stitch/DESIGNSYSTEM.md §6.8) */}
+      <div className="bg-surface-container-low border border-outline-variant rounded-2xl p-6 sm:p-10 space-y-8">
+        {/* Hub Top Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-outline-variant">
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-center text-primary-container shadow-glow shrink-0">
+              <Shield className="h-6 w-6" />
+            </div>
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-3xs uppercase tracking-widest text-neutral-300 font-bold px-2.5 py-0.5 rounded bg-neutral-900 border border-neutral-700">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-label-sm uppercase tracking-wider text-primary font-bold px-2.5 py-0.5 rounded bg-surface-container border border-outline-variant">
                   SAMPLE ASSESSMENT RESULT
                 </span>
-                <span className="font-mono text-2xs text-neutral-400">REF: CS-DEMO-2026</span>
+                <span className="font-mono text-label-md text-on-surface-variant">
+                  REF: CS-DEMO-2026
+                </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white">
-                Coercive Impersonation & Digital Arrest Extortion Attempt
+              <h3 className="font-mono text-headline-sm sm:text-headline-md font-semibold text-text-primary">
+                Coercive Impersonation &amp; Digital Arrest Extortion Attempt
               </h3>
-            </div>
-
-            {/* Illustrative Demonstration Disclaimer Stamp */}
-            <div className="px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-3xs font-mono font-bold tracking-wider uppercase shrink-0">
-              ILLUSTRATIVE DEMONSTRATION DATA
             </div>
           </div>
 
-          {/* Interactive HUD: Score Gauge + Breakdown + Evidence Cards */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Score Radial Visualizer (Col 1-4) */}
-            <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800 text-center space-y-4">
-              <div className="relative flex items-center justify-center">
-                <svg width="160" height="160" className="transform -rotate-90">
-                  <circle
-                    cx="80"
-                    cy="80"
-                    r="64"
-                    stroke="#262626"
-                    strokeWidth="10"
-                    fill="transparent"
-                  />
-                  <circle
-                    cx="80"
-                    cy="80"
-                    r="64"
-                    stroke="#ef4444"
-                    strokeWidth="10"
-                    strokeDasharray={2 * Math.PI * 64}
-                    strokeDashoffset={2 * Math.PI * 64 * (1 - 0.88)}
-                    strokeLinecap="round"
-                    fill="transparent"
-                  />
-                </svg>
+          <div className="px-3 py-1 rounded bg-surface-container border border-tertiary-container/40 text-tertiary-container text-label-sm font-mono font-bold uppercase self-start sm:self-center shrink-0">
+            ILLUSTRATIVE DEMONSTRATION DATA
+          </div>
+        </div>
 
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="font-mono text-4xl font-black text-white">88</span>
-                  <span className="font-mono text-3xs text-neutral-400 uppercase tracking-wider">
-                    OUT OF 100
-                  </span>
+        {/* Score Gauge + Evidence Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Score Radial Visualizer */}
+          <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-xl bg-surface-container border border-outline-variant text-center space-y-4">
+            <div className="relative flex items-center justify-center">
+              <svg width="160" height="160" className="transform -rotate-90">
+                <circle
+                  cx="80"
+                  cy="80"
+                  r="64"
+                  stroke="var(--color-surface-container-highest)"
+                  strokeWidth="10"
+                  fill="transparent"
+                />
+                <circle
+                  cx="80"
+                  cy="80"
+                  r="64"
+                  stroke="var(--color-error)"
+                  strokeWidth="10"
+                  strokeDasharray={2 * Math.PI * 64}
+                  strokeDashoffset={2 * Math.PI * 64 * (1 - 0.88)}
+                  strokeLinecap="round"
+                  fill="transparent"
+                />
+              </svg>
+
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="font-mono text-4xl font-bold text-text-primary">88</span>
+                <span className="font-mono text-label-sm text-on-surface-variant uppercase tracking-wider">
+                  OUT OF 100
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 -mt-2">
+              <Badge variant="critical" size="md">
+                VERY HIGH RISK
+              </Badge>
+              <p className="text-body-sm text-on-surface-variant">
+                Compound urgency + coercive summons match
+              </p>
+            </div>
+
+            {/* 4-Tier Matrix Mini-Bar */}
+            <div className="w-full pt-3 border-t border-outline-variant space-y-1.5 text-label-sm font-mono text-on-surface-variant">
+              <div className="flex justify-between">
+                <span>LOW</span>
+                <span>MOD</span>
+                <span>HIGH</span>
+                <span className="text-error font-bold">V-HIGH (76–100)</span>
+              </div>
+              <div className="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden flex">
+                <div className="w-1/4 bg-primary-container/50" />
+                <div className="w-1/4 bg-tertiary-container/60" />
+                <div className="w-1/4 bg-orange-400/70" />
+                <div className="w-1/4 bg-error" />
+              </div>
+            </div>
+          </div>
+
+          {/* Matched Indicators & Countermeasures */}
+          <div className="lg:col-span-8 space-y-5">
+            <div className="space-y-2.5">
+              <span className="text-label-md uppercase tracking-wider text-on-surface-variant font-mono block">
+                Isolated Threat Indicators (2 Highlighted):
+              </span>
+
+              <div className="p-4 rounded-lg bg-surface-container border border-error/40 flex items-start gap-3">
+                <ShieldAlert className="h-4 w-4 text-error shrink-0 mt-0.5" />
+                <div className="space-y-1 text-body-sm">
+                  <strong className="font-mono text-text-primary block">
+                    Simulated Law Enforcement Coercion
+                  </strong>
+                  <p className="text-on-surface-variant leading-relaxed">
+                    Sender claims illegal narcotics shipment and demands immediate non-disclosure.
+                  </p>
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <Badge variant="critical" size="md">
-                  VERY HIGH RISK
-                </Badge>
-                <p className="text-2xs text-neutral-400">
-                  Compound urgency + coercive summons match
-                </p>
-              </div>
-
-              {/* 4-Tier Matrix Mini-Bar */}
-              <div className="w-full pt-2 border-t border-neutral-800 space-y-1.5 text-3xs font-mono text-neutral-400">
-                <div className="flex justify-between">
-                  <span>LOW (0-25)</span>
-                  <span>MOD (26-50)</span>
-                  <span>HIGH (51-75)</span>
-                  <span className="text-red-400 font-bold">V-HIGH (76-100)</span>
-                </div>
-                <div className="h-1.5 w-full bg-neutral-800 rounded-full overflow-hidden flex">
-                  <div className="w-1/4 bg-emerald-500/40" />
-                  <div className="w-1/4 bg-amber-500/40" />
-                  <div className="w-1/4 bg-orange-500/60" />
-                  <div className="w-1/4 bg-red-500" />
+              <div className="p-4 rounded-lg bg-surface-container border border-tertiary-container/40 flex items-start gap-3">
+                <AlertTriangle className="h-4 w-4 text-tertiary-container shrink-0 mt-0.5" />
+                <div className="space-y-1 text-body-sm">
+                  <strong className="font-mono text-text-primary block">
+                    Video Call Isolation Demand
+                  </strong>
+                  <p className="text-on-surface-variant leading-relaxed">
+                    Victim coerced into maintaining continuous video presence under threat of arrest.
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Matched Indicators & Containment Checklist (Col 5-12) */}
-            <div className="lg:col-span-8 space-y-5">
-              <div className="space-y-2">
-                <span className="text-2xs uppercase tracking-wider text-neutral-400 font-mono font-bold block">
-                  Isolated Threat Indicators (3 Matched):
+            <div className="p-5 rounded-lg bg-surface-container border border-outline-variant space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono font-semibold text-label-md uppercase tracking-wider text-text-primary">
+                  Tailored Containment Countermeasures
                 </span>
-                <div className="space-y-2.5">
-                  <div className="p-3.5 rounded-xl bg-neutral-900 border border-red-500/20 flex items-start gap-3">
-                    <ShieldAlert className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />
-                    <div className="space-y-0.5 text-xs">
-                      <strong className="text-white">Simulated Law Enforcement Coercion:</strong>
-                      <p className="text-neutral-300 leading-relaxed">
-                        Sender claims illegal narcotics shipment and demands immediate non-disclosure.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl bg-neutral-900 border border-orange-500/20 flex items-start gap-3">
-                    <AlertTriangle className="h-4 w-4 text-orange-400 shrink-0 mt-0.5" />
-                    <div className="space-y-0.5 text-xs">
-                      <strong className="text-white">Video Call Isolation Demand:</strong>
-                      <p className="text-neutral-300 leading-relaxed">
-                        Victim coerced into maintaining continuous 24/7 video presence under threat of arrest.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <span className="font-mono text-label-sm text-primary">GOLDEN-HOUR DEFENSE</span>
               </div>
 
-              {/* Actionable Countermeasures Preview */}
-              <div className="p-4 rounded-xl bg-neutral-900/90 border border-neutral-700 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-xs uppercase tracking-wider text-white font-mono">
-                    Tailored Containment Countermeasures:
-                  </span>
-                  <span className="text-3xs font-mono text-neutral-400">GOLDEN-HOUR DEFENSE</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-body-sm text-on-surface">
+                <div className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-primary-container shrink-0" />
+                  <span>Terminate video calls immediately</span>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-neutral-200">
-                  <div className="flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                    <span>Terminate video calls immediately</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                    <span>Never transfer "clearance funds"</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                    <span>Preserve uncropped chat screenshots</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                    <span>Report to National Helpline 1930</span>
-                  </div>
+                <div className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-primary-container shrink-0" />
+                  <span>Never transfer "clearance funds"</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-primary-container shrink-0" />
+                  <span>Preserve uncropped chat screenshots</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-primary-container shrink-0" />
+                  <span>Report to National Helpline 1930</span>
                 </div>
               </div>
             </div>
