@@ -135,14 +135,14 @@ export const ResultsPage: React.FC = () => {
   const retrievalBadge = retrievalBadgeMap[websiteResult.status];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-6xl mx-auto space-y-6">
       {/* Top action bar & View Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-outline-variant print:hidden">
         <div>
           <div className="mb-1">
             <span className="code-chip whitespace-nowrap">TRIAGE VERDICT</span>
           </div>
-          <h1 className="font-mono text-headline-md font-bold text-text-primary">
+          <h1 className="font-sans text-[24px] leading-[30px] tracking-[-0.6px] sm:text-headline-md font-medium text-text-primary">
             Threat Assessment Result
           </h1>
           <p className="text-body-sm text-on-surface-variant">Analyzed: {currentResult.analyzedAt} IST</p>
@@ -150,13 +150,13 @@ export const ResultsPage: React.FC = () => {
 
         <div className="flex items-center gap-2 shrink-0 flex-wrap w-full sm:w-auto">
           {/* View Tab Switcher */}
-          <div className="inline-flex rounded border border-outline-variant p-1 bg-surface-container-low w-full sm:w-auto">
+          <div className="inline-flex rounded-none border border-outline-variant p-1 bg-surface-container-low w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setActiveTab('interactive')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono font-semibold transition-colors ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-mono font-medium uppercase tracking-[0.08em] transition-colors ${
                 activeTab === 'interactive'
-                  ? 'bg-primary-container text-on-primary-container'
+                  ? 'bg-primary text-on-primary'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
@@ -166,9 +166,9 @@ export const ResultsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('report')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono font-semibold transition-colors ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-mono font-medium uppercase tracking-[0.08em] transition-colors ${
                 activeTab === 'report'
-                  ? 'bg-primary-container text-on-primary-container'
+                  ? 'bg-primary text-on-primary'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
@@ -179,7 +179,7 @@ export const ResultsPage: React.FC = () => {
 
           <Link to="/app/analyze/checklist">
             <Button variant="outline" size="sm" className="shrink-0 gap-1.5">
-              <ShieldAlert className="h-3.5 w-3.5 text-tertiary-container" />
+              <ShieldAlert className="h-3.5 w-3.5 text-primary" />
               <span className="hidden sm:inline">Response Checklist</span>
               <span className="code-chip text-3xs font-mono ml-0.5">
                 {currentResult.actionChecklist.length}

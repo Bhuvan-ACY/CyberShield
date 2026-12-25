@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export interface FooterProps {
   variant?: 'app' | 'landing';
@@ -24,15 +25,10 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'app', className }) =>
         <div className="space-y-4 max-w-xs shrink-0">
           <Link
             to={isLanding ? '/' : '/app'}
-            className="inline-flex items-center gap-2.5 group select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
+            className="inline-flex items-center group select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
             aria-label="CyberShield Home"
           >
-            <div className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary group-hover:border-vermilion transition-colors duration-[180ms] ease-tessel shrink-0">
-              <Shield className="h-4 w-4" />
-            </div>
-            <span className="font-sans font-medium text-title-lg text-text-primary whitespace-nowrap">
-              CyberShield
-            </span>
+            <BrandLogo size="md" />
           </Link>
           <p className="text-body-sm text-on-surface-variant leading-relaxed">
             Client-side threat triage and 1930 escalation guidance.

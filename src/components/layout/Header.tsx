@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/features/auth/context/AuthContext';
 import { ThemeToggle } from '@/features/theme';
 import { Button } from '@/components/ui/Button';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export interface HeaderProps {
   /**
@@ -183,15 +184,10 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
           {/* Brand Logo Lockup (Left Corner) */}
           <Link
             to={isLanding ? '/' : '/app'}
-            className="flex items-center gap-2 sm:gap-2.5 group select-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
+            className="inline-flex items-center group select-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
             aria-label="CyberShield Home"
           >
-            <div className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary group-hover:border-vermilion transition-colors duration-[180ms] ease-tessel shrink-0">
-              <Shield className="h-4 w-4" />
-            </div>
-            <span className="font-sans font-medium text-base sm:text-title-lg text-text-primary whitespace-nowrap tracking-tight">
-              CyberShield
-            </span>
+            <BrandLogo size="md" />
           </Link>
 
           {/* Desktop Navigation Links (Centered with breathing room on both sides) */}

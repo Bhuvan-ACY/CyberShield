@@ -26,8 +26,8 @@ export const FinalCTASection: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <Link to="/app/analyze" className="w-full sm:w-auto">
             <Button variant="primary" size="lg" className="w-full sm:w-auto px-0 py-0 overflow-hidden">
-              <span className="px-6 py-3">ANALYZE A THREAT</span>
-              <span className="h-full px-3.5 border-l border-on-primary/25 flex items-center justify-center">
+              <span className="flex-1 sm:flex-initial px-5 sm:px-6 py-3 text-center">ANALYZE A THREAT</span>
+              <span className="h-full px-3.5 border-l border-on-primary/25 flex items-center justify-center shrink-0">
                 <ArrowRight className="h-4 w-4 transition-transform duration-[180ms] ease-tessel group-hover:translate-x-0.5" />
               </span>
             </Button>

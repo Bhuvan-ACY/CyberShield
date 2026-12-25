@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, CheckCircle2, Loader2, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Loader2, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ThemeToggle } from '@/features/theme';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export const SignoutPage: React.FC = () => {
   const { signOut } = useAuth();
@@ -52,14 +53,7 @@ export const SignoutPage: React.FC = () => {
     <div className="flex-1 bg-surface flex flex-col justify-between text-on-surface transition-colors">
       {/* Top Header bar with Theme Toggle */}
       <header className="w-full border-b border-outline-variant bg-surface/95 backdrop-blur-md py-3.5 px-4 sm:px-6 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
-            <Shield className="h-4.5 w-4.5" />
-          </div>
-          <span className="font-sans font-medium text-title-lg text-text-primary">
-            CyberShield
-          </span>
-        </div>
+        <BrandLogo size="md" />
         <ThemeToggle size="sm" />
       </header>
 

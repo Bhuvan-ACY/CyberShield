@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Shield, Eye, EyeOff, ArrowLeft, Loader2, CheckCircle2 } from 'lucide-react';
+import { Eye, EyeOff, ArrowLeft, Loader2, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Alert } from '@/components/ui/Alert';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { useAuth } from '../context/AuthContext';
 import { ThemeToggle } from '@/features/theme';
 
@@ -101,11 +102,8 @@ export const SignupPage: React.FC = () => {
         </div>
 
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center gap-2.5 group">
-            <div className="h-10 w-10 rounded bg-surface-container border border-outline-variant text-primary-container flex items-center justify-center group-hover:border-primary-container transition-colors">
-              <Shield className="h-5 w-5" />
-            </div>
-            <span className="font-mono font-bold text-headline-md text-text-primary">CyberShield</span>
+          <Link to="/" className="inline-flex items-center group">
+            <BrandLogo size="lg" />
           </Link>
 
           <h2 className="mt-6 font-mono text-headline-lg font-bold text-text-primary">
