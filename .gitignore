@@ -30,3 +30,6 @@ vite.config.js
 .env
 .env.production
 .env.development
+
+# Supabase CLI temporary files
+supabase/.temp/
