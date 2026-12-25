@@ -452,9 +452,9 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       sourceLayer: 'url_structure',
       location: 'URL Scheme',
       matchedEvidence: rawUrl,
-      explanation: `The URL uses the "${analysis.protocol}:" scheme rather than standard HTTP/HTTPS web navigation. Schemes like javascript:, data:, or file: can execute inline scripts or access local resources.`,
-      whyItMatters: 'Non-HTTP schemes are frequently abused in phishing payloads and cross-site scripting lures.',
-      recommendation: 'Do not open or paste non-HTTP/HTTPS links into browser address bars.',
+      explanation: `Uses "${analysis.protocol}:" instead of standard HTTP/HTTPS web links.`,
+      whyItMatters: 'Non-HTTP links can run scripts or access local files.',
+      recommendation: 'Do not open non-HTTP/HTTPS links.',
     });
     return indicators;
   }
@@ -469,8 +469,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       sourceLayer: 'url_structure',
       location: 'URL Syntax',
       matchedEvidence: rawUrl,
-      explanation: 'The provided web address is malformed or uses an invalid format.',
-      recommendation: 'Do not attempt to visit malformed links as they may leverage encoding tricks.',
+      explanation: 'The web address is malformed or uses an invalid format.',
+      recommendation: 'Do not visit malformed links.',
     });
     return indicators;
   }
@@ -487,9 +487,9 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       location: 'Hostname',
       matchedEvidence: analysis.parsedHostname,
       explanation:
-        'The URL uses a raw numeric IP address instead of a registered domain name. Legitimate consumer banks and government agencies always operate under named domain certificates.',
-      whyItMatters: 'Attackers host temporary phishing kits directly on raw cloud/compromised IP addresses to evade domain-reputation filters.',
-      recommendation: 'Do not access banking, government, or email services hosted directly on raw IP addresses.',
+        'Uses a raw IP address instead of a real domain name.',
+      whyItMatters: 'Phishing kits often use raw IPs to hide from domain filters.',
+      recommendation: 'Never open banking or government services on raw IP addresses.',
     });
   }
 
@@ -505,9 +505,9 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       location: 'URL Authority',
       matchedEvidence: `@${analysis.parsedHostname}`,
       explanation:
-        'The URL uses the "@" syntax (e.g., https://bank.com@attacker.com) to visually deceive users into thinking they are visiting the legitimate prefix.',
-      whyItMatters: 'Browsers navigate strictly to the domain after "@", making trusted prefixes before "@" purely visual decoys.',
-      recommendation: 'Avoid this link completely. Modern browsers interpret the prefix before "@" as username, navigating to the attacker domain.',
+        'Uses "@" (e.g., bank.com@attacker.com) to hide the real destination.',
+      whyItMatters: 'Browsers ignore the part before "@" and open the domain after it.',
+      recommendation: 'Avoid this link—the real site is after the "@" symbol.',
     });
   }
 
@@ -522,8 +522,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       sourceLayer: 'url_structure',
       location: 'URL Port',
       matchedEvidence: `:${analysis.port}`,
-      explanation: `The URL connects through port ${analysis.port} instead of standard HTTPS (443) or HTTP (80). Malicious servers frequently host portals on obscure ports.`,
-      recommendation: 'Exercise high caution. Legitimate financial institutions do not route users through obscure custom ports.',
+      explanation: `Connects on unusual port ${analysis.port} instead of standard 443/80.`,
+      recommendation: 'Be cautious; real banks do not use custom ports.',
     });
   }
 
@@ -538,8 +538,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       sourceLayer: 'url_structure',
       location: 'Top-Level Domain',
       matchedEvidence: `.${analysis.suspiciousTld}`,
-      explanation: `The domain uses .${analysis.suspiciousTld}, a top-level domain frequently exploited in phishing campaigns due to low acquisition costs and lenient abuse controls.`,
-      recommendation: `Check whether the legitimate company actually operates under .${analysis.suspiciousTld}. Most Indian organizations use .com, .in, or .gov.in.`,
+      explanation: `Uses .${analysis.suspiciousTld}, a domain ending commonly abused in phishing.`,
+      recommendation: `Verify if the real brand uses .${analysis.suspiciousTld}; most Indian sites use .com, .in, or .gov.in.`,
     });
   }
 
@@ -555,8 +555,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       location: 'Subdomain Hierarchy',
       matchedEvidence: analysis.parsedHostname,
       explanation:
-        'The URL has deep subdomain levels (e.g., login.security.update.domain.com). Attackers nest subdomains to push the real apex domain off the visible mobile address bar.',
-      recommendation: 'Inspect the rightmost domain segment just before the TLD to identify the true owner of the domain.',
+        'Uses many nested subdomains to hide the real domain name on mobile.',
+      recommendation: 'Check the main domain right before .com or .in.',
     });
   }
 
@@ -572,8 +572,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       location: 'Hostname',
       matchedEvidence: analysis.parsedHostname,
       explanation:
-        `The URL uses a public link-shortening service (${analysis.parsedHostname}) that masks the real destination host. Scammers use link shorteners to bypass automated SMS spam filters.`,
-      recommendation: 'Do not click shortened links in unrequested SMS or chat messages without previewing the unshortened destination.',
+        `Uses link shortener (${analysis.parsedHostname}) that hides the final destination.`,
+      recommendation: 'Do not open shortened links from unknown messages.',
     });
   }
 
@@ -589,8 +589,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       location: 'Hostname',
       matchedEvidence: analysis.parsedHostname,
       explanation:
-        'The domain uses Punycode ("xn--") encoding to represent non-ASCII Unicode characters, a technique often abused to mimic trusted Latin domain names.',
-      recommendation: 'Verify the exact ASCII punycode spelling carefully before trusting this website.',
+        'Uses Punycode ("xn--") characters that can mimic trusted domain names.',
+      recommendation: 'Check the exact domain spelling carefully before trusting.',
     });
   }
 
@@ -606,8 +606,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       location: 'URL Encoding',
       matchedEvidence: rawUrl.slice(0, 120),
       explanation:
-        'The URL contains double-encoded sequences (%25) or encoded characters within the host/path structure designed to evade naive security checks.',
-      recommendation: 'Do not follow heavily percent-encoded links from unsolicited messages.',
+        'Contains heavy percent-encoding (%25) often used to hide malicious URLs.',
+      recommendation: 'Avoid heavily encoded links from unsolicited messages.',
     });
   }
 
@@ -623,8 +623,8 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       location: 'Query Parameters',
       matchedEvidence: analysis.redirectParams[0],
       explanation:
-        'A query parameter embeds another external URL redirect target. Attackers abuse open redirects on reputable sites or tracking links to silently forward victims to phishing pages.',
-      recommendation: 'Inspect the embedded destination URL carefully before clicking links containing redirect parameters.',
+        'Embeds another external redirect URL inside the query parameters.',
+      recommendation: 'Check the embedded destination URL before clicking.',
     });
   }
 
@@ -641,7 +641,7 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       location: 'Hostname',
       matchedEvidence: analysis.parsedHostname,
       explanation: analysis.lookalikeDetected.explanation,
-      recommendation: `Never enter passwords or OTPs on this website. Access the genuine service only at "${analysis.lookalikeDetected.official}".`,
+      recommendation: `Do not enter passwords here. Use the real site: ${analysis.lookalikeDetected.official}.`,
     });
   }
 
@@ -658,9 +658,9 @@ export function evaluateUrlRules(rawUrl: string): ThreatIndicator[] {
       location: 'URL Path / Query',
       matchedEvidence: analysis.path,
       explanation:
-        `The URL path contains the brand name "${analysis.brandInPath.brand.toUpperCase()}", but the actual hosting domain is "${analysis.parsedHostname}". Attackers frequently place trusted brand names in the subfolder or query path of unverified cloud storage or file-hosting providers to deceive victims.`,
+        `URL path mentions "${analysis.brandInPath.brand.toUpperCase()}", but the site is hosted on "${analysis.parsedHostname}".`,
       recommendation:
-        `Do not treat this website as an official portal of ${analysis.brandInPath.brand.toUpperCase()}. The site is hosted by "${analysis.parsedHostname}", not ${analysis.brandInPath.official}.`,
+        `This is not an official ${analysis.brandInPath.brand.toUpperCase()} site; use ${analysis.brandInPath.official} instead.`,
     });
   }
 

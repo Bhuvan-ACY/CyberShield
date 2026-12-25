@@ -21,34 +21,34 @@ export const AccordionItem: React.FC<AccordionItemProps> = ({
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <div className="border border-outline-variant rounded-lg overflow-hidden bg-surface-container">
+    <div className="border border-outline-variant rounded-none overflow-hidden bg-surface-container">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        className="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-surface-container-high transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+        className="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-surface-container-high transition-colors duration-[180ms] ease-tessel focus:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
       >
         <div className="flex-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 pr-2">
           <div>
-            <div className="font-mono font-semibold text-sm sm:text-base text-text-primary leading-snug">
+            <div className="font-sans font-medium text-title-md text-text-primary leading-snug">
               {title}
             </div>
             {subtitle && (
-              <div className="text-xs text-on-surface-variant mt-1 leading-normal">{subtitle}</div>
+              <div className="text-body-sm text-on-surface-variant mt-1 leading-normal">{subtitle}</div>
             )}
           </div>
           {badge && <div className="shrink-0">{badge}</div>}
         </div>
         <ChevronDown
           className={cn(
-            'h-4 w-4 text-on-surface-variant shrink-0 transition-transform duration-200',
+            'h-4 w-4 text-on-surface-variant shrink-0 transition-transform duration-[180ms] ease-tessel',
             isOpen && 'transform rotate-180'
           )}
         />
       </button>
 
       {isOpen && (
-        <div className="px-5 py-4 border-t border-outline-variant text-sm text-on-surface-variant leading-relaxed bg-surface-container-low">
+        <div className="px-5 py-4 border-t border-outline-variant text-body-md text-on-surface-variant leading-relaxed bg-surface-container-low animate-stage-in">
           {children}
         </div>
       )}

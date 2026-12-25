@@ -3,149 +3,172 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light fallback tokens (active only if user toggles ThemeToggle to light) */
+  /* Tessel Desk Primary Light Mode (.stitch/DESIGNSYSTEM.md §2.1) */
   :root {
-    --color-background: #f4f7f5;
-    --color-surface: #f4f7f5;
-    --color-surface-dim: #eaeef0;
-    --color-surface-container-lowest: #ffffff;
-    --color-surface-container-low: #ecf2ee;
-    --color-surface-container: #ffffff;
-    --color-surface-container-high: #e3ebe6;
-    --color-surface-container-highest: #d6e2db;
-    --color-surface-bright: #ffffff;
-    --color-surface-dark: #101820;
-    --color-surface-elevated: #ffffff;
-    --color-surface-tint: #007128;
-    --color-surface-variant: #d6e2db;
+    --color-vermilion: #e5452b;
+    --color-vermilion-ink: #c9341c;
+    --color-mint: #c4ecd6;
+    --color-mint-ink: #1e5c3e;
+    --color-emerald: #2a9a63;
+    --color-peach: #ffd2b5;
+    --color-espresso: #17140f;
 
-    --color-primary: #00531b;
-    --color-on-primary: #edffe8;
-    --color-primary-container: #00ff66;
-    --color-on-primary-container: #003911;
-    --color-primary-fixed: #6bff83;
-    --color-on-primary-fixed: #002107;
-    --color-primary-fixed-dim: #00e55b;
-    --color-on-primary-fixed-variant: #00531b;
+    --color-background: #f5f1e8;
+    --color-surface: #f5f1e8;
+    --color-surface-dim: #ebe6db;
+    --color-surface-container-lowest: #fffdf8;
+    --color-surface-container-low: #f4f0e7;
+    --color-surface-container: #fffdf8;
+    --color-surface-container-high: #faf6ee;
+    --color-surface-container-highest: #efe9dc;
+    --color-surface-bright: #fffdf8;
+    --color-surface-dark: #15120e;
+    --color-surface-elevated: #fffdf8;
+    --color-surface-tint: #c9341c;
+    --color-surface-variant: #f4f0e7;
 
-    --color-secondary: #0f6d00;
-    --color-on-secondary: #d7ffc5;
-    --color-secondary-container: #2ff801;
-    --color-on-secondary-container: #022100;
-    --color-secondary-fixed: #79ff5b;
-    --color-on-secondary-fixed: #022100;
-    --color-secondary-fixed-dim: #2ae500;
-    --color-on-secondary-fixed-variant: #095300;
-    --color-accent-lime: #007128;
+    --color-primary: #c9341c;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #ffdad3;
+    --color-on-primary-container: #3f0300;
+    --color-primary-fixed: #ffdad3;
+    --color-on-primary-fixed: #3f0300;
+    --color-primary-fixed-dim: #e5452b;
+    --color-on-primary-fixed-variant: #c9341c;
 
-    --color-tertiary: #412d00;
-    --color-on-tertiary: #fff9f4;
-    --color-tertiary-container: #ffd892;
-    --color-on-tertiary-container: #5c4209;
-    --color-tertiary-fixed: #ffdea5;
-    --color-on-tertiary-fixed: #271900;
-    --color-tertiary-fixed-dim: #e7c17d;
-    --color-on-tertiary-fixed-variant: #5c4209;
+    --color-secondary: #1e5c3e;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #c4ecd6;
+    --color-on-secondary-container: #1e5c3e;
+    --color-secondary-fixed: #c4ecd6;
+    --color-on-secondary-fixed: #1e5c3e;
+    --color-secondary-fixed-dim: #2a9a63;
+    --color-on-secondary-fixed-variant: #1e5c3e;
+    --color-accent-lime: #1e5c3e;
 
-    --color-on-surface: #101412;
-    --color-on-surface-variant: #3b4b3a;
-    --color-text-primary: #0b0f0d;
-    --color-outline: #586a57;
-    --color-outline-variant: #c2d1c1;
+    --color-tertiary: #ffd2b5;
+    --color-on-tertiary: #17140f;
+    --color-tertiary-container: #ffd2b5;
+    --color-on-tertiary-container: #17140f;
+    --color-tertiary-fixed: #ffd2b5;
+    --color-on-tertiary-fixed: #17140f;
+    --color-tertiary-fixed-dim: #f5bfa0;
+    --color-on-tertiary-fixed-variant: #5a2a1a;
 
-    --color-inverse-surface: #101412;
-    --color-inverse-on-surface: #e0e3df;
-    --color-inverse-primary: #00ff66;
+    --color-on-surface: #17140f;
+    --color-on-surface-variant: #6d665a;
+    --color-text-primary: #17140f;
+    --color-outline: #a39b8c;
+    --color-outline-variant: #dcd6ca;
+
+    --color-inverse-surface: #17140f;
+    --color-inverse-on-surface: #f5f1e8;
+    --color-inverse-primary: #ff6a4d;
 
     --color-error: #ba1a1a;
     --color-on-error: #ffffff;
-    --color-error-container: #ffdad6;
-    --color-on-error-container: #690005;
+    --color-error-container: #ffdad3;
+    --color-on-error-container: #3f0300;
 
-    --color-link-accent: #007128;
-    --radius-dominant: 0.5rem;
+    --color-link-accent: #c9341c;
+    --radius-dominant: 0px;
+    --ease-tessel: cubic-bezier(0.22, 0.8, 0.24, 1);
+    --ease-tessel-exit: cubic-bezier(0.3, 0, 1, 1);
   }
 
-  /* Authoritative Cyber Defense Core Dark Mode (.stitch/DESIGNSYSTEM.md §12) */
+  /* Tessel Desk Warm-Espresso Dark Mode (.stitch/DESIGNSYSTEM.md §2.1) */
   .dark {
-    --color-background: #101412;
-    --color-surface: #101412;
-    --color-surface-dim: #101412;
-    --color-surface-container-lowest: #0b0f0d;
-    --color-surface-container-low: #181c1a;
-    --color-surface-container: #1c201e;
-    --color-surface-container-high: #272b29;
-    --color-surface-container-highest: #323633;
-    --color-surface-bright: #363a38;
-    --color-surface-dark: #101820;
-    --color-surface-elevated: #19272D;
-    --color-surface-tint: #00e55b;
-    --color-surface-variant: #323633;
+    --color-vermilion: #e5452b;
+    --color-vermilion-ink: #ff6a4d;
+    --color-mint: #1c3a2b;
+    --color-mint-ink: #b8ecd0;
+    --color-emerald: #4cc38a;
+    --color-peach: #5a2a1a;
+    --color-espresso: #f3ede1;
 
-    --color-primary: #edffe8;
-    --color-on-primary: #003911;
-    --color-primary-container: #00ff66;
-    --color-on-primary-container: #007128;
-    --color-primary-fixed: #6bff83;
-    --color-on-primary-fixed: #002107;
-    --color-primary-fixed-dim: #00e55b;
-    --color-on-primary-fixed-variant: #00531b;
+    --color-background: #15120e;
+    --color-surface: #15120e;
+    --color-surface-dim: #120f0c;
+    --color-surface-container-lowest: #120f0c;
+    --color-surface-container-low: #1a1612;
+    --color-surface-container: #1f1a15;
+    --color-surface-container-high: #29231c;
+    --color-surface-container-highest: #332c24;
+    --color-surface-bright: #29231c;
+    --color-surface-dark: #15120e;
+    --color-surface-elevated: #1f1a15;
+    --color-surface-tint: #ff6a4d;
+    --color-surface-variant: #1a1612;
 
-    --color-secondary: #d7ffc5;
-    --color-on-secondary: #053900;
-    --color-secondary-container: #2ff801;
-    --color-on-secondary-container: #0f6d00;
-    --color-secondary-fixed: #79ff5b;
-    --color-on-secondary-fixed: #022100;
-    --color-secondary-fixed-dim: #2ae500;
-    --color-on-secondary-fixed-variant: #095300;
-    --color-accent-lime: #E0FF91;
+    --color-primary: #ff6a4d;
+    --color-on-primary: #17140f;
+    --color-primary-container: #8f1000;
+    --color-on-primary-container: #ffdad3;
+    --color-primary-fixed: #ffdad3;
+    --color-on-primary-fixed: #3f0300;
+    --color-primary-fixed-dim: #ff6a4d;
+    --color-on-primary-fixed-variant: #ffdad3;
 
-    --color-tertiary: #fff9f4;
-    --color-on-tertiary: #412d00;
-    --color-tertiary-container: #ffd892;
-    --color-on-tertiary-container: #795d23;
-    --color-tertiary-fixed: #ffdea5;
-    --color-on-tertiary-fixed: #271900;
-    --color-tertiary-fixed-dim: #e7c17d;
-    --color-on-tertiary-fixed-variant: #5c4209;
+    --color-secondary: #4cc38a;
+    --color-on-secondary: #15120e;
+    --color-secondary-container: #1c3a2b;
+    --color-on-secondary-container: #b8ecd0;
+    --color-secondary-fixed: #b8ecd0;
+    --color-on-secondary-fixed: #15120e;
+    --color-secondary-fixed-dim: #4cc38a;
+    --color-on-secondary-fixed-variant: #b8ecd0;
+    --color-accent-lime: #4cc38a;
 
-    --color-on-surface: #e0e3df;
-    --color-on-surface-variant: #b9ccb5;
-    --color-text-primary: #FFFFFF;
-    --color-outline: #849581;
-    --color-outline-variant: #3b4b3a;
+    --color-tertiary: #5a2a1a;
+    --color-on-tertiary: #f3ede1;
+    --color-tertiary-container: #5a2a1a;
+    --color-on-tertiary-container: #f3ede1;
+    --color-tertiary-fixed: #ffd2b5;
+    --color-on-tertiary-fixed: #17140f;
+    --color-tertiary-fixed-dim: #d89b78;
+    --color-on-tertiary-fixed-variant: #f3ede1;
 
-    --color-inverse-surface: #e0e3df;
-    --color-inverse-on-surface: #2d312f;
-    --color-inverse-primary: #006e27;
+    --color-on-surface: #f3ede1;
+    --color-on-surface-variant: #b0a797;
+    --color-text-primary: #f3ede1;
+    --color-outline: #7a7265;
+    --color-outline-variant: #363028;
+
+    --color-inverse-surface: #f3ede1;
+    --color-inverse-on-surface: #15120e;
+    --color-inverse-primary: #c9341c;
 
     --color-error: #ffb4ab;
-    --color-on-error: #690005;
-    --color-error-container: #93000a;
-    --color-on-error-container: #ffdad6;
+    --color-on-error: #410002;
+    --color-error-container: #8f1000;
+    --color-on-error-container: #ffdad3;
 
-    --color-link-accent: #00ff66;
-    --radius-dominant: 0.5rem;
+    --color-link-accent: #ff6a4d;
+    --radius-dominant: 0px;
   }
 
   html {
     font-size: 16px;
-    color-scheme: dark;
-    scroll-behavior: smooth;
+    color-scheme: light;
     overflow-x: hidden;
     max-width: 100%;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  @media (min-width: 768px) {
     html {
-      scroll-behavior: auto;
+      font-size: 17px;
     }
   }
 
-  html:not(.dark) {
-    color-scheme: light;
+  @media (min-width: 1280px) {
+    html {
+      font-size: 17.5px;
+    }
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -157,7 +180,55 @@
     max-width: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 180ms var(--ease-tessel), color 180ms var(--ease-tessel);
+  }
+
+  /* Tessel Desk architectural checkbox styling */
+  input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+    border: 1px solid var(--color-outline);
+    background-color: var(--color-surface-container-lowest);
+    border-radius: 0px;
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+    transition:
+      background-color 180ms var(--ease-tessel),
+      border-color 180ms var(--ease-tessel),
+      box-shadow 180ms var(--ease-tessel);
+  }
+
+  input[type='checkbox']:hover {
+    border-color: var(--color-vermilion);
+  }
+
+  input[type='checkbox']:focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+
+  input[type='checkbox']::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    transform: scale(0);
+    transition: transform 140ms var(--ease-tessel);
+    background-color: var(--color-on-primary);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  }
+
+  input[type='checkbox']:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  input[type='checkbox']:checked::before {
+    transform: scale(1);
   }
 }
 
@@ -165,19 +236,21 @@
   border-color: var(--color-outline-variant);
 }
 
-/* Monospace technical tag chip per .stitch/DESIGNSYSTEM.md §2.2 & §6 */
+/* Monospace technical tag chip (.stitch/DESIGNSYSTEM.md §2.2 & §4.3) */
 .code-chip {
   font-family: 'JetBrains Mono', Menlo, ui-monospace, SFMono-Regular, Monaco, Consolas, 'Liberation Mono', monospace;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 500;
+  text-transform: uppercase;
   background-color: var(--color-surface-container-low);
-  color: var(--color-primary);
+  color: var(--color-on-surface-variant);
   border: 1px solid var(--color-outline-variant);
   padding: 2px 8px;
-  border-radius: 0.25rem;
+  border-radius: 3px;
   display: inline-block;
-  letter-spacing: 0.05em;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 180ms var(--ease-tessel), color 180ms var(--ease-tessel), border-color 180ms var(--ease-tessel);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -213,25 +286,49 @@
 }
 
 .animate-stage-in {
-  animation: stageContentIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: stageContentIn 320ms var(--ease-tessel) forwards;
 }
 
 .animate-step-progress {
   animation: stepProgressFill 3.2s linear forwards;
 }
 
+/* Tessel Desk Card Hover (.stitch/DESIGNSYSTEM.md §2.6 & §5) */
 .card-hover {
   transition:
-    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 220ms ease,
-    box-shadow 220ms ease,
-    background-color 220ms ease;
+    transform 180ms var(--ease-tessel),
+    border-color 180ms var(--ease-tessel),
+    box-shadow 180ms var(--ease-tessel),
+    background-color 180ms var(--ease-tessel);
 }
 
 .card-hover:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-primary-container);
-  box-shadow: 0 10px 24px -8px rgba(0, 255, 102, 0.16);
+  transform: translateY(-2px);
+  border-color: var(--color-vermilion);
+  box-shadow: 0 10px 24px -14px rgba(229, 69, 43, 0.55);
+}
+
+/* Perspective room grid background for elevated hero queue */
+.tessel-room-grid {
+  background-image:
+    linear-gradient(to right, var(--color-outline-variant) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-outline-variant) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Tessel Desk Scroll Reveal (.stitch/DESIGNSYSTEM.md §5 surface-enter: 900ms) */
+.tessel-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 750ms var(--ease-tessel),
+    transform 750ms var(--ease-tessel);
+  will-change: opacity, transform;
+}
+
+.tessel-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -240,9 +337,16 @@
     animation: none;
   }
 
+  .tessel-reveal,
+  .tessel-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .card-hover,
   .card-hover:hover {
     transform: none;
-    transition: border-color 220ms ease, box-shadow 220ms ease;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
   }
 }

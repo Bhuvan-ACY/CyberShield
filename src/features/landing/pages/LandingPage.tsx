@@ -1,8 +1,9 @@
 import React from 'react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 
-// 6 Dedicated Landing Sections styled per Cyber Defense Core (.stitch/DESIGN.md & DESIGNSYSTEM.md)
+// 6 Dedicated Landing Sections styled per Tessel Desk (.stitch/DESIGN.md & DESIGNSYSTEM.md)
 import { CyberShieldHero } from '../components/CyberShieldHero';
 import { BeyondVisibleThreatSection } from '../components/BeyondVisibleThreatSection';
 import { DetectionCapabilitiesSection } from '../components/DetectionCapabilitiesSection';
@@ -12,7 +13,7 @@ import { FinalCTASection } from '../components/FinalCTASection';
 
 export const LandingPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-surface text-on-surface font-sans antialiased selection:bg-primary-container selection:text-on-primary-container relative overflow-x-hidden">
+    <div className="flex-1 flex flex-col bg-surface text-on-surface font-sans antialiased selection:bg-primary-container selection:text-on-primary-container relative overflow-x-hidden">
       {/* Sticky Header / Navigation Bar */}
       <Header variant="landing" />
 
@@ -24,31 +25,41 @@ export const LandingPage: React.FC = () => {
         </div>
 
         {/* SECTION 02 — BEYOND THE VISIBLE THREAT */}
-        <div id="threats">
-          <BeyondVisibleThreatSection />
-        </div>
+        <ScrollReveal>
+          <div id="threats">
+            <BeyondVisibleThreatSection />
+          </div>
+        </ScrollReveal>
 
         {/* SECTION 03 — ONE PLATFORM. MULTIPLE LAYERS OF DEFENSE */}
-        <div id="phishing-analysis">
-          <div id="digital-arrest">
-            <DetectionCapabilitiesSection />
+        <ScrollReveal>
+          <div id="phishing-analysis">
+            <div id="digital-arrest">
+              <DetectionCapabilitiesSection />
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* SECTION 04 — EVERY THREAT HAS EVIDENCE (WORKFLOW) */}
-        <div id="how-it-works">
-          <ThreatEvidenceWorkflowSection />
-        </div>
+        <ScrollReveal>
+          <div id="how-it-works">
+            <ThreatEvidenceWorkflowSection />
+          </div>
+        </ScrollReveal>
 
         {/* SECTION 05 — UNDERSTAND THE RISK. TAKE ACTION */}
-        <div id="scoring">
-          <RiskAssessmentSection />
-        </div>
+        <ScrollReveal>
+          <div id="scoring">
+            <RiskAssessmentSection />
+          </div>
+        </ScrollReveal>
 
         {/* SECTION 06 — YOUR DIGITAL SAFETY STARTS HERE */}
-        <div id="safety">
-          <FinalCTASection />
-        </div>
+        <ScrollReveal>
+          <div id="safety">
+            <FinalCTASection />
+          </div>
+        </ScrollReveal>
       </main>
 
       {/* Footer */}

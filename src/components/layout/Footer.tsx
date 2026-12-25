@@ -19,18 +19,18 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'app', className }) =>
         className
       )}
     >
-      <div className="max-w-7xl mx-auto px-gutter py-space-xl flex flex-col lg:flex-row justify-between items-start gap-12">
+      <div className="max-w-tessel mx-auto px-gutter py-space-xl flex flex-col lg:flex-row justify-between items-start gap-12">
         {/* Brand Identity Column */}
         <div className="space-y-4 max-w-xs shrink-0">
           <Link
             to={isLanding ? '/' : '/app'}
-            className="inline-flex items-center gap-2.5 group select-none rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+            className="inline-flex items-center gap-2.5 group select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
             aria-label="CyberShield Home"
           >
-            <div className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary-container group-hover:border-primary-container transition-colors shrink-0">
+            <div className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary group-hover:border-vermilion transition-colors duration-[180ms] ease-tessel shrink-0">
               <Shield className="h-4 w-4" />
             </div>
-            <span className="font-mono font-bold text-headline-sm text-on-surface whitespace-nowrap">
+            <span className="font-sans font-medium text-title-lg text-text-primary whitespace-nowrap">
               CyberShield
             </span>
           </Link>
@@ -43,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'app', className }) =>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-body-sm w-full lg:w-auto flex-1">
           {/* Col 1: Triage Platform */}
           <div>
-            <h4 className="font-mono font-semibold text-headline-sm text-on-surface mb-3">
+            <h4 className="font-mono font-medium uppercase tracking-[0.14em] text-mono-lg text-on-surface mb-3">
               Triage Platform
             </h4>
             <ul className="space-y-2">
@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'app', className }) =>
 
           {/* Col 2: Resources */}
           <div>
-            <h4 className="font-mono font-semibold text-headline-sm text-on-surface mb-3">
+            <h4 className="font-mono font-medium uppercase tracking-[0.14em] text-mono-lg text-on-surface mb-3">
               Resources
             </h4>
             <ul className="space-y-2">
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'app', className }) =>
 
           {/* Col 3: Workspace */}
           <div>
-            <h4 className="font-mono font-semibold text-headline-sm text-on-surface mb-3">
+            <h4 className="font-mono font-medium uppercase tracking-[0.14em] text-mono-lg text-on-surface mb-3">
               Workspace
             </h4>
             <ul className="space-y-2">
@@ -130,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({ variant = 'app', className }) =>
 
           {/* Col 4: Official Indian Reporting */}
           <div>
-            <h4 className="font-mono font-semibold text-headline-sm text-on-surface mb-3">
+            <h4 className="font-mono font-medium uppercase tracking-[0.14em] text-mono-lg text-on-surface mb-3">
               Official Reporting
             </h4>
             <ul className="space-y-2">

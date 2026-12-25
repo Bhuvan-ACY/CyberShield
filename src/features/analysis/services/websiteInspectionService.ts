@@ -45,15 +45,24 @@ export async function inspectWebsiteViaEdge(
 ): Promise<WebsiteInspectionExtraction> {
   const preCheck = validateUrlForInspection(rawUrl);
   if (!preCheck.valid || !preCheck.normalizedUrl) {
-    const blocked =
+    const rejectedByPolicy =
+      preCheck.errorCode === 'INVALID_URL' ||
       preCheck.errorCode === 'RESTRICTED_DESTINATION' ||
       preCheck.errorCode === 'UNSUPPORTED_PROTOCOL' ||
       preCheck.errorCode === 'UNSUPPORTED_PORT';
+
+    const actionableMessage =
+      preCheck.errorCode === 'INVALID_URL' &&
+      (preCheck.errorMessage?.includes('@ syntax') ||
+        preCheck.errorMessage?.includes('Embedded credentials'))
+        ? 'The inspection service rejected this URL. Check that it has a hostname and no embedded username or password.'
+        : preCheck.errorMessage || 'The inspection service rejected this URL. Check that it is a valid public HTTP or HTTPS address.';
+
     return buildErrorExtraction(
       rawUrl,
-      blocked ? 'blocked_by_policy' : 'failed',
+      rejectedByPolicy ? 'blocked_by_policy' : 'failed',
       preCheck.errorCode || 'INVALID_URL',
-      preCheck.errorMessage || 'Invalid URL submitted for website content inspection.'
+      actionableMessage
     );
   }
 

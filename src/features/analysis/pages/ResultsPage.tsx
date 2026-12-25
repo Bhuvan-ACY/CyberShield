@@ -27,6 +27,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   Loader2,
+  Pencil,
 } from 'lucide-react';
 
 type UrlResultTab =
@@ -71,6 +72,10 @@ export const ResultsPage: React.FC = () => {
   const handleAnalyzeAnother = () => {
     clearAnalysis();
     navigate('/app/analyze');
+  };
+
+  const handleEditUrl = () => {
+    navigate('/app/analyze?tab=url');
   };
 
   const isUrlAssessment = Boolean(
@@ -230,7 +235,7 @@ export const ResultsPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl border border-outline-variant bg-surface-container card-hover space-y-2">
+                <div className="p-4 rounded-none border border-outline-variant bg-surface-container card-hover space-y-2">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="text-label-sm font-mono uppercase tracking-wider text-on-surface-variant font-bold">
                       Website Content Score
@@ -240,40 +245,66 @@ export const ResultsPage: React.FC = () => {
                     </Badge>
                   </div>
                   <div className="text-2xl font-mono font-bold text-text-primary">
-                    {websiteResult.status === 'completed' ||
-                    websiteResult.status === 'partially_completed' ? (
+                    {(websiteResult.status === 'completed' ||
+                      websiteResult.status === 'partially_completed') &&
+                    typeof websiteResult.contentScore === 'number' ? (
                       <>
                         {websiteResult.contentScore}
                         <span className="text-xs font-normal text-on-surface-variant">/100</span>
                       </>
                     ) : (
-                      <span className="text-base font-semibold text-on-surface-variant">Not Scored</span>
+                      <span className="text-base font-semibold text-on-surface-variant">Not scored</span>
                     )}
                   </div>
                   <p className="text-body-sm text-on-surface-variant leading-snug">
                     {websiteResult.status === 'not_requested'
-                      ? 'Optional HTML retrieval has not been requested.'
-                      : websiteResult.status === 'pending'
-                      ? 'Retrieving public webpage HTML safely...'
-                      : websiteResult.status === 'failed' || websiteResult.status === 'blocked_by_policy'
-                      ? websiteResult.errorMessage || 'Retrieval unavailable; zero points added.'
-                      : `Analyzed static HTML snapshot (${contentFindings.length} finding${contentFindings.length === 1 ? '' : 's'}).`}
+                      ? 'Website content has not been inspected.'
+                      : websiteResult.status === 'pending' || isInspectingWebsite
+                      ? 'Inspecting website…'
+                      : websiteResult.status === 'blocked_by_policy'
+                      ? websiteResult.errorMessage ||
+                        'The inspection service rejected this URL. Check that it has a hostname and no embedded username or password.'
+                      : websiteResult.status === 'failed'
+                      ? `Content unavailable. ${websiteResult.errorMessage || 'Passive URL findings remain valid.'}`
+                      : typeof websiteResult.contentScore === 'number'
+                      ? `Analyzed static HTML snapshot (${contentFindings.length} finding${contentFindings.length === 1 ? '' : 's'}).`
+                      : 'Website content retrieved (Not scored).'}
                   </p>
-                  {(websiteResult.status === 'not_requested' || websiteResult.status === 'failed') && (
+                  {websiteResult.status === 'blocked_by_policy' ? (
                     <Button
                       type="button"
                       variant="outline"
                       size="sm"
-                      disabled={isInspectingWebsite}
+                      onClick={handleEditUrl}
+                      className="w-full mt-1 min-h-[38px]"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                      <span>Edit URL</span>
+                    </Button>
+                  ) : (websiteResult.status === 'not_requested' ||
+                      websiteResult.status === 'failed' ||
+                      websiteResult.status === 'pending' ||
+                      isInspectingWebsite) && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={isInspectingWebsite || websiteResult.status === 'pending'}
                       onClick={() => void inspectWebsiteForUrl()}
                       className="w-full mt-1 min-h-[38px]"
                     >
-                      {isInspectingWebsite ? (
+                      {isInspectingWebsite || websiteResult.status === 'pending' ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       ) : (
                         <Globe className="h-3.5 w-3.5" />
                       )}
-                      <span>{websiteResult.status === 'failed' ? 'Retry Inspect Website' : 'Inspect Website Now'}</span>
+                      <span>
+                        {isInspectingWebsite || websiteResult.status === 'pending'
+                          ? 'Inspecting website…'
+                          : websiteResult.status === 'failed'
+                          ? 'Retry Inspect Website'
+                          : 'Inspect Website Now'}
+                      </span>
                     </Button>
                   )}
                 </div>
@@ -312,6 +343,17 @@ export const ResultsPage: React.FC = () => {
                   tier={currentResult.tier}
                 />
               )}
+
+              {(websiteResult.status === 'completed' ||
+                websiteResult.status === 'partially_completed') && (
+                <WebsiteContentPreview
+                  websiteContentResult={websiteResult}
+                  onRequestInspection={() => void inspectWebsiteForUrl()}
+                  onEditUrl={handleEditUrl}
+                  isInspecting={isInspectingWebsite}
+                  hideStatusBadge
+                />
+              )}
             </div>
           )}
 
@@ -336,6 +378,7 @@ export const ResultsPage: React.FC = () => {
             <WebsiteContentPreview
               websiteContentResult={websiteResult}
               onRequestInspection={() => void inspectWebsiteForUrl()}
+              onEditUrl={handleEditUrl}
               isInspecting={isInspectingWebsite}
             />
           )}
@@ -355,12 +398,29 @@ export const ResultsPage: React.FC = () => {
                 <div className="space-y-4">
                   <Alert
                     variant={websiteResult.status === 'blocked_by_policy' ? 'warning' : 'info'}
-                    title="Website Content Not Available for Threat Evaluation"
+                    title={
+                      websiteResult.status === 'blocked_by_policy'
+                        ? 'URL Rejected by Inspection Policy'
+                        : websiteResult.status === 'failed'
+                        ? 'Content unavailable'
+                        : 'Website Content Not Available for Threat Evaluation'
+                    }
                   >
                     {websiteResult.errorMessage ||
                       'Trigger explicit Website Content Inspection to retrieve and scan static page content for phishing, brand impersonation, and credential harvesting markers.'}
                   </Alert>
-                  {(websiteResult.status === 'not_requested' || websiteResult.status === 'failed') && (
+                  {websiteResult.status === 'blocked_by_policy' ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="md"
+                      onClick={handleEditUrl}
+                      className="min-h-[44px]"
+                    >
+                      <Pencil className="h-4 w-4" />
+                      Edit URL
+                    </Button>
+                  ) : (websiteResult.status === 'not_requested' || websiteResult.status === 'failed') && (
                     <Button
                       type="button"
                       variant="outline"

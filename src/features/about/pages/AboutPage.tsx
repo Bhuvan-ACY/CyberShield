@@ -5,25 +5,25 @@ import { Lock, Calculator, AlertTriangle, FileText } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
   const scoringTiers = [
-    { range: '0–24', tier: 'Low Risk', variant: 'low' as const, meaning: 'No or negligible suspicious markers identified. Routine caution applies.' },
-    { range: '25–49', tier: 'Moderate Risk', variant: 'moderate' as const, meaning: 'Isolated suspicious indicators or non-standard structures. Independent verification warranted.' },
-    { range: '50–74', tier: 'High Risk', variant: 'high' as const, meaning: 'Multiple strong indicators of deception, artificial urgency, or lookalike domains. Do not engage.' },
-    { range: '75–100', tier: 'Very High Risk', variant: 'critical' as const, meaning: 'Severe, compounding markers of malicious extortion, digital arrest, or credential harvesting.' },
+    { range: '0–24', tier: 'Low Risk', variant: 'low' as const, meaning: 'No significant threat markers found.' },
+    { range: '25–49', tier: 'Moderate Risk', variant: 'moderate' as const, meaning: 'Isolated suspicious markers; verify independently.' },
+    { range: '50–74', tier: 'High Risk', variant: 'high' as const, meaning: 'Strong deception or spoofing signals; do not engage.' },
+    { range: '75–100', tier: 'Very High Risk', variant: 'critical' as const, meaning: 'Severe extortion, digital arrest, or credential theft markers.' },
   ];
 
   return (
     <div className="space-y-12 max-w-4xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-label-md font-mono text-primary">
-          <FileText className="h-3.5 w-3.5 text-primary-container" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-surface-container border border-outline-variant text-mono-md font-mono uppercase tracking-[0.14em] text-primary">
+          <FileText className="h-3.5 w-3.5 text-primary" />
           <span>Transparency &amp; Methodology</span>
         </div>
-        <h1 className="font-mono text-headline-lg sm:text-4xl font-bold tracking-tight text-text-primary">
+        <h1 className="font-sans text-[28px] leading-[33px] tracking-[-0.8px] sm:text-headline-lg font-medium text-text-primary">
           About CyberShield Architecture &amp; Privacy
         </h1>
         <p className="text-body-md text-on-surface-variant leading-relaxed">
-          How our scoring formula, client-side privacy, and URL inspection work.
+          Transparent scoring, local privacy, and controlled URL inspection.
         </p>
       </div>
 
@@ -31,11 +31,11 @@ export const AboutPage: React.FC = () => {
       <Card className="border-outline-variant space-y-4">
         <CardHeader className="pb-3 border-none">
           <div className="flex items-center gap-2">
-            <Calculator className="h-5 w-5 text-primary-container" />
+            <Calculator className="h-5 w-5 text-primary" />
             <CardTitle>Deterministic Risk Scoring Model</CardTitle>
           </div>
           <p className="text-body-sm text-on-surface-variant">
-            CyberShield rejects opaque "black-box" AI confidence scores. Every risk rating is derived from a transparent, reproducible formula.
+            Every risk rating uses a transparent, reproducible formula instead of opaque AI scores.
           </p>
         </CardHeader>
 

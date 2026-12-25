@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useAnalysis } from '../context/AnalysisContext';
 import { SAMPLE_SCENARIOS } from '../hooks/useSampleLoader';
 import { Button } from '@/components/ui/Button';
@@ -41,14 +41,18 @@ const COMMON_PERMISSIONS = [
 
 export const AnalysisForm: React.FC = () => {
   const navigate = useNavigate();
-  const { analyze, inspectWebsiteForUrl, isAnalyzing, isInspectingWebsite } = useAnalysis();
+  const location = useLocation();
+  const { analyze, inspectWebsiteForUrl, clearWebsitePreview, lastRequest, isAnalyzing, isInspectingWebsite } = useAnalysis();
 
-  const [activeTab, setActiveTab] = useState<string>('message');
+  const initialTab = new URLSearchParams(location.search).get('tab') === 'url' ? 'url' : 'message';
+  const [activeTab, setActiveTab] = useState<string>(initialTab);
   const [websiteConsent, setWebsiteConsent] = useState<boolean>(false);
 
   // Form states
   const [messageText, setMessageText] = useState<string>('');
-  const [urlInput, setUrlInput] = useState<string>('');
+  const [urlInput, setUrlInput] = useState<string>(
+    initialTab === 'url' && lastRequest?.type === 'url' ? lastRequest.url || '' : ''
+  );
   const [appName, setAppName] = useState<string>('');
   const [packageId, setPackageId] = useState<string>('');
   const [installationSource, setInstallationSource] = useState<AppMetadataPayload['installationSource']>('Google Play Store');
@@ -229,7 +233,7 @@ export const AnalysisForm: React.FC = () => {
   };
 
   return (
-    <Card className="max-w-3xl mx-auto border-outline-variant bg-surface-container">
+    <Card className="max-w-5xl mx-auto border-outline-variant bg-surface-container">
       {/* Sample Scenarios Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-outline-variant">
         <div className="flex items-center gap-2 text-xs font-mono text-primary font-medium">
@@ -242,7 +246,7 @@ export const AnalysisForm: React.FC = () => {
             if (e.target.value) handleSelectSample(e.target.value);
           }}
           defaultValue=""
-          className="w-full sm:w-auto min-h-[38px] text-xs font-mono bg-surface-container-lowest border border-outline-variant rounded px-3 py-1.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container"
+          className="w-full sm:w-auto min-h-[38px] text-xs font-mono bg-surface-container-lowest border border-outline-variant rounded-none px-3 py-1.5 text-on-surface focus:outline-none focus:ring-1 focus:ring-vermilion focus:border-vermilion"
         >
           <option value="" disabled>
             Select a sample incident...
@@ -301,8 +305,8 @@ export const AnalysisForm: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 text-xs sm:text-sm text-on-surface-variant">
-              <Lock className="h-4 w-4 text-primary-container shrink-0" />
-              <span>Zero-knowledge client analysis: Raw message text is processed in-memory and never sent to remote servers or saved.</span>
+              <Lock className="h-4 w-4 text-primary shrink-0" />
+              <span>Analyzed locally in memory; never saved or sent to servers.</span>
             </div>
           </div>
         )}
@@ -318,11 +322,16 @@ export const AnalysisForm: React.FC = () => {
               id="url-input"
               type="text"
               value={urlInput}
-              onChange={(e) => setUrlInput(e.target.value)}
-              placeholder="https://sbi-verification.top/login or https://incometax.gov.in.security-update.xyz"
+              onChange={(e) => {
+                setUrlInput(e.target.value);
+                clearWebsitePreview();
+              }}
+              placeholder="Paste the link"
             />
 
-            <Alert variant="info" title="Passive Analysis & Controlled Website Inspection Notice" />
+            <Alert variant="info" title="Passive Analysis & Controlled Website Inspection Notice">
+              URL analysis runs offline. Website inspection is optional and previews extracted text only.
+            </Alert>
 
             {/* Two Distinct Analysis Actions */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
@@ -335,7 +344,7 @@ export const AnalysisForm: React.FC = () => {
                     <span className="code-chip text-3xs">PASSIVE ONLY</span>
                   </div>
                   <p className="text-body-sm text-on-surface-variant leading-relaxed">
-                    Analyze the URL structure without contacting the target website.
+                    Check URL structure offline.
                   </p>
                 </div>
 
@@ -361,10 +370,10 @@ export const AnalysisForm: React.FC = () => {
                     <span className="code-chip text-3xs">EXPLICIT ACTION</span>
                   </div>
                   <p className="text-body-sm text-on-surface-variant leading-relaxed">
-                    Retrieve and inspect eligible public webpage content for additional threat indicators.
+                    Fetch and scan public page text.
                   </p>
-                  <p className="text-2xs text-amber-800 dark:text-tertiary-container bg-amber-50 dark:bg-surface-container border border-amber-300 dark:border-tertiary-container/30 rounded px-2.5 py-1.5 leading-snug">
-                    Warning: Retrieves the public webpage response through SSRF-restricted servers, but never executes scripts, submits forms, or interacts with the site.
+                  <p className="text-2xs text-on-surface bg-surface-container border border-outline-variant rounded-none px-2.5 py-1.5 leading-snug">
+                    Fetches static HTML only; never runs scripts or submits forms.
                   </p>
                 </div>
 
@@ -372,12 +381,13 @@ export const AnalysisForm: React.FC = () => {
                   type="button"
                   variant="outline"
                   size="md"
+                  disabled={isInspectingWebsite}
                   onClick={() => handleExplicitWebsiteInspect(false)}
                   isLoading={isInspectingWebsite}
                   className="w-full min-h-[44px]"
                 >
                   <Globe className="h-4 w-4" />
-                  INSPECT WEBSITE
+                  {isInspectingWebsite ? 'Inspecting website…' : 'INSPECT WEBSITE'}
                 </Button>
               </div>
             </div>
@@ -393,10 +403,10 @@ export const AnalysisForm: React.FC = () => {
                   type="checkbox"
                   checked={websiteConsent}
                   onChange={(e) => setWebsiteConsent(e.target.checked)}
-                  className="mt-1 rounded border-outline-variant accent-primary-container shrink-0"
+                  className="mt-1 shrink-0"
                 />
                 <span>
-                  I consent to CyberShield performing passive URL structure analysis and retrieving eligible public HTML content via controlled security checks (no script execution, cookies, or form submission).
+                  I consent to CyberShield performing passive URL checks and fetching static HTML safely.
                 </span>
               </label>
 
@@ -404,12 +414,13 @@ export const AnalysisForm: React.FC = () => {
                 type="button"
                 variant="secondary"
                 size="md"
+                disabled={isInspectingWebsite}
                 onClick={() => handleExplicitWebsiteInspect(true)}
                 isLoading={isInspectingWebsite}
                 className="w-full min-h-[44px]"
               >
                 <SearchCheck className="h-4 w-4" />
-                Run Complete URL Assessment
+                {isInspectingWebsite ? 'Inspecting website…' : 'Run Complete URL Assessment'}
               </Button>
             </div>
           </div>
@@ -453,7 +464,7 @@ export const AnalysisForm: React.FC = () => {
                     </p>
                   </div>
 
-                  <label className="mt-2 inline-flex items-center justify-center px-4 py-2 rounded text-xs font-mono font-semibold bg-primary-container text-on-primary-container hover:opacity-90 cursor-pointer transition-opacity">
+                  <label className="mt-2 inline-flex items-center justify-center px-4 py-2 rounded-none text-xs font-mono font-medium uppercase tracking-[0.12em] bg-primary text-on-primary border border-primary hover:bg-vermilion hover:border-vermilion hover:shadow-hover-glow hover:-translate-y-[2px] active:translate-y-0 cursor-pointer transition-all duration-[180ms] ease-tessel">
                     <input
                       type="file"
                       accept="image/png,image/jpeg,image/webp,image/jpg"
@@ -558,7 +569,7 @@ export const AnalysisForm: React.FC = () => {
                 <select
                   value={installationSource}
                   onChange={(e) => setInstallationSource(e.target.value as AppMetadataPayload['installationSource'])}
-                  className="w-full h-10 rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container"
+                  className="w-full h-10 rounded-none border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-vermilion focus:border-vermilion"
                 >
                   <option value="Google Play Store">Google Play Store (Official)</option>
                   <option value="Apple App Store">Apple App Store (Official)</option>
@@ -573,17 +584,17 @@ export const AnalysisForm: React.FC = () => {
               <label className="text-xs font-semibold text-ink-primary uppercase tracking-wider block mb-2">
                 Requested Android Permissions
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 border border-outline-variant rounded-lg p-3 bg-surface-container-lowest">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 border border-outline-variant rounded-none p-3 bg-surface-container-lowest">
                 {COMMON_PERMISSIONS.map((perm) => (
                   <label
                     key={perm.id}
-                    className="flex items-start gap-2.5 p-1.5 text-xs text-on-surface hover:bg-surface-container rounded cursor-pointer select-none"
+                    className="flex items-start gap-2.5 p-2 text-xs text-on-surface hover:bg-surface-container rounded-none border border-transparent hover:border-outline-variant cursor-pointer select-none transition-colors duration-[180ms] ease-tessel"
                   >
                     <input
                       type="checkbox"
                       checked={selectedPermissions.includes(perm.id)}
                       onChange={() => handleTogglePermission(perm.id)}
-                      className="mt-0.5 rounded border-outline-variant accent-primary-container"
+                      className="mt-0.5 shrink-0"
                     />
                     <span className={perm.highRisk ? 'font-semibold text-text-primary' : 'text-on-surface-variant'}>
                       {perm.label}

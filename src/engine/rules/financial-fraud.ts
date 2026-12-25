@@ -18,9 +18,9 @@ const FINANCIAL_FRAUD_RULES: FinancialFraudRuleDef[] = [
     severity: 'critical',
     regex: /\b(?:refund\s+(?:is\s+)?approved|claim\s+your\s+refund|prize\s+(?:is\s+)?approved|lottery\s+approved|loan\s+(?:is\s+)?sanctioned)\b.*?\b(?:pay\s+(?:this\s+|a\s+|the\s+)?(?:processing\s+fee|clearance\s+fee|advance\s+fee|registration\s+fee|tax\s+fee|deposit)|transfer\s+(?:a\s+)?fee)\b|\b(?:pay\s+(?:this\s+|a\s+|the\s+)?(?:processing\s+fee|clearance\s+fee|advance\s+fee|registration\s+fee|tax\s+fee)\s+immediately\s+to\s+receive)\b/i,
     explanation:
-      'The communication promises an approved refund, loan, or prize payout contingent on the victim paying an upfront "processing", "clearance", or "tax" fee. Legitimate refunds and banking transactions never require advance fee payments to release funds.',
+      'Promises a refund, loan, or prize only if you pay an upfront fee first.',
     recommendation:
-      'Never pay upfront fees to claim a refund, prize, or loan. Genuine refunds are credited directly back to the original source account without fees. Report suspicious demands to your bank and 1930.',
+      'Never pay upfront fees to receive money. Report demands to 1930.',
   },
   {
     id: 'RULE_FIN_INVESTMENT_LURE',
@@ -29,9 +29,9 @@ const FINANCIAL_FRAUD_RULES: FinancialFraudRuleDef[] = [
     severity: 'high',
     regex: /\b(?:guaranteed\s+(?:returns?|profits?)|double\s+your\s+money|100%\s+risk[\s-]?free\s+investment|earn\s+rs\.?\s*\d+\s*(?:daily|per\s+day)\s+from\s+home|crypto\s+trading\s+pool|forex\s+guaranteed\s+profit)\b/i,
     explanation:
-      'Promises of guaranteed returns, daily fixed profits, or risk-free crypto/forex trading pools are hallmark indicators of financial Ponzi schemes and unregulated task scams.',
+      'Promises guaranteed daily returns or risk-free profits—typical of Ponzi scams.',
     recommendation:
-      'Legitimate market investments carry risk and never guarantee fixed daily returns. Verify investment firms exclusively through SEBI (sebi.gov.in).',
+      'Avoid guaranteed-return schemes and verify firms on sebi.gov.in.',
   },
   {
     id: 'RULE_FIN_URGENT_TRANSFER',
@@ -40,9 +40,9 @@ const FINANCIAL_FRAUD_RULES: FinancialFraudRuleDef[] = [
     severity: 'high',
     regex: /\b(?:transfer\s+(?:the\s+)?(?:money|funds|amount)\s+(?:urgently|immediately)\s+to\s+(?:account|upi|vpa)|send\s+money\s+to\s+(?:this\s+)?(?:personal|private|new)\s+account|pay\s+immediately\s+to\s+avoid\s+legal\s+action)\b/i,
     explanation:
-      'Urgent demands to transfer money to unfamiliar bank accounts or UPI VPAs under manufactured threats or fabricated emergencies are designed to extract irreversible transactions.',
+      'Pressures you to send money urgently to an unfamiliar bank or UPI account.',
     recommendation:
-      'Halt all transfers immediately. Verify payment requests in person or through independently obtained contact numbers. Never send funds to unverified individual accounts.',
+      'Stop all transfers and verify through an official number first.',
   },
   {
     id: 'RULE_FIN_UNSOLICITED_CREDENTIALS',
@@ -51,9 +51,9 @@ const FINANCIAL_FRAUD_RULES: FinancialFraudRuleDef[] = [
     severity: 'critical',
     regex: /\b(?:share|enter|send|verify)\b.*?\b(?:credit\s+card\s+number|debit\s+card\s+number|cvv|card\s+expiry|atm\s+pin|upi\s+pin)\b/i,
     explanation:
-      'Direct solicitation of payment card numbers, CVVs, ATM PINs, or UPI PINs. Entering your UPI PIN always authorizes money to LEAVE your account, never to receive money.',
+      'Asks for your card number, CVV, ATM PIN, or UPI PIN. A UPI PIN only sends money.',
     recommendation:
-      'Remember: You NEVER need to enter a UPI PIN or disclose CVVs to receive money. Do not share payment credentials with anyone under any circumstances.',
+      'Never enter a UPI PIN or share CVV/PIN to receive money.',
   },
 ];
 

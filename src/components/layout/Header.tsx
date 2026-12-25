@@ -41,6 +41,7 @@ interface NavItem {
 export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -63,10 +64,19 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
     { id: 'capabilities', href: '#capabilities', label: 'Capabilities', icon: ShieldAlert },
     { id: 'evidence-pipeline', href: '#evidence-pipeline', label: 'How It Works', icon: BookOpen },
     { id: 'risk-assessment', href: '#risk-assessment', label: 'Risk Model', icon: Award },
-    { id: 'final-cta', href: '#final-cta', label: 'Get Started', icon: LifeBuoy },
+    { id: 'final-cta', href: '#final-cta', label: 'Safety', icon: LifeBuoy },
   ];
 
   const currentNavLinks = isLanding ? landingNavLinks : appNavLinks;
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 12);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!isLanding) return;
@@ -139,7 +149,10 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 border-b border-outline-variant bg-surface/80 backdrop-blur-md transition-colors',
+        'sticky top-0 z-50 bg-surface/95 backdrop-blur-md transition-all duration-[180ms] ease-tessel',
+        isScrolled
+          ? 'border-b border-outline-variant shadow-sticky-nav'
+          : 'border-b border-outline-variant/60',
         className
       )}
     >
@@ -147,16 +160,16 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
       {!isLanding && (
         <div
           id="safety-banner"
-          className="bg-surface-container-lowest border-b border-outline-variant text-on-surface text-xs py-1.5 px-gutter text-center hidden md:flex flex-wrap items-center justify-center gap-2"
+          className="bg-surface-container-low border-b border-outline-variant text-on-surface text-xs py-1.5 px-gutter text-center hidden md:flex flex-wrap items-center justify-center gap-2"
         >
-          <AlertOctagon className="h-3.5 w-3.5 text-tertiary-container shrink-0" />
-          <span className="font-mono text-[11px] sm:text-xs text-on-surface-variant">
+          <AlertOctagon className="h-3.5 w-3.5 text-primary shrink-0" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-on-surface-variant">
             Facing an active digital arrest scam or urgent financial fraud? Dial National Helpline{' '}
             <strong className="underline text-primary">1930</strong> immediately.
           </span>
           <a
             href="tel:1930"
-            className="ml-1 sm:ml-2 inline-flex items-center gap-1 bg-primary-container text-on-primary-container font-mono px-2.5 py-0.5 rounded text-[11px] sm:text-xs font-bold hover:opacity-90 transition-opacity shrink-0"
+            className="ml-1 sm:ml-2 inline-flex items-center gap-1 bg-primary text-on-primary font-mono px-2.5 py-0.5 rounded-xs text-[10px] font-medium uppercase tracking-[0.12em] hover:opacity-90 transition-opacity shrink-0"
           >
             <PhoneCall className="h-3 w-3" />
             <span>Call 1930</span>
@@ -165,34 +178,34 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
       )}
 
       {/* Main Navigation Bar (Full width so brand logo stays in the left corner) */}
-      <div className="w-full px-4 sm:px-gutter">
-        <div className="flex items-center justify-between h-16 gap-3">
-          {/* Brand Logo Lockup */}
+      <div className="w-full px-4 sm:px-6">
+        <div className="flex items-center justify-between h-16 gap-4">
+          {/* Brand Logo Lockup (Left Corner) */}
           <Link
             to={isLanding ? '/' : '/app'}
-            className="flex items-center gap-2 sm:gap-2.5 group select-none shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+            className="flex items-center gap-2 sm:gap-2.5 group select-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
             aria-label="CyberShield Home"
           >
-            <div className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary-container group-hover:border-primary-container transition-colors shrink-0">
+            <div className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary group-hover:border-vermilion transition-colors duration-[180ms] ease-tessel shrink-0">
               <Shield className="h-4 w-4" />
             </div>
-            <span className="font-mono font-bold text-base sm:text-headline-sm text-text-primary whitespace-nowrap">
+            <span className="font-sans font-medium text-base sm:text-title-lg text-text-primary whitespace-nowrap tracking-tight">
               CyberShield
             </span>
           </Link>
 
-          {/* Desktop Navigation Links (xl+ prevents crowding/clipping on 1024px-1279px laptops) */}
+          {/* Desktop Navigation Links (Centered with breathing room on both sides) */}
           <nav
-            className="hidden xl:flex items-center gap-6 2xl:gap-7"
+            className="hidden xl:flex flex-1 min-w-0 items-center justify-center gap-4 2xl:gap-6 px-3 2xl:px-6"
             aria-label="Main Navigation"
           >
             {currentNavLinks.map((item) => {
               const active = isItemActive(item);
               const linkClasses = cn(
-                'relative py-1 text-label-md font-mono transition-colors inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container border-b-2',
+                'relative py-1.5 text-xs 2xl:text-[13px] font-mono font-semibold uppercase tracking-[0.08em] 2xl:tracking-[0.12em] transition-colors duration-[180ms] ease-tessel inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion border-b-2',
                 active
-                  ? 'text-primary border-primary-container font-semibold'
-                  : 'text-on-surface-variant border-transparent hover:text-on-surface'
+                  ? 'text-primary border-vermilion font-bold'
+                  : 'text-on-surface/85 border-transparent hover:text-primary'
               );
 
               if (item.href) {
@@ -220,42 +233,32 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
               <div className="flex items-center gap-3">
                 <Link
                   to="/login"
-                  className="px-2.5 py-1.5 font-mono text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap select-none rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                  className="px-2.5 py-1.5 font-mono text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] text-on-surface/85 hover:text-primary transition-colors whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
                 >
                   Sign In
                 </Link>
                 <Link to="/signup">
                   <Button variant="primary" size="sm" className="gap-1.5 whitespace-nowrap">
                     <span>Get Started</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-[180ms] ease-tessel group-hover:translate-x-0.5" />
                   </Button>
                 </Link>
               </div>
             ) : user ? (
-              <div className="flex items-center gap-2.5">
-                <div
-                  className="h-8 w-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:border-primary-container transition-colors select-none shrink-0"
-                  title={user.email || 'Citizen Account'}
-                  aria-label={user.email || 'Citizen Account'}
-                >
-                  <UserIcon className="h-4 w-4" />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  title="Sign Out of CyberShield"
-                  aria-label="Sign Out of CyberShield"
-                  className="h-8 w-8 rounded border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error/50 transition-colors select-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
-                >
-                  <LogOut className="h-4 w-4 shrink-0" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                title="Sign Out of CyberShield"
+                aria-label="Sign Out of CyberShield"
+                className="h-8 w-8 rounded-none border border-outline-variant bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-error hover:border-error/50 transition-colors select-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+              >
+                <LogOut className="h-4 w-4 shrink-0" />
+              </button>
             ) : (
               <div className="flex items-center gap-3">
                 <Link
                   to="/login"
-                  className="px-2.5 py-1.5 font-mono text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap select-none"
+                  className="px-2.5 py-1.5 font-mono text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] text-on-surface/85 hover:text-primary transition-colors whitespace-nowrap select-none"
                 >
                   Sign In
                 </Link>
@@ -274,7 +277,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="p-2 rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-primary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
+              className="p-2 rounded-none border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-vermilion focus:outline-none focus-visible:ring-2 focus-visible:ring-vermilion min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
               aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
@@ -291,12 +294,12 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
           id="mobile-navigation"
           role="region"
           aria-label="Mobile Navigation"
-          className="xl:hidden border-t border-outline-variant bg-surface-container-lowest px-4 sm:px-gutter pt-3 pb-6 space-y-2"
+          className="xl:hidden border-t border-outline-variant bg-surface-container-lowest px-4 sm:px-gutter pt-3 pb-6 space-y-2 animate-stage-in"
         >
           {user && (
-            <div className="px-3.5 py-2.5 rounded bg-surface-container border border-outline-variant text-xs text-on-surface-variant flex items-center justify-between">
+            <div className="px-3.5 py-2.5 rounded-none bg-surface-container border border-outline-variant text-xs text-on-surface-variant flex items-center justify-between">
               <div className="flex items-center gap-2 truncate">
-                <UserIcon className="h-3.5 w-3.5 text-primary-container shrink-0" />
+                <UserIcon className="h-3.5 w-3.5 text-primary shrink-0" />
                 <span className="truncate font-mono text-[11px] text-on-surface">{user.email}</span>
               </div>
               <span className="code-chip shrink-0">Authenticated</span>
@@ -309,20 +312,20 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
               const IconComponent = item.icon;
 
               const linkClasses = cn(
-                'flex items-center justify-between px-3.5 py-2.5 rounded text-body-md font-mono font-medium min-h-[44px] transition-colors border',
+                'flex items-center justify-between px-3.5 py-2.5 rounded-none text-mono-lg font-mono uppercase tracking-[0.12em] font-medium min-h-[44px] transition-colors border',
                 active
-                  ? 'bg-surface-container text-primary border-primary-container'
+                  ? 'bg-surface-container text-primary border-vermilion'
                   : 'text-on-surface-variant border-transparent hover:text-on-surface hover:bg-surface-container/60'
               );
 
               const itemContent = (
                 <>
                   <div className="flex items-center gap-2.5">
-                    <IconComponent className={cn('h-4 w-4', active ? 'text-primary-container' : 'text-on-surface-variant')} />
+                    <IconComponent className={cn('h-4 w-4', active ? 'text-primary' : 'text-on-surface-variant')} />
                     <span>{item.label}</span>
                   </div>
                   {active && (
-                    <span className="text-label-sm uppercase font-mono font-bold px-1.5 py-0.5 rounded bg-surface-container-low border border-outline-variant text-primary">
+                    <span className="text-mono-sm uppercase font-mono font-medium px-1.5 py-0.5 rounded-xs bg-surface-container-low border border-outline-variant text-primary">
                       Active
                     </span>
                   )}
@@ -357,14 +360,14 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
                 <Link
                   to="/signup"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center w-full min-h-[44px] px-4 py-2.5 text-sm font-mono font-semibold rounded bg-primary-container text-on-primary-container hover:opacity-90 transition-opacity"
+                  className="flex items-center justify-center w-full min-h-[44px] px-4 py-2.5 text-mono-lg font-mono font-medium uppercase tracking-[0.14em] rounded-none bg-primary text-on-primary hover:opacity-90 transition-opacity"
                 >
                   Get Started
                 </Link>
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center w-full min-h-[44px] px-4 py-2.5 text-sm font-mono font-medium rounded border border-outline-variant text-on-surface hover:border-primary-container transition-colors"
+                  className="flex items-center justify-center w-full min-h-[44px] px-4 py-2.5 text-mono-lg font-mono font-medium uppercase tracking-[0.14em] rounded-none border border-outline-variant text-on-surface hover:border-vermilion transition-colors"
                 >
                   Sign In
                 </Link>
@@ -374,7 +377,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
                 <Link
                   to="/app/analyze"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 text-sm font-mono font-semibold rounded bg-primary-container text-on-primary-container hover:opacity-90 transition-opacity"
+                  className="flex items-center justify-center gap-2 w-full min-h-[44px] px-4 py-2.5 text-mono-lg font-mono font-medium uppercase tracking-[0.14em] rounded-none bg-primary text-on-primary hover:opacity-90 transition-opacity"
                 >
                   <Search className="h-4 w-4" />
                   <span>Analyze Threat</span>

@@ -10,22 +10,25 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', isLoading = false, children, disabled, ...props }, ref) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-mono font-semibold rounded transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container disabled:pointer-events-none disabled:opacity-50 select-none';
+      'group inline-flex items-center justify-center font-mono font-medium uppercase tracking-[0.14em] rounded-none transition-all duration-[180ms] ease-tessel hover:-translate-y-[2px] active:translate-y-0 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion disabled:pointer-events-none disabled:opacity-45 select-none';
 
     const variants = {
-      primary: 'bg-primary-container text-on-primary-container hover:opacity-90 active:opacity-80',
+      primary:
+        'bg-primary text-on-primary border border-primary hover:bg-vermilion hover:border-vermilion hover:shadow-hover-glow active:opacity-90',
       secondary:
-        'bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary-container',
+        'bg-on-surface text-surface border border-on-surface hover:opacity-95 hover:shadow-queue-card active:opacity-85',
       outline:
-        'border border-outline-variant bg-surface-container text-on-surface hover:border-primary-container hover:text-primary',
-      ghost: 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container',
-      danger: 'bg-error-container text-on-error-container border border-error/40 hover:opacity-90',
+        'border border-outline-variant bg-surface-container text-on-surface hover:border-vermilion hover:text-primary hover:bg-surface-container-low hover:shadow-hover-glow',
+      ghost:
+        'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low',
+      danger:
+        'bg-error text-on-error border border-error hover:opacity-90 hover:shadow-hover-glow',
     };
 
     const sizes = {
-      sm: 'text-xs h-8 px-3 py-1 gap-1.5',
-      md: 'text-sm h-10 px-4 py-2 gap-2',
-      lg: 'text-sm sm:text-base h-12 px-6 py-3 gap-2.5',
+      sm: 'text-[11px] h-9 px-3.5 py-1.5 gap-1.5',
+      md: 'text-[12px] h-10 px-4 py-2 gap-2',
+      lg: 'text-[12px] h-12 px-6 py-3 gap-2.5',
     };
 
     return (

@@ -18,9 +18,9 @@ const PHISHING_RULES: PhishRuleDef[] = [
     severity: 'critical',
     regex: /\b(?:share|send|enter|reply\s+with|provide|forward|submit)\b.*?\b(?:otp|one[\s-]?time[\s-]?password|pin|cvv|net[\s-]?banking password|card details|login credentials)\b|\b(?:verify\s+(?:your\s+)?(?:password\s+and\s+otp|otp\s+and\s+password|login\s+credentials|banking\s+password))\b|\b(?:share\s+your\s+(?:\d+[\s-]?digit\s+)?(?:code|otp))\b/i,
     explanation:
-      'The message explicitly solicits one-time passwords (OTP), banking PINs, or security credentials. Legitimate institutions and banks never ask for OTPs or passwords via SMS, chat, or email.',
+      'Asks for an OTP, PIN, or banking password. Real banks never request these via SMS or chat.',
     recommendation:
-      'Never share your OTP, PIN, or banking passwords with anyone, even if the caller or message claims to represent your bank or police.',
+      'Never share your OTP, PIN, or password with anyone.',
   },
   {
     id: 'RULE_PHISH_SUSP_LINK_REQUEST',
@@ -29,9 +29,9 @@ const PHISHING_RULES: PhishRuleDef[] = [
     severity: 'high',
     regex: /\b(?:verify|validate|update|reactivate|unlock)\b.*?\b(?:password|account|credentials|profile|pan|aadhaar)\b.*?\b(?:using\s+(?:this\s+)?link|via\s+(?:this\s+)?link|click\s+(?:here|the\s+link)|through\s+(?:the\s+)?link|at\s+https?:\/\/)\b/i,
     explanation:
-      'The message directs you to verify, update, or authenticate sensitive credentials by clicking an external link. Phishing links lead to deceptive replica sites designed to steal logins.',
+      'Asks you to verify or update sensitive details through an external link.',
     recommendation:
-      'Never enter credentials via links in text messages or emails. Type the official website address directly into your browser or use official mobile apps.',
+      'Do not click the link. Open the official website or app directly.',
   },
   {
     id: 'RULE_PHISH_URGENCY',
@@ -40,9 +40,9 @@ const PHISHING_RULES: PhishRuleDef[] = [
     severity: 'moderate',
     regex: /\b(?:within\s+\d+\s+(?:hours?|mins?|minutes?)|immediately|urgent(?:ly)?|account\s+(?:will\s+be\s+)?(?:suspended|blocked|deactivated|closed)\s+today|action\s+required\s+now|last\s+chance|final\s+notice|deactivated\s+today|suspended\s+today)\b/i,
     explanation:
-      'The message uses psychological time pressure and imminent suspension threats to force hasty compliance before the victim can independently verify the claim.',
+      'Uses urgent suspension threats to pressure you into acting fast without checking.',
     recommendation:
-      'Pause and verify independently. Genuine banks and utility providers do not terminate accounts abruptly within hours without formal written notice.',
+      'Pause and verify directly. Real banks do not close accounts within hours by SMS.',
   },
   {
     id: 'RULE_PHISH_KYC',
@@ -51,9 +51,9 @@ const PHISHING_RULES: PhishRuleDef[] = [
     severity: 'high',
     regex: /\b(?:kyc\s+(?:has\s+)?expired|update\s+(?:your\s+)?(?:kyc|pan\s+card|aadhaar)|pan\s+(?:is\s+)?blocked|aadhaar\s+(?:linking|verification)|electricity\s+(?:power\s+)?(?:will\s+be\s+)?disconnected|unpaid\s+electricity\s+bill|electricity\s+bill\s+(?:is\s+)?not\s+updated)\b/i,
     explanation:
-      'Scammers impersonate banks or utility providers claiming your KYC, PAN card, or electricity account is suspended to manipulate you into opening malicious portals.',
+      'Claims your KYC, PAN, or power bill is suspended to lure you to a fake site.',
     recommendation:
-      'Never update KYC via SMS links or phone calls. Visit your bank branch or the official verified mobile banking application directly.',
+      'Never update KYC via SMS links. Use your bank branch or official app.',
   },
   {
     id: 'RULE_PHISH_FINANCIAL',
@@ -62,9 +62,9 @@ const PHISHING_RULES: PhishRuleDef[] = [
     severity: 'moderate',
     regex: /\b(?:lottery\s+winner|won\s+(?:rs\.?|inr|cash|\$)|claim\s+(?:your\s+)?(?:reward|prize|cashback)|congratulations\s+you\s+won)\b/i,
     explanation:
-      'The message presents unsolicited lottery winnings or unearned rewards designed to bait you into interacting with fraud links.',
+      'Offers fake lottery or prize money to lure you into clicking fraud links.',
     recommendation:
-      'Do not click links offering unearned refunds or prizes. Genuine lotteries or rewards do not contact winners through informal messages.',
+      'Ignore unsolicited prize or cashback links.',
   },
 ];
 

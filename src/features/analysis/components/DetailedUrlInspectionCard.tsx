@@ -26,7 +26,7 @@ export const DetailedUrlInspectionCard: React.FC<DetailedUrlInspectionCardProps>
               Static URL Structural &amp; Domain Inspection ({urlAnalyses.length})
             </h3>
             <p className="text-body-sm text-on-surface-variant mt-1 leading-relaxed">
-              Analyzed in-memory for lookalike spoofing, ports, and obfuscation. Never automatically visited.
+              Checked locally for spoofing, ports, and obfuscation.
             </p>
           </div>
         </div>

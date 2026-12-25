@@ -18,7 +18,7 @@ export const Tabs: React.FC<TabsProps> = ({ items, activeTab, onChange, classNam
   return (
     <div
       className={cn(
-        'flex border-b border-outline-variant overflow-x-auto no-scrollbar touch-pan-x scroll-smooth',
+        'flex flex-wrap items-center border-b border-outline-variant gap-y-1',
         className
       )}
     >
@@ -30,9 +30,9 @@ export const Tabs: React.FC<TabsProps> = ({ items, activeTab, onChange, classNam
             type="button"
             onClick={() => onChange(tab.id)}
             className={cn(
-              'flex items-center gap-2 py-3 px-4 text-xs sm:text-sm font-mono font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container',
+              'flex items-center gap-2 py-3 px-3 sm:px-4 text-[11px] font-mono font-medium uppercase tracking-[0.08em] border-b-2 transition-colors duration-[180ms] ease-tessel whitespace-nowrap min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion',
               isActive
-                ? 'border-primary-container text-primary font-semibold'
+                ? 'border-primary text-primary font-semibold'
                 : 'border-transparent text-on-surface-variant hover:text-on-surface hover:border-outline'
             )}
           >

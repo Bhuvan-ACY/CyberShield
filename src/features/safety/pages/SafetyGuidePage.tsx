@@ -28,15 +28,15 @@ export const SafetyGuidePage: React.FC = () => {
     <div className="space-y-12 max-w-5xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-error/40 text-label-md font-mono text-error">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-surface-container border border-error/40 text-mono-md font-mono uppercase tracking-[0.14em] text-error">
           <ShieldAlert className="h-3.5 w-3.5 text-error" />
           <span>Emergency Incident Escalation</span>
         </div>
-        <h1 className="font-mono text-headline-lg sm:text-4xl font-bold tracking-tight text-text-primary">
+        <h1 className="font-sans text-[28px] leading-[33px] tracking-[-0.8px] sm:text-headline-lg font-medium text-text-primary">
           Safety Guide &amp; Official Indian Reporting
         </h1>
         <p className="text-body-md text-on-surface-variant leading-relaxed">
-          Immediate response steps for fraud, extortion, or unauthorized bank debits.
+          Immediate steps for fraud, extortion, or unauthorized debits.
         </p>
       </div>
 

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef, ReactNode } from 'react';
 import {
   CombinedUrlAssessmentResult,
   ThreatAnalysisRequest,
@@ -23,6 +23,7 @@ export interface AnalysisContextType {
   urlAssessmentBundle: CombinedUrlAssessmentResult | null;
   analyze: (request: ThreatAnalysisRequest) => ThreatAssessmentResult;
   inspectWebsiteForUrl: (targetUrl?: string) => Promise<CombinedUrlAssessmentResult | null>;
+  clearWebsitePreview: () => void;
   clearAnalysis: () => void;
 }
 
@@ -36,7 +37,11 @@ export const AnalysisProvider: React.FC<{ children: ReactNode }> = ({ children }
   const [urlAssessmentBundle, setUrlAssessmentBundle] =
     useState<CombinedUrlAssessmentResult | null>(null);
 
+  // Sequence counter to ignore late website-inspection responses from earlier URL submissions
+  const inspectionSeqRef = useRef(0);
+
   const analyze = useCallback((request: ThreatAnalysisRequest): ThreatAssessmentResult => {
+    inspectionSeqRef.current += 1;
     setIsAnalyzing(true);
     setLastRequest(request);
     setIsInspectingWebsite(false);
@@ -66,6 +71,8 @@ export const AnalysisProvider: React.FC<{ children: ReactNode }> = ({ children }
         return null;
       }
 
+      const requestSeq = ++inspectionSeqRef.current;
+
       // Ensure passive URL analysis always completes immediately first (resilient even if fetch fails)
       const passiveResult =
         urlAssessmentBundle?.urlAnalysisResult &&
@@ -84,6 +91,12 @@ export const AnalysisProvider: React.FC<{ children: ReactNode }> = ({ children }
 
       try {
         const extraction = await inspectWebsiteViaEdge(targetUrl);
+
+        // Ignore late response if URL changed or another request superseded this one
+        if (requestSeq !== inspectionSeqRef.current) {
+          return null;
+        }
+
         const contentAnalysis = analyzeWebsiteContent(
           extraction,
           passiveResult.urlAnalyses[0]
@@ -104,13 +117,30 @@ export const AnalysisProvider: React.FC<{ children: ReactNode }> = ({ children }
 
         return finalBundle;
       } finally {
-        setIsInspectingWebsite(false);
+        if (requestSeq === inspectionSeqRef.current) {
+          setIsInspectingWebsite(false);
+        }
       }
     },
     [currentResult, lastRequest, urlAssessmentBundle]
   );
 
+  const clearWebsitePreview = useCallback(() => {
+    inspectionSeqRef.current += 1;
+    setIsInspectingWebsite(false);
+
+    if (urlAssessmentBundle) {
+      const resetBundle = combineUrlAndWebsiteAssessments(
+        urlAssessmentBundle.urlAnalysisResult,
+        createEmptyWebsiteContentResult('not_requested')
+      );
+      setUrlAssessmentBundle(resetBundle);
+      setCurrentResult(resetBundle.combinedResult);
+    }
+  }, [urlAssessmentBundle]);
+
   const clearAnalysis = useCallback(() => {
+    inspectionSeqRef.current += 1;
     setCurrentResult(null);
     setLastRequest(null);
     setUrlAssessmentBundle(null);
@@ -128,6 +158,7 @@ export const AnalysisProvider: React.FC<{ children: ReactNode }> = ({ children }
         urlAssessmentBundle,
         analyze,
         inspectWebsiteForUrl,
+        clearWebsitePreview,
         clearAnalysis,
       }}
     >

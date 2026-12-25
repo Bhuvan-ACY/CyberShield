@@ -24,48 +24,48 @@ const workflowSteps: WorkflowStep[] = [
     step: '01',
     name: 'INPUT',
     action: 'Payload Ingestion',
-    description: 'User submits suspicious SMS text, standalone URL, QR code image, or APK metadata.',
-    technicalDetail: 'Captured strictly in React state memory; zero automatic database persistence.',
+    description: 'Submit SMS text, a URL, a QR image, or APK metadata.',
+    technicalDetail: 'Held in React memory only; zero automatic persistence.',
     icon: FileText,
   },
   {
     step: '02',
     name: 'VALIDATION',
     action: 'Sanitization & Normalization',
-    description: 'Deobfuscates Cyrillic homoglyphs, decodes URL encodings, and parses QR matrices.',
-    technicalDetail: 'Punycode translator & RFC 3986 URL structure normalization.',
+    description: 'Normalize encodings, homoglyphs, and QR payloads.',
+    technicalDetail: 'Punycode & RFC 3986 URL structure normalization.',
     icon: CheckCircle,
   },
   {
     step: '03',
     name: 'ANALYSIS',
     action: 'Heuristic Module Execution',
-    description: 'Applies deterministic rules across phishing, coercion language, domain spoofing, and permissions.',
-    technicalDetail: 'Zero black-box hallucination; fully auditable TypeScript rules.',
+    description: 'Run deterministic rules across phishing and spoofing.',
+    technicalDetail: 'Fully auditable TypeScript rules; zero black-box AI.',
     icon: Cpu,
   },
   {
     step: '04',
     name: 'EVIDENCE',
     action: 'Forensic Indicator Isolation',
-    description: 'Extracts exact substrings, ports, or HTML credential forms that triggered alert boundaries.',
-    technicalDetail: 'Provides verbatim evidence excerpts mapped to source locations.',
+    description: 'Isolate exact substrings, ports, or credential forms.',
+    technicalDetail: 'Verbatim evidence excerpts mapped to source locations.',
     icon: Search,
   },
   {
     step: '05',
     name: 'RISK SCORE',
     action: 'Mathematical Calculation',
-    description: 'Computes normalized 0–100 risk score with deduplication discounts and context multipliers.',
-    technicalDetail: 'Assigns verifiable tier: Low, Moderate, High, or Very High.',
+    description: 'Compute a 0–100 score with span deduplication.',
+    technicalDetail: 'Assigns tier: Low, Moderate, High, or Very High.',
     icon: Calculator,
   },
   {
     step: '06',
     name: 'REPORT',
     action: 'Guidance & Escalation',
-    description: 'Delivers plain-language triage breakdown, containment checklist, and official 1930 hotlines.',
-    technicalDetail: 'Printable threat dossier with PII redaction toggle & JSON export.',
+    description: 'Deliver plain-language triage steps and 1930 hotlines.',
+    technicalDetail: 'Printable dossier with PII redaction & JSON export.',
     icon: FileCheck2,
   },
 ];
@@ -102,28 +102,28 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
         type="button"
         key={ws.step}
         onClick={() => setActiveStep(idx)}
-        className={`group w-full text-left p-5 rounded-lg border transition-all duration-300 flex flex-col justify-between space-y-3 ${
+        className={`group w-full text-left p-5 rounded-none border transition-all duration-[180ms] ease-tessel flex flex-col justify-between space-y-3 ${
           isSelected
-            ? 'bg-surface-container border-primary-container shadow-glow'
-            : 'bg-surface-elevated border-outline-variant hover:border-primary-container opacity-85 hover:opacity-100'
+            ? 'bg-surface-container border-vermilion shadow-hover-glow'
+            : 'bg-surface-container-low border-outline-variant hover:border-vermilion hover:bg-surface-container opacity-90 hover:opacity-100'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 text-primary font-mono text-headline-sm font-semibold">
+          <div className="flex items-center gap-2.5 font-sans text-title-md font-medium text-text-primary">
             <span
-              className={`w-8 h-8 rounded flex items-center justify-center border transition-colors duration-300 ${
+              className={`w-8 h-8 rounded flex items-center justify-center border transition-colors duration-[180ms] ease-tessel ${
                 isSelected
-                  ? 'bg-primary-container text-on-primary-container border-primary-container'
-                  : 'bg-surface-container-low text-primary-container border-outline-variant group-hover:bg-primary-container group-hover:text-on-primary-container'
+                  ? 'bg-primary text-on-primary border-primary'
+                  : 'bg-surface-container text-primary border-outline-variant group-hover:border-vermilion'
               }`}
             >
               <Icon className="h-4 w-4" />
             </span>
-            <span className="text-base text-text-primary">{ws.action}</span>
+            <span>{ws.action}</span>
           </div>
           <span
-            className={`font-mono text-label-md transition-colors duration-300 ${
-              isSelected ? 'text-primary-container font-bold' : 'text-on-surface-variant'
+            className={`font-mono text-mono-md tabular-nums transition-colors duration-[180ms] ease-tessel ${
+              isSelected ? 'text-primary font-semibold' : 'text-on-surface-variant'
             }`}
           >
             {ws.step}
@@ -138,24 +138,24 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
   return (
     <section
       id="evidence-pipeline"
-      className="py-14 sm:py-20 px-4 sm:px-gutter max-w-7xl mx-auto border-t border-outline-variant/40 space-y-10 sm:space-y-14"
+      className="py-16 sm:py-section px-4 sm:px-gutter max-w-tessel mx-auto border-t border-outline-variant space-y-12 sm:space-y-14"
     >
-      {/* Centered Header matching Stitch "How it works" (.stitch/DESIGN.md §16) */}
+      {/* Centered Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <span className="text-label-md font-mono text-primary uppercase tracking-wider block">
+        <span className="text-mono-lg font-mono text-primary uppercase tracking-[0.14em] block">
           SECTION 04 — EXPLAINABILITY PIPELINE
         </span>
-        <h2 className="font-mono font-bold text-headline-md sm:text-headline-lg text-text-primary">
+        <h2 className="font-sans font-medium text-[26px] leading-[31px] tracking-[-0.78px] sm:text-headline-lg text-text-primary">
           Every Threat Has Evidence.
         </h2>
         <p className="text-body-lg text-on-surface-variant leading-relaxed">
-          See the exact indicators behind every risk rating in 6 simple steps.
+          See the exact indicators behind every score in 6 steps.
         </p>
       </div>
 
-      {/* 12-Column 4-4-4 Layout (.stitch/DESIGNSYSTEM.md §4 & §6.7) */}
+      {/* 3-Column Flow Diagram Layout (Inputs -> Central Hub -> Outputs) */}
       <div
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -164,14 +164,18 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
           {leftSteps.map((ws, i) => renderStepButton(ws, i))}
         </div>
 
-        {/* Center Active Stage Diagram & Contract Frame */}
+        {/* Center Active Stage Hub (14px outer radius accent on central hub per DESIGNSYSTEM.md) */}
         <div className="lg:col-span-4 order-first lg:order-none">
-          <div className="bg-surface-container border border-outline-variant rounded-xl p-6 space-y-5 overflow-hidden">
+          <div className="bg-surface-container border border-outline-variant rounded-lg shadow-queue-card p-6 space-y-5 overflow-hidden">
             <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
-              <span className="font-mono text-label-md text-primary uppercase">
+              <span className="font-mono text-mono-md text-primary uppercase tracking-[0.14em] tabular-nums">
                 Stage {workflowSteps[activeStep].step} // {workflowSteps[activeStep].name}
               </span>
-              <span className="px-2.5 py-0.5 rounded bg-surface-container-low border border-outline-variant font-mono text-label-sm text-on-surface-variant">
+              <span
+                className={`px-2 py-0.5 rounded-xs font-mono text-mono-sm uppercase tracking-[0.12em] ${
+                  isPaused ? 'bg-peach text-espresso' : 'bg-mint text-mint-ink'
+                }`}
+              >
                 {isPaused ? 'PAUSED' : 'AUTO-CYCLE'}
               </span>
             </div>
@@ -185,10 +189,10 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
                     type="button"
                     onClick={() => setActiveStep(idx)}
                     aria-label={`Inspect Stage ${ws.step}: ${ws.action}`}
-                    className={`py-1.5 rounded font-mono text-label-sm font-bold border transition-all duration-300 ${
+                    className={`py-1.5 rounded-xs font-mono text-mono-sm tabular-nums font-medium border transition-all duration-[180ms] ease-tessel ${
                       activeStep === idx
-                        ? 'bg-primary-container text-on-primary-container border-primary-container'
-                        : 'bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:border-primary-container'
+                        ? 'bg-primary text-on-primary border-primary'
+                        : 'bg-surface-container-low text-on-surface-variant border-outline-variant hover:border-vermilion'
                     }`}
                   >
                     {ws.step}
@@ -197,10 +201,10 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
               </div>
 
               {/* Continuous Step Progress Bar */}
-              <div className="h-1 w-full bg-surface-container-lowest rounded-full overflow-hidden border border-outline-variant/60">
+              <div className="h-1 w-full bg-surface-container-low rounded-full overflow-hidden border border-outline-variant">
                 <div
                   key={`progress-${activeStep}-${isPaused ? 'paused' : 'running'}`}
-                  className={`h-full bg-primary-container rounded-full ${
+                  className={`h-full bg-vermilion rounded-full ${
                     isPaused ? 'w-full opacity-50' : 'animate-step-progress'
                   }`}
                 />
@@ -210,7 +214,7 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
             {/* Animated Stage Content */}
             <div key={activeStep} className="space-y-4 animate-stage-in">
               <div className="space-y-2">
-                <h3 className="font-mono text-headline-sm font-semibold text-text-primary">
+                <h3 className="font-sans text-title-lg font-medium text-text-primary tracking-[-0.01em]">
                   {workflowSteps[activeStep].action}
                 </h3>
                 <p className="text-body-md text-on-surface-variant leading-relaxed">
@@ -219,17 +223,17 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <span className="font-mono text-label-sm uppercase text-primary block">
+                <span className="font-mono text-mono-sm uppercase tracking-[0.14em] text-primary block">
                   Technical Execution Guarantee
                 </span>
-                <div className="p-3.5 rounded bg-surface-container-lowest border border-outline-variant font-mono text-xs text-on-surface leading-relaxed">
+                <div className="p-3.5 rounded-none bg-surface-container-low border border-outline-variant font-mono text-xs text-on-surface leading-relaxed">
                   {workflowSteps[activeStep].technicalDetail}
                 </div>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-outline-variant/60 text-body-sm text-on-surface-variant leading-relaxed">
-              Every verdict is backed by matched patterns and clear rule rationale.
+            <div className="pt-3 border-t border-outline-variant text-body-sm text-on-surface-variant leading-relaxed">
+              Every verdict is backed by matched patterns and rule rationale.
             </div>
           </div>
         </div>

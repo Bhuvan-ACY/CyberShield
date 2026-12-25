@@ -16,15 +16,15 @@ export const TrainingPage: React.FC = () => {
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-label-md font-mono text-primary">
-          <Award className="h-3.5 w-3.5 text-tertiary-container" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-surface-container border border-outline-variant text-mono-md font-mono uppercase tracking-[0.14em] text-primary">
+          <Award className="h-3.5 w-3.5 text-primary" />
           <span>Interactive Defensive Training</span>
         </div>
-        <h1 className="font-mono text-headline-lg sm:text-4xl font-bold tracking-tight text-text-primary">
+        <h1 className="font-sans text-[28px] leading-[33px] tracking-[-0.8px] sm:text-headline-lg font-medium text-text-primary">
           Cybersecurity Practice &amp; Simulations
         </h1>
         <p className="text-body-md text-on-surface-variant leading-relaxed">
-          Spot scam warning signs on realistic messages and test your cyber hygiene.
+          Practice spotting scam signs and test your cyber hygiene.
         </p>
       </div>
 

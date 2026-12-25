@@ -72,7 +72,7 @@ describe('Standalone URL Inspection & Website Content Preview UI', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Standalone URL Inspection/i }));
 
-    const urlInput = screen.getByPlaceholderText(/sbi-verification\.top/i);
+    const urlInput = screen.getByPlaceholderText(/Paste the link/i);
     fireEvent.change(urlInput, { target: { value: 'https://sbi-verification.top/kyc' } });
 
     // Typing never triggers automatic retrieval
@@ -92,7 +92,7 @@ describe('Standalone URL Inspection & Website Content Preview UI', () => {
     renderAnalysisFlow();
 
     fireEvent.click(screen.getByRole('button', { name: /Standalone URL Inspection/i }));
-    const urlInput = screen.getByPlaceholderText(/sbi-verification\.top/i);
+    const urlInput = screen.getByPlaceholderText(/Paste the link/i);
     fireEvent.change(urlInput, { target: { value: 'https://example.org/' } });
 
     fireEvent.click(screen.getByRole('button', { name: /Run Complete URL Assessment/i }));
@@ -115,7 +115,7 @@ describe('Standalone URL Inspection & Website Content Preview UI', () => {
     renderAnalysisFlow();
     fireEvent.click(screen.getByRole('button', { name: /Standalone URL Inspection/i }));
 
-    const urlInput = screen.getByPlaceholderText(/sbi-verification\.top/i);
+    const urlInput = screen.getByPlaceholderText(/Paste the link/i);
     fireEvent.change(urlInput, { target: { value: 'https://docs.example.org/help' } });
 
     fireEvent.click(screen.getByRole('button', { name: /^INSPECT WEBSITE$/i }));
@@ -206,7 +206,7 @@ describe('Standalone URL Inspection & Website Content Preview UI', () => {
 
     renderAnalysisFlow();
     fireEvent.click(screen.getByRole('button', { name: /Standalone URL Inspection/i }));
-    fireEvent.change(screen.getByPlaceholderText(/sbi-verification\.top/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Paste the link/i), {
       target: { value: 'https://sbi-portal-login.top/auth' },
     });
 
@@ -220,7 +220,197 @@ describe('Standalone URL Inspection & Website Content Preview UI', () => {
 
     // Passive URL score & findings remain fully intact and visible!
     expect(screen.getByText(/URL Parsing Score/i)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Edit URL/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Retry/i })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /URL Evidence/i }));
     expect(screen.getByText(/Brand Impersonation \/ Typosquatting/i)).toBeTruthy();
+  });
+
+  it('shows actionable message and Edit URL without retry when input is rejected (@ syntax)', async () => {
+    mockedInspect.mockResolvedValue({
+      submittedUrl: 'https://user:pass@sbi-login.top/',
+      normalizedUrl: 'https://user:pass@sbi-login.top/',
+      domain: '',
+      status: 'blocked_by_policy',
+      forms: [],
+      passwordFieldCount: 0,
+      sensitiveFieldCount: 0,
+      links: [],
+      externalLinkCount: 0,
+      brandReferences: [],
+      errorCode: 'INVALID_URL',
+      errorMessage:
+        'The inspection service rejected this URL. Check that it has a hostname and no embedded username or password.',
+    });
+
+    renderAnalysisFlow();
+    fireEvent.click(screen.getByRole('button', { name: /Standalone URL Inspection/i }));
+    expect(
+      screen.getByText(/URL analysis runs offline\. Website inspection is optional and previews extracted text only\./i)
+    ).toBeTruthy();
+
+    fireEvent.change(screen.getByPlaceholderText(/Paste the link/i), {
+      target: { value: 'https://user:pass@sbi-login.top/' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^INSPECT WEBSITE$/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('BLOCKED BY POLICY')).toBeTruthy();
+    });
+
+    expect(
+      screen.getByText(
+        /The inspection service rejected this URL\. Check that it has a hostname and no embedded username or password\./i
+      )
+    ).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Edit URL/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Retry Inspect Website/i })).toBeNull();
+    expect(screen.getByText(/URL Parsing Score/i)).toBeTruthy();
+  });
+
+  it('shows Content unavailable on timeout and preserves passive URL results', async () => {
+    mockedInspect.mockResolvedValue({
+      submittedUrl: 'https://slow-site.example.org/',
+      normalizedUrl: 'https://slow-site.example.org/',
+      domain: 'slow-site.example.org',
+      status: 'failed',
+      forms: [],
+      passwordFieldCount: 0,
+      sensitiveFieldCount: 0,
+      links: [],
+      externalLinkCount: 0,
+      brandReferences: [],
+      errorCode: 'CONNECTION_TIMEOUT',
+      errorMessage: 'Target website timed out before responding.',
+    });
+
+    renderAnalysisFlow();
+    fireEvent.click(screen.getByRole('button', { name: /Standalone URL Inspection/i }));
+    fireEvent.change(screen.getByPlaceholderText(/Paste the link/i), {
+      target: { value: 'https://slow-site.example.org/' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^INSPECT WEBSITE$/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('FAILED')).toBeTruthy();
+    });
+
+    expect(screen.getByText(/Content unavailable/i)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Retry Inspect Website/i })).toBeTruthy();
+    expect(screen.getByText(/URL Parsing Score/i)).toBeTruthy();
+  });
+
+  it('explains when retrieved HTML returns empty readable text', async () => {
+    mockedInspect.mockResolvedValue({
+      submittedUrl: 'https://empty.example.org/',
+      normalizedUrl: 'https://empty.example.org/',
+      domain: 'empty.example.org',
+      status: 'completed',
+      metadata: {
+        title: 'Blank Shell',
+        metaDescription: '',
+        httpStatus: 200,
+        contentType: 'text/html',
+        finalUrl: 'https://empty.example.org/',
+        redirectChain: ['https://empty.example.org/'],
+        retrievedAt: '2026-12-24T12:00:00.000Z',
+        openGraph: {},
+      },
+      content: {
+        mainVisibleText: '',
+        headings: [],
+        paragraphs: [],
+        labels: [],
+        buttonTexts: [],
+        truncated: false,
+        originalByteLength: 120,
+        extractionNotice: 'Static HTML snapshot only.',
+      },
+      forms: [],
+      passwordFieldCount: 0,
+      sensitiveFieldCount: 0,
+      links: [],
+      externalLinkCount: 0,
+      brandReferences: [],
+    });
+
+    renderAnalysisFlow();
+    fireEvent.click(screen.getByRole('button', { name: /Standalone URL Inspection/i }));
+    fireEvent.change(screen.getByPlaceholderText(/Paste the link/i), {
+      target: { value: 'https://empty.example.org/' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^INSPECT WEBSITE$/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('COMPLETED')).toBeTruthy();
+    });
+
+    expect(screen.getByText(/Extracted webpage text — untrusted content\./i)).toBeTruthy();
+    expect(
+      screen.getByText(/No readable text was returned in the retrieved HTML snapshot, so the text preview is unavailable\./i)
+    ).toBeTruthy();
+  });
+
+  it('ignores delayed inspection responses after the URL input changes', async () => {
+    let resolveDelayed: (val: WebsiteInspectionExtraction) => void = () => {};
+    mockedInspect.mockImplementationOnce(
+      () =>
+        new Promise<WebsiteInspectionExtraction>((resolve) => {
+          resolveDelayed = resolve;
+        })
+    );
+
+    renderAnalysisFlow();
+    fireEvent.click(screen.getByRole('button', { name: /Standalone URL Inspection/i }));
+
+    const urlInput = screen.getByPlaceholderText(/Paste the link/i);
+    fireEvent.change(urlInput, { target: { value: 'https://old.example.org/' } });
+    fireEvent.click(screen.getByRole('button', { name: /^INSPECT WEBSITE$/i }));
+
+    // Navigate back and change URL while first request is still pending
+    fireEvent.click(screen.getByRole('button', { name: /New Triage/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Standalone URL Inspection/i }));
+    const newInput = screen.getByPlaceholderText(/Paste the link/i);
+    fireEvent.change(newInput, { target: { value: 'https://new-safe.example.org/' } });
+    fireEvent.click(screen.getByRole('button', { name: /^ANALYZE URL$/i }));
+
+    // Now resolve the delayed old request
+    resolveDelayed({
+      submittedUrl: 'https://old.example.org/',
+      normalizedUrl: 'https://old.example.org/',
+      domain: 'old.example.org',
+      status: 'completed',
+      metadata: {
+        title: 'Stale Old Page',
+        metaDescription: '',
+        httpStatus: 200,
+        contentType: 'text/html',
+        finalUrl: 'https://old.example.org/',
+        redirectChain: ['https://old.example.org/'],
+        retrievedAt: '2026-12-24T12:00:00.000Z',
+        openGraph: {},
+      },
+      content: {
+        mainVisibleText: 'Stale old body content',
+        headings: [],
+        paragraphs: [],
+        labels: [],
+        buttonTexts: [],
+        truncated: false,
+        originalByteLength: 200,
+        extractionNotice: 'Static HTML snapshot only.',
+      },
+      forms: [],
+      passwordFieldCount: 0,
+      sensitiveFieldCount: 0,
+      links: [],
+      externalLinkCount: 0,
+      brandReferences: [],
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText('NOT REQUESTED')).toBeTruthy();
+    });
+    expect(screen.queryByText('Stale Old Page')).toBeNull();
   });
 });

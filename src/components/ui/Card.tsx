@@ -11,7 +11,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          'border border-outline-variant bg-surface-container rounded-lg p-5 sm:p-6 transition-colors',
+          'border border-outline-variant bg-surface-container rounded-none p-5 sm:p-6 transition-colors duration-[180ms] ease-tessel',
           hoverable && 'card-hover cursor-pointer group',
           className
         )}
@@ -28,7 +28,7 @@ export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('flex flex-col space-y-1.5 pb-4 border-b border-outline-variant/60', className)}
+      className={cn('flex flex-col space-y-1.5 pb-4 border-b border-outline-variant', className)}
       {...props}
     />
   )
@@ -39,7 +39,7 @@ export const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttrib
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn('font-mono text-headline-sm font-semibold text-text-primary', className)}
+      className={cn('font-sans text-title-lg font-medium text-text-primary', className)}
       {...props}
     />
   )
@@ -64,7 +64,7 @@ export const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('flex items-center pt-4 border-t border-outline-variant/60', className)}
+      className={cn('flex items-center pt-4 border-t border-outline-variant', className)}
       {...props}
     />
   )
