@@ -36,7 +36,72 @@ function buildErrorExtraction(
 }
 
 /**
- * Explicitly invokes the controlled Supabase Edge Function `inspect-website-content`.
+ * Calls the controlled same-origin inspection API when available (local Vite dev / Vercel).
+ */
+async function invokeControlledSameOriginApi(
+  rawUrl: string,
+  normalizedUrl: string
+): Promise<WebsiteInspectionExtraction | null> {
+  if (typeof window === 'undefined' || typeof fetch !== 'function') {
+    return null;
+  }
+
+  try {
+    const response = await fetch('/api/inspect-website-content', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({ url: normalizedUrl }),
+    });
+
+    const contentType = (response.headers.get('content-type') || '').toLowerCase();
+    if (!contentType.includes('application/json')) {
+      return null;
+    }
+
+    const payload = (await response.json()) as EdgeInspectResponseShape;
+    if (payload?.extraction) {
+      return payload.extraction;
+    }
+    if (payload?.errorMessage) {
+      return buildErrorExtraction(
+        rawUrl,
+        payload.errorCode === 'RATE_LIMIT_EXCEEDED' ? 'blocked_by_policy' : 'failed',
+        payload.errorCode || 'RETRIEVAL_FAILED',
+        payload.errorMessage
+      );
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function extractEdgeErrorDetails(
+  error: unknown
+): Promise<{ status: number | null; body: EdgeInspectResponseShape | null }> {
+  const ctx = (error as { context?: Response })?.context;
+  if (!ctx || typeof ctx.status !== 'number') {
+    return { status: null, body: null };
+  }
+
+  let body: EdgeInspectResponseShape | null = null;
+  try {
+    const readable = typeof ctx.clone === 'function' ? ctx.clone() : ctx;
+    if (typeof readable.json === 'function') {
+      body = (await readable.json()) as EdgeInspectResponseShape;
+    }
+  } catch {
+    body = null;
+  }
+
+  return { status: ctx.status, body };
+}
+
+/**
+ * Invokes the controlled website-inspection backend (`inspect-website-content`).
  * Never fetches user URLs directly from the browser.
  * Pre-validates local URL & SSRF constraints before dispatching to Edge Function.
  */
@@ -67,6 +132,14 @@ export async function inspectWebsiteViaEdge(
   }
 
   if (!supabase) {
+    const fallbackExtraction = await invokeControlledSameOriginApi(
+      rawUrl,
+      preCheck.normalizedUrl
+    );
+    if (fallbackExtraction) {
+      return fallbackExtraction;
+    }
+
     return buildErrorExtraction(
       rawUrl,
       'failed',
@@ -85,7 +158,9 @@ export async function inspectWebsiteViaEdge(
 
     if (error) {
       const msg = (error.message || '').toLowerCase();
-      if (msg.includes('401') || msg.includes('unauthorized') || msg.includes('jwt')) {
+      const { status, body } = await extractEdgeErrorDetails(error);
+
+      if (status === 401 || msg.includes('401') || msg.includes('unauthorized') || msg.includes('jwt')) {
         return buildErrorExtraction(
           rawUrl,
           'failed',
@@ -93,7 +168,7 @@ export async function inspectWebsiteViaEdge(
           'Authentication session required or expired for website retrieval. Passive URL analysis remains available.'
         );
       }
-      if (msg.includes('429') || msg.includes('rate limit')) {
+      if (status === 429 || msg.includes('429') || msg.includes('rate limit')) {
         return buildErrorExtraction(
           rawUrl,
           'blocked_by_policy',
@@ -101,6 +176,27 @@ export async function inspectWebsiteViaEdge(
           'Too many website inspection requests in a short window. Please wait a minute before retrying.'
         );
       }
+
+      if (body?.extraction) {
+        return body.extraction;
+      }
+      if (body?.errorMessage && status !== 404) {
+        return buildErrorExtraction(
+          rawUrl,
+          body.errorCode === 'RATE_LIMIT_EXCEEDED' ? 'blocked_by_policy' : 'failed',
+          body.errorCode || 'RETRIEVAL_FAILED',
+          body.errorMessage
+        );
+      }
+
+      const fallbackExtraction = await invokeControlledSameOriginApi(
+        rawUrl,
+        preCheck.normalizedUrl
+      );
+      if (fallbackExtraction) {
+        return fallbackExtraction;
+      }
+
       return buildErrorExtraction(
         rawUrl,
         'failed',
@@ -129,6 +225,14 @@ export async function inspectWebsiteViaEdge(
       'Unexpected empty response from controlled website inspection service.'
     );
   } catch {
+    const fallbackExtraction = await invokeControlledSameOriginApi(
+      rawUrl,
+      preCheck.normalizedUrl
+    );
+    if (fallbackExtraction) {
+      return fallbackExtraction;
+    }
+
     return buildErrorExtraction(
       rawUrl,
       'failed',
