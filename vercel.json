@@ -3,7 +3,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/inspect-website-content.ts": {
+    "api/inspect-website-content.mjs": {
       "maxDuration": 10
     }
   },

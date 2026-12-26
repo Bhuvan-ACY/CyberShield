@@ -13,7 +13,7 @@
       (function() {
         try {
           var stored = localStorage.getItem('cybershield-theme');
-          var isDark = stored === 'dark';
+          var isDark = stored !== 'light';
           if (isDark) {
             document.documentElement.classList.add('dark');
             document.documentElement.style.colorScheme = 'dark';

@@ -5,17 +5,8 @@ export const THEME_STORAGE_KEY = 'cybershield-theme';
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-function getSystemTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
-  try {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  } catch {
-    return 'light';
-  }
-}
-
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
 
   try {
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
@@ -26,12 +17,12 @@ function getInitialTheme(): Theme {
     // Ignore storage errors (private mode, quota, etc.)
   }
 
-  // Respect DOM class if already initialized by index.html, otherwise default to light per Tessel Desk (.stitch/DESIGNSYSTEM.md)
+  // Respect DOM class if already initialized by index.html, otherwise default to dark
   if (document.documentElement.classList.contains('dark')) {
     return 'dark';
   }
 
-  return 'light';
+  return 'dark';
 }
 
 function applyThemeToDOM(theme: Theme) {
@@ -76,8 +67,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (event.newValue === 'light' || event.newValue === 'dark') {
           setThemeState(event.newValue);
         } else if (!event.newValue) {
-          // If storage was cleared, fall back to system preference
-          setThemeState(getSystemTheme());
+          // If storage was cleared, revert to default dark theme
+          setThemeState('dark');
         }
       }
     };

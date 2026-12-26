@@ -1,20 +1,14 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
-import { executeControlledWebsiteInspection } from '../src/engine/website/controlledInspector';
+import { executeControlledWebsiteInspection } from './_controlledInspector.mjs';
 
 const MAX_BODY_BYTES = 10 * 1024;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 15;
 const MAX_CONCURRENT_INSPECTIONS = 4;
 
-const rateBuckets = new Map<string, number[]>();
+const rateBuckets = new Map();
 let activeInspections = 0;
 
-interface ServerlessRequest extends IncomingMessage {
-  body?: unknown;
-  headers: IncomingMessage['headers'];
-}
-
-function sendJson(res: ServerResponse, statusCode: number, body: unknown): void {
+function sendJson(res, statusCode, body) {
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
@@ -22,27 +16,36 @@ function sendJson(res: ServerResponse, statusCode: number, body: unknown): void 
   res.end(JSON.stringify(body));
 }
 
-async function parseRequestBody(req: ServerlessRequest): Promise<Record<string, unknown>> {
+async function parseRequestBody(req) {
   if (req.body !== undefined && req.body !== null) {
-    if (typeof req.body === 'string') {
-      const parsed = JSON.parse(req.body);
+    if (Buffer.isBuffer(req.body)) {
+      const raw = req.body.toString('utf8').trim();
+      const parsed = raw ? JSON.parse(raw) : {};
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
         throw new Error('INVALID_JSON');
       }
-      return parsed as Record<string, unknown>;
+      return parsed;
+    }
+    if (typeof req.body === 'string') {
+      const raw = req.body.trim();
+      const parsed = raw ? JSON.parse(raw) : {};
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('INVALID_JSON');
+      }
+      return parsed;
     }
     if (typeof req.body === 'object' && !Array.isArray(req.body)) {
-      return req.body as Record<string, unknown>;
+      return req.body;
     }
     throw new Error('INVALID_JSON');
   }
 
   return new Promise((resolve, reject) => {
-    const chunks: Buffer[] = [];
+    const chunks = [];
     let totalBytes = 0;
     let settled = false;
 
-    req.on('data', (chunk: Buffer | string) => {
+    req.on('data', (chunk) => {
       if (settled) return;
       const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
       totalBytes += buf.byteLength;
@@ -68,7 +71,7 @@ async function parseRequestBody(req: ServerlessRequest): Promise<Record<string, 
           reject(new Error('INVALID_JSON'));
           return;
         }
-        resolve(parsed as Record<string, unknown>);
+        resolve(parsed);
       } catch {
         reject(new Error('INVALID_JSON'));
       }
@@ -82,18 +85,22 @@ async function parseRequestBody(req: ServerlessRequest): Promise<Record<string, 
   });
 }
 
-function resolveClientKey(req: ServerlessRequest): string {
-  const forwarded = req.headers['x-forwarded-for'];
+function resolveClientKey(req) {
+  const forwarded = req.headers?.['x-forwarded-for'];
   if (typeof forwarded === 'string' && forwarded.trim().length > 0) {
     return forwarded.split(',')[0].trim();
   }
   return req.socket?.remoteAddress || 'anonymous';
 }
 
-export default async function handler(
-  req: ServerlessRequest,
-  res: ServerResponse
-): Promise<void> {
+export default async function handler(req, res) {
+  if (req.method === 'OPTIONS') {
+    res.statusCode = 204;
+    res.setHeader('Allow', 'POST, OPTIONS');
+    res.end();
+    return;
+  }
+
   if (req.method !== 'POST') {
     sendJson(res, 405, {
       ok: false,
@@ -120,7 +127,7 @@ export default async function handler(
   recent.push(now);
   rateBuckets.set(clientKey, recent);
 
-  let body: Record<string, unknown>;
+  let body;
   try {
     body = await parseRequestBody(req);
   } catch (err) {
