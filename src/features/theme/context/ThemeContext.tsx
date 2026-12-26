@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState, useCallback, use
 import { Theme, ThemeContextValue } from '../types';
 
 export const THEME_STORAGE_KEY = 'cybershield-theme';
+const THEME_MIGRATION_KEY = 'cybershield-theme-v2-init';
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
@@ -9,6 +10,10 @@ function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'dark';
 
   try {
+    if (!localStorage.getItem(THEME_MIGRATION_KEY)) {
+      localStorage.removeItem(THEME_STORAGE_KEY);
+      localStorage.setItem(THEME_MIGRATION_KEY, '1');
+    }
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') {
       return stored;
