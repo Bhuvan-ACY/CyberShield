@@ -12,12 +12,10 @@
     <script>
       (function() {
         try {
-          if (!localStorage.getItem('cybershield-theme-v2-init')) {
-            localStorage.removeItem('cybershield-theme');
-            localStorage.setItem('cybershield-theme-v2-init', '1');
-          }
-          var stored = localStorage.getItem('cybershield-theme');
-          var isDark = stored !== 'light';
+          localStorage.removeItem('cybershield-theme');
+          localStorage.removeItem('cybershield-theme-v2-init');
+          var sessionTheme = sessionStorage.getItem('cybershield-theme');
+          var isDark = sessionTheme !== 'light';
           if (isDark) {
             document.documentElement.classList.add('dark');
             document.documentElement.style.colorScheme = 'dark';

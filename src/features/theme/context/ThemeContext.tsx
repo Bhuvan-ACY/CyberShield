@@ -2,7 +2,6 @@ import React, { createContext, useContext, useEffect, useState, useCallback, use
 import { Theme, ThemeContextValue } from '../types';
 
 export const THEME_STORAGE_KEY = 'cybershield-theme';
-const THEME_MIGRATION_KEY = 'cybershield-theme-v2-init';
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
@@ -10,21 +9,13 @@ function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'dark';
 
   try {
-    if (!localStorage.getItem(THEME_MIGRATION_KEY)) {
-      localStorage.removeItem(THEME_STORAGE_KEY);
-      localStorage.setItem(THEME_MIGRATION_KEY, '1');
-    }
-    const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') {
-      return stored;
+    localStorage.removeItem(THEME_STORAGE_KEY);
+    const sessionStored = sessionStorage.getItem(THEME_STORAGE_KEY);
+    if (sessionStored === 'light' || sessionStored === 'dark') {
+      return sessionStored;
     }
   } catch {
     // Ignore storage errors (private mode, quota, etc.)
-  }
-
-  // Respect DOM class if already initialized by index.html, otherwise default to dark
-  if (document.documentElement.classList.contains('dark')) {
-    return 'dark';
   }
 
   return 'dark';
@@ -53,7 +44,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const setTheme = useCallback((newTheme: Theme) => {
     setThemeState(newTheme);
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, newTheme);
+      sessionStorage.setItem(THEME_STORAGE_KEY, newTheme);
     } catch {
       // Ignore storage errors
     }
