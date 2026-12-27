@@ -56,10 +56,11 @@
     --color-on-tertiary-fixed-variant: #5a2a1a;
 
     --color-on-surface: #17140f;
-    --color-on-surface-variant: #6d665a;
+    --color-on-surface-variant: #433d33;
     --color-text-primary: #17140f;
-    --color-outline: #a39b8c;
-    --color-outline-variant: #dcd6ca;
+    --color-text-tertiary: #595246;
+    --color-outline: #857d6e;
+    --color-outline-variant: #d2cbbd;
 
     --color-inverse-surface: #17140f;
     --color-inverse-on-surface: #f5f1e8;
@@ -129,8 +130,9 @@
     --color-on-tertiary-fixed-variant: #f3ede1;
 
     --color-on-surface: #f3ede1;
-    --color-on-surface-variant: #b0a797;
+    --color-on-surface-variant: #c7bfb0;
     --color-text-primary: #f3ede1;
+    --color-text-tertiary: #9e9585;
     --color-outline: #7a7265;
     --color-outline-variant: #363028;
 

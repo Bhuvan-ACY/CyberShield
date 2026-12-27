@@ -106,7 +106,7 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
           maxLength={500}
           onChange={(e) => setComment(e.target.value)}
           placeholder="Optional: Add a brief note (e.g., 'Missed electricity cutoff keyword') - max 500 chars"
-          className="w-full px-3 py-1.5 text-xs rounded border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container"
+          className="w-full px-3 py-1.5 text-xs rounded border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/75 focus:outline-none focus:ring-1 focus:ring-primary-container focus:border-primary-container"
         />
       </div>
     </div>
