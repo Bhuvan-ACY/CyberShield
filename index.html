@@ -14,6 +14,10 @@
         try {
           localStorage.removeItem('cybershield-theme');
           localStorage.removeItem('cybershield-theme-v2-init');
+          if (!sessionStorage.getItem('cybershield-light-default-v1')) {
+            sessionStorage.removeItem('cybershield-theme');
+            sessionStorage.setItem('cybershield-light-default-v1', '1');
+          }
           var sessionTheme = sessionStorage.getItem('cybershield-theme');
           var isDark = sessionTheme === 'dark';
           if (isDark) {
