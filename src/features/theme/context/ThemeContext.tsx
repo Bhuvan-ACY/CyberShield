@@ -6,7 +6,7 @@ export const THEME_STORAGE_KEY = 'cybershield-theme';
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
 
   try {
     localStorage.removeItem(THEME_STORAGE_KEY);
@@ -18,7 +18,7 @@ function getInitialTheme(): Theme {
     // Ignore storage errors (private mode, quota, etc.)
   }
 
-  return 'dark';
+  return 'light';
 }
 
 function applyThemeToDOM(theme: Theme) {
@@ -63,38 +63,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (event.newValue === 'light' || event.newValue === 'dark') {
           setThemeState(event.newValue);
         } else if (!event.newValue) {
-          // If storage was cleared, revert to default dark theme
-          setThemeState('dark');
+          // If storage was cleared, revert to default light theme
+          setThemeState('light');
         }
       }
     };
 
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
-  }, []);
-
-  // Listen to OS system preference changes only if the user hasn't explicitly set a preference
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    try {
-      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      const handleMediaChange = (e: MediaQueryListEvent) => {
-        try {
-          const stored = localStorage.getItem(THEME_STORAGE_KEY);
-          if (!stored) {
-            setThemeState(e.matches ? 'dark' : 'light');
-          }
-        } catch {
-          setThemeState(e.matches ? 'dark' : 'light');
-        }
-      };
-
-      mediaQuery.addEventListener('change', handleMediaChange);
-      return () => mediaQuery.removeEventListener('change', handleMediaChange);
-    } catch {
-      // Ignore unsupported browsers
-    }
   }, []);
 
   const value = useMemo<ThemeContextValue>(
