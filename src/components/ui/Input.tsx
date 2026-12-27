@@ -13,7 +13,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           className={cn(
             'flex h-10 w-full rounded-none border border-outline-variant bg-surface-container-lowest px-3 py-2 text-body-md text-on-surface',
-            'placeholder:text-on-surface-variant/75 focus:outline-none focus:ring-1 focus:ring-vermilion focus:border-vermilion',
+            'placeholder:text-on-surface-variant/85 focus:outline-none focus:ring-1 focus:ring-vermilion focus:border-vermilion',
             'disabled:cursor-not-allowed disabled:opacity-50 transition-colors duration-[180ms] ease-tessel',
             error && 'border-error focus:ring-error focus:border-error',
             className

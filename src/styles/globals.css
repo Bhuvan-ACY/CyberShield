@@ -5,13 +5,13 @@
 @layer base {
   /* Tessel Desk Primary Light Mode (.stitch/DESIGNSYSTEM.md §2.1) */
   :root {
-    --color-vermilion: #e5452b;
-    --color-vermilion-ink: #c9341c;
+    --color-vermilion: #d63820;
+    --color-vermilion-ink: #a8220d;
     --color-mint: #c4ecd6;
-    --color-mint-ink: #1e5c3e;
-    --color-emerald: #2a9a63;
+    --color-mint-ink: #11422a;
+    --color-emerald: #1f7d4f;
     --color-peach: #ffd2b5;
-    --color-espresso: #0b0a08;
+    --color-espresso: #000000;
 
     --color-background: #f5f1e8;
     --color-surface: #f5f1e8;
@@ -27,40 +27,40 @@
     --color-surface-tint: #c9341c;
     --color-surface-variant: #f4f0e7;
 
-    --color-primary: #c9341c;
+    --color-primary: #b0250f;
     --color-on-primary: #ffffff;
     --color-primary-container: #ffdad3;
     --color-on-primary-container: #3f0300;
     --color-primary-fixed: #ffdad3;
     --color-on-primary-fixed: #3f0300;
-    --color-primary-fixed-dim: #e5452b;
-    --color-on-primary-fixed-variant: #c9341c;
+    --color-primary-fixed-dim: #d63820;
+    --color-on-primary-fixed-variant: #a8220d;
 
-    --color-secondary: #1e5c3e;
+    --color-secondary: #11422a;
     --color-on-secondary: #ffffff;
     --color-secondary-container: #c4ecd6;
-    --color-on-secondary-container: #1e5c3e;
+    --color-on-secondary-container: #11422a;
     --color-secondary-fixed: #c4ecd6;
-    --color-on-secondary-fixed: #1e5c3e;
-    --color-secondary-fixed-dim: #2a9a63;
-    --color-on-secondary-fixed-variant: #1e5c3e;
-    --color-accent-lime: #1e5c3e;
+    --color-on-secondary-fixed: #11422a;
+    --color-secondary-fixed-dim: #1f7d4f;
+    --color-on-secondary-fixed-variant: #11422a;
+    --color-accent-lime: #11422a;
 
     --color-tertiary: #ffd2b5;
-    --color-on-tertiary: #0b0a08;
+    --color-on-tertiary: #000000;
     --color-tertiary-container: #ffd2b5;
-    --color-on-tertiary-container: #0b0a08;
+    --color-on-tertiary-container: #000000;
     --color-tertiary-fixed: #ffd2b5;
-    --color-on-tertiary-fixed: #0b0a08;
+    --color-on-tertiary-fixed: #000000;
     --color-tertiary-fixed-dim: #f5bfa0;
-    --color-on-tertiary-fixed-variant: #4a1f0f;
+    --color-on-tertiary-fixed-variant: #3b170a;
 
-    --color-on-surface: #0b0a08;
-    --color-on-surface-variant: #221f1a;
-    --color-text-primary: #0b0a08;
-    --color-text-tertiary: #353028;
-    --color-outline: #756d5f;
-    --color-outline-variant: #ccc3b4;
+    --color-on-surface: #000000;
+    --color-on-surface-variant: #11100d;
+    --color-text-primary: #000000;
+    --color-text-tertiary: #211e18;
+    --color-outline: #524c42;
+    --color-outline-variant: #bdb3a3;
 
     --color-inverse-surface: #17140f;
     --color-inverse-on-surface: #f5f1e8;
