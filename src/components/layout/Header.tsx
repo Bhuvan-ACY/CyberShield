@@ -201,7 +201,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
                 'relative py-1.5 text-xs 2xl:text-[13px] font-mono font-semibold uppercase tracking-[0.08em] 2xl:tracking-[0.12em] transition-colors duration-[180ms] ease-tessel inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion border-b-2',
                 active
                   ? 'text-primary border-vermilion font-bold'
-                  : 'text-on-surface/85 border-transparent hover:text-primary'
+                  : 'text-on-surface border-transparent hover:text-primary'
               );
 
               if (item.href) {
@@ -229,7 +229,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
               <div className="flex items-center gap-3">
                 <Link
                   to="/login"
-                  className="px-2.5 py-1.5 font-mono text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] text-on-surface/85 hover:text-primary transition-colors whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
+                  className="px-2.5 py-1.5 font-mono text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] text-on-surface hover:text-primary transition-colors whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
                 >
                   Sign In
                 </Link>
@@ -254,7 +254,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
               <div className="flex items-center gap-3">
                 <Link
                   to="/login"
-                  className="px-2.5 py-1.5 font-mono text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] text-on-surface/85 hover:text-primary transition-colors whitespace-nowrap select-none"
+                  className="px-2.5 py-1.5 font-mono text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] text-on-surface hover:text-primary transition-colors whitespace-nowrap select-none"
                 >
                   Sign In
                 </Link>

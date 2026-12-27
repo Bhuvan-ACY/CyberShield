@@ -11,7 +11,7 @@
     --color-mint-ink: #1e5c3e;
     --color-emerald: #2a9a63;
     --color-peach: #ffd2b5;
-    --color-espresso: #17140f;
+    --color-espresso: #0b0a08;
 
     --color-background: #f5f1e8;
     --color-surface: #f5f1e8;
@@ -47,20 +47,20 @@
     --color-accent-lime: #1e5c3e;
 
     --color-tertiary: #ffd2b5;
-    --color-on-tertiary: #17140f;
+    --color-on-tertiary: #0b0a08;
     --color-tertiary-container: #ffd2b5;
-    --color-on-tertiary-container: #17140f;
+    --color-on-tertiary-container: #0b0a08;
     --color-tertiary-fixed: #ffd2b5;
-    --color-on-tertiary-fixed: #17140f;
+    --color-on-tertiary-fixed: #0b0a08;
     --color-tertiary-fixed-dim: #f5bfa0;
-    --color-on-tertiary-fixed-variant: #5a2a1a;
+    --color-on-tertiary-fixed-variant: #4a1f0f;
 
-    --color-on-surface: #17140f;
-    --color-on-surface-variant: #433d33;
-    --color-text-primary: #17140f;
-    --color-text-tertiary: #595246;
-    --color-outline: #857d6e;
-    --color-outline-variant: #d2cbbd;
+    --color-on-surface: #0b0a08;
+    --color-on-surface-variant: #221f1a;
+    --color-text-primary: #0b0a08;
+    --color-text-tertiary: #353028;
+    --color-outline: #756d5f;
+    --color-outline-variant: #ccc3b4;
 
     --color-inverse-surface: #17140f;
     --color-inverse-on-surface: #f5f1e8;
