@@ -17,7 +17,7 @@ interface WorkflowStep {
   icon: React.ElementType;
 }
 
-const STEP_DURATION_MS = 3200;
+const STEP_DURATION_MS = 1800;
 
 const workflowSteps: WorkflowStep[] = [
   {
@@ -72,14 +72,13 @@ const workflowSteps: WorkflowStep[] = [
 
 export const ThreatEvidenceWorkflowSection: React.FC = () => {
   const [activeStep, setActiveStep] = useState<number>(0);
-  const [isPaused, setIsPaused] = useState<boolean>(false);
 
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReducedMotion || isPaused) {
+    if (prefersReducedMotion) {
       return;
     }
 
@@ -88,7 +87,7 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
     }, STEP_DURATION_MS);
 
     return () => window.clearInterval(timer);
-  }, [isPaused, activeStep]);
+  }, [activeStep]);
 
   const leftSteps = workflowSteps.slice(0, 3);
   const rightSteps = workflowSteps.slice(3, 6);
@@ -154,11 +153,7 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
       </div>
 
       {/* 3-Column Flow Diagram Layout (Inputs -> Central Hub -> Outputs) */}
-      <div
-        className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left Stages (01-03) */}
         <div className="lg:col-span-4 min-w-0 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-4">
           {leftSteps.map((ws, i) => renderStepButton(ws, i))}
@@ -168,19 +163,13 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
         <div className="lg:col-span-4 min-w-0 order-first lg:order-none">
           <div className="bg-surface-container border border-outline-variant rounded-lg shadow-queue-card p-6 space-y-5 overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
-              <span className="font-mono text-mono-md text-primary uppercase tracking-[0.14em] tabular-nums">
+              <span className="font-mono text-mono-md text-primary uppercase tracking-[0.12em] tabular-nums whitespace-nowrap">
                 Stage {workflowSteps[activeStep].step} // {workflowSteps[activeStep].name}
               </span>
-              <button
-                type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
-                aria-label={isPaused ? 'Resume workflow auto-cycle' : 'Pause workflow auto-cycle'}
-                className={`px-2.5 py-1 rounded-xs font-mono text-mono-sm uppercase tracking-[0.1em] border border-outline-variant cursor-pointer transition-colors ${
-                  isPaused ? 'bg-peach text-espresso' : 'bg-mint text-mint-ink'
-                }`}
-              >
-                {isPaused ? 'PAUSED · RESUME' : 'AUTO-CYCLE'}
-              </button>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-xs font-mono text-mono-sm uppercase tracking-[0.1em] border border-outline-variant bg-mint text-mint-ink shrink-0 whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-tessel animate-pulse shrink-0" />
+                AUTO-CYCLE
+              </span>
             </div>
 
             {/* Stage Selector Strip inside Center Graphic */}
@@ -204,12 +193,10 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
               </div>
 
               {/* Continuous Step Progress Bar */}
-              <div className="h-1 w-full bg-surface-container-low rounded-full overflow-hidden border border-outline-variant">
+              <div className="h-1.5 w-full bg-surface-container-low rounded-full overflow-hidden border border-outline-variant">
                 <div
-                  key={`progress-${activeStep}-${isPaused ? 'paused' : 'running'}`}
-                  className={`h-full bg-vermilion rounded-full ${
-                    isPaused ? 'w-full opacity-50' : 'animate-step-progress'
-                  }`}
+                  key={`progress-${activeStep}`}
+                  className="h-full bg-vermilion rounded-full animate-step-progress"
                 />
               </div>
             </div>

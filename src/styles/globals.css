@@ -307,11 +307,11 @@
 }
 
 .animate-stage-in {
-  animation: stageContentIn 320ms var(--ease-tessel) forwards;
+  animation: stageContentIn 240ms var(--ease-tessel) forwards;
 }
 
 .animate-step-progress {
-  animation: stepProgressFill 3.2s linear forwards;
+  animation: stepProgressFill 1.8s linear forwards;
 }
 
 /* Tessel Desk Card Hover (.stitch/DESIGNSYSTEM.md §2.6 & §5) */
