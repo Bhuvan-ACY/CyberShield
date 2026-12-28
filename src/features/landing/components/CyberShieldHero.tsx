@@ -28,7 +28,7 @@ export const CyberShieldHero: React.FC = () => {
       {/* Split-Box Primary & Outline Secondary Actions (.stitch/DESIGNSYSTEM.md §4.1) */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-16 w-full sm:w-auto">
         <Link to="/app/analyze" className="w-full sm:w-auto">
-          <Button variant="primary" size="lg" className="w-full sm:w-auto px-0 py-0 overflow-hidden">
+          <Button variant="primary" size="lg" className="w-full sm:w-auto px-0 py-0 gap-0 overflow-hidden">
             <span className="flex-1 sm:flex-initial px-5 sm:px-6 py-3 text-center">ANALYZE A THREAT</span>
             <span className="h-full px-3.5 border-l border-on-primary/25 flex items-center justify-center shrink-0">
               <ArrowRight className="h-4 w-4 transition-transform duration-[180ms] ease-tessel group-hover:translate-x-0.5" />
@@ -64,7 +64,7 @@ export const CyberShieldHero: React.FC = () => {
           {/* Inside Panel Grid */}
           <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left Context Column */}
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 min-w-0 space-y-4">
               <div className="inline-flex items-center gap-2 text-mono-md font-mono text-primary uppercase tracking-[0.14em]">
                 <Shield className="h-3.5 w-3.5 shrink-0" />
                 <span>Deterministic Threat Triage</span>
@@ -89,7 +89,7 @@ export const CyberShieldHero: React.FC = () => {
             </div>
 
             {/* Right Stat / Action Cards */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div className="lg:col-span-5 min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
               <div className="p-5 rounded-none bg-peach/55 dark:bg-surface-container-high border border-outline-variant card-hover space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="font-sans text-headline-lg font-medium text-text-primary tabular-nums tracking-[-0.03em]">

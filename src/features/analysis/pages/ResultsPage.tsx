@@ -56,7 +56,7 @@ export const ResultsPage: React.FC = () => {
           <Info className="h-6 w-6 text-ink-muted" />
         </div>
         <h2 className="text-xl font-bold text-ink-primary">No Active Analysis Available</h2>
-        <p className="text-xs text-ink-muted max-w-sm leading-relaxed">
+        <p className="text-body-sm text-on-surface-variant max-w-sm leading-relaxed">
           You have not submitted a threat to analyze or the previous ephemeral result was cleared.
         </p>
         <Link to="/app/analyze">
@@ -217,7 +217,7 @@ export const ResultsPage: React.FC = () => {
 
               {/* Clear Separation of URL Structure, Website Content, Retrieval Status, and Combined Result */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-xl border border-outline-variant bg-surface-container card-hover space-y-2">
+                <div className="min-w-0 p-4 rounded-none border border-outline-variant bg-surface-container card-hover space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-label-sm font-mono uppercase tracking-wider text-on-surface-variant font-bold">
                       URL Parsing Score
@@ -235,7 +235,7 @@ export const ResultsPage: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-none border border-outline-variant bg-surface-container card-hover space-y-2">
+                <div className="min-w-0 p-4 rounded-none border border-outline-variant bg-surface-container card-hover space-y-2">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="text-label-sm font-mono uppercase tracking-wider text-on-surface-variant font-bold">
                       Website Content Score

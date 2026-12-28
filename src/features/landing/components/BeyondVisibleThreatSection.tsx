@@ -66,14 +66,14 @@ export const BeyondVisibleThreatSection: React.FC = () => {
         </p>
       </div>
 
-      {/* 4-Column Architectural Grid with 1px Hairline Dividers (.stitch/DESIGNSYSTEM.md §3) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-outline-variant bg-surface-container divide-y md:divide-y-0 md:divide-x divide-outline-variant">
+      {/* 4-Column Architectural Grid with Uniform 1px Hairline Dividers */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-outline-variant border border-outline-variant">
         {threatPillars.map((pillar) => {
           const Icon = pillar.icon;
           return (
             <div
               key={pillar.id}
-              className="p-6 flex flex-col justify-between transition-colors duration-[180ms] ease-tessel hover:bg-surface-container-high group"
+              className="min-w-0 p-6 bg-surface-container flex flex-col justify-between transition-colors duration-[180ms] ease-tessel hover:bg-surface-container-high group"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
@@ -102,7 +102,7 @@ export const BeyondVisibleThreatSection: React.FC = () => {
       {/* Interactive Threat Inspection Terminal */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Vector Selector Tabs (Left Col) */}
-        <div className="lg:col-span-4 space-y-3">
+        <div className="lg:col-span-4 min-w-0 space-y-3">
           <span className="text-mono-md uppercase tracking-[0.14em] text-on-surface-variant font-mono block mb-2">
             Select Threat Surface
           </span>
@@ -199,7 +199,7 @@ export const BeyondVisibleThreatSection: React.FC = () => {
         </div>
 
         {/* Static Forensic Terminal Panel (Right Col) */}
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-8 min-w-0">
           <div className="rounded-none bg-surface-container border border-outline-variant overflow-hidden">
             {/* Terminal Titlebar */}
             <div className="px-5 py-3 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">

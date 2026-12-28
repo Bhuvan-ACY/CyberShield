@@ -52,39 +52,39 @@ export const RiskAssessmentSection: React.FC = () => {
         {/* Score Gauge + Evidence Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Score Radial Visualizer */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center p-6 rounded-none bg-surface-container-low border border-outline-variant text-center space-y-4">
+          <div className="lg:col-span-4 min-w-0 flex flex-col items-center justify-center p-6 rounded-none bg-surface-container-low border border-outline-variant text-center space-y-4">
             <div className="relative flex items-center justify-center">
-              <svg width="160" height="160" className="transform -rotate-90">
+              <svg width="184" height="184" viewBox="0 0 184 184" className="transform -rotate-90">
                 <circle
-                  cx="80"
-                  cy="80"
-                  r="64"
+                  cx="92"
+                  cy="92"
+                  r="74"
                   stroke="var(--color-outline-variant)"
                   strokeWidth="10"
                   fill="transparent"
                 />
                 <circle
-                  cx="80"
-                  cy="80"
-                  r="64"
+                  cx="92"
+                  cy="92"
+                  r="74"
                   stroke="var(--color-error)"
                   strokeWidth="10"
-                  strokeDasharray={2 * Math.PI * 64}
-                  strokeDashoffset={2 * Math.PI * 64 * (1 - 0.88)}
+                  strokeDasharray={2 * Math.PI * 74}
+                  strokeDashoffset={2 * Math.PI * 74 * (1 - 0.88)}
                   strokeLinecap="butt"
                   fill="transparent"
                 />
               </svg>
 
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-sans text-display-md font-medium text-text-primary tabular-nums">88</span>
-                <span className="font-mono text-mono-sm text-on-surface-variant uppercase tracking-[0.14em]">
+              <div className="absolute inset-0 flex flex-col items-center justify-center px-3">
+                <span className="font-sans text-[44px] sm:text-[48px] leading-none font-medium text-text-primary tabular-nums">88</span>
+                <span className="font-mono text-mono-sm text-on-surface-variant uppercase tracking-[0.1em] mt-1">
                   OUT OF 100
                 </span>
               </div>
             </div>
 
-            <div className="space-y-1.5 -mt-2">
+            <div className="space-y-1.5">
               <Badge variant="critical" size="md">
                 VERY HIGH RISK
               </Badge>
@@ -111,7 +111,7 @@ export const RiskAssessmentSection: React.FC = () => {
           </div>
 
           {/* Matched Indicators & Countermeasures */}
-          <div className="lg:col-span-8 space-y-5">
+          <div className="lg:col-span-8 min-w-0 space-y-5">
             <div className="space-y-2.5">
               <span className="text-mono-md uppercase tracking-[0.14em] text-on-surface-variant font-mono block">
                 Isolated Threat Indicators (2 Highlighted)

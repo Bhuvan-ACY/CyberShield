@@ -96,7 +96,7 @@ export const HomePage: React.FC = () => {
               value={quickInput}
               onChange={(e) => setQuickInput(e.target.value)}
               placeholder="Paste suspicious SMS, link, or extortion threat..."
-              className="flex-1 px-3 py-2.5 text-body-md text-on-surface bg-transparent focus:outline-none placeholder:text-on-surface-variant/60"
+              className="flex-1 min-w-0 px-3 py-2.5 text-body-md text-on-surface bg-transparent focus:outline-none placeholder:text-on-surface-variant/85"
             />
             <Button type="submit" variant="primary" size="md" className="shrink-0 min-h-[44px]">
               <Search className="h-4 w-4" />
@@ -180,7 +180,7 @@ export const HomePage: React.FC = () => {
                 </CardDescription>
               </div>
 
-              <div className="pt-4 border-t border-outline-variant/60 mt-5">
+              <div className="pt-4 border-t border-outline-variant mt-5">
                 <Link
                   to={domain.link}
                   className="text-label-md font-mono text-primary hover:underline inline-flex items-center gap-1.5"

@@ -16,7 +16,7 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
   isInconclusive,
   headline,
 }) => {
-  const radius = 70;
+  const radius = 74;
   const strokeWidth = 10;
   const circumference = 2 * Math.PI * radius;
   const progress = (score / 100) * circumference;
@@ -24,16 +24,16 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
 
   const colorConfig = {
     low: {
-      stroke: 'var(--color-primary-container)',
+      stroke: 'var(--color-emerald)',
       badgeVariant: 'low' as const,
       label: 'Low Risk',
-      icon: <ShieldCheck className="h-6 w-6 text-primary-container" />,
+      icon: <ShieldCheck className="h-6 w-6 text-secondary" />,
     },
     moderate: {
-      stroke: 'var(--color-tertiary-container)',
+      stroke: '#d97706',
       badgeVariant: 'moderate' as const,
       label: 'Moderate Risk',
-      icon: <AlertTriangle className="h-6 w-6 text-tertiary-container" />,
+      icon: <AlertTriangle className="h-6 w-6 text-severity-moderate" />,
     },
     high: {
       stroke: '#fb923c',
@@ -55,18 +55,18 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
     <div className="flex flex-col sm:flex-row items-center gap-6 p-6 border border-outline-variant rounded-xl bg-surface-container-low">
       {/* Static Radial SVG Gauge */}
       <div className="relative flex items-center justify-center shrink-0">
-        <svg width="170" height="170" className="transform -rotate-90">
+        <svg width="184" height="184" viewBox="0 0 184 184" className="transform -rotate-90">
           <circle
-            cx="85"
-            cy="85"
+            cx="92"
+            cy="92"
             r={radius}
             stroke="var(--color-surface-container-highest)"
             strokeWidth={strokeWidth}
             fill="transparent"
           />
           <circle
-            cx="85"
-            cy="85"
+            cx="92"
+            cy="92"
             r={radius}
             stroke={isInconclusive ? 'var(--color-outline)' : currentConfig.stroke}
             strokeWidth={strokeWidth}
@@ -79,11 +79,11 @@ export const ScoreGauge: React.FC<ScoreGaugeProps> = ({
         </svg>
 
         {/* Inner Score Display */}
-        <div className="absolute flex flex-col items-center justify-center text-center">
-          <span className="font-mono text-5xl font-bold tracking-tight text-text-primary">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
+          <span className="font-mono text-[40px] sm:text-[44px] leading-none font-bold tracking-tight text-text-primary tabular-nums">
             {isInconclusive ? '—' : score}
           </span>
-          <span className="font-mono text-label-sm text-on-surface-variant uppercase tracking-wider">
+          <span className="font-mono text-label-sm text-on-surface-variant uppercase tracking-wider mt-1.5">
             out of 100
           </span>
         </div>

@@ -102,10 +102,10 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
         type="button"
         key={ws.step}
         onClick={() => setActiveStep(idx)}
-        className={`group w-full text-left p-5 rounded-none border transition-all duration-[180ms] ease-tessel flex flex-col justify-between space-y-3 ${
+        className={`group w-full min-w-0 text-left p-5 rounded-none border transition-all duration-[180ms] ease-tessel flex flex-col justify-between space-y-3 ${
           isSelected
             ? 'bg-surface-container border-vermilion shadow-hover-glow'
-            : 'bg-surface-container-low border-outline-variant hover:border-vermilion hover:bg-surface-container opacity-90 hover:opacity-100'
+            : 'bg-surface-container-low border-outline-variant hover:border-vermilion hover:bg-surface-container'
         }`}
       >
         <div className="flex items-center justify-between gap-2">
@@ -160,24 +160,27 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
         onMouseLeave={() => setIsPaused(false)}
       >
         {/* Left Stages (01-03) */}
-        <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+        <div className="lg:col-span-4 min-w-0 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-4">
           {leftSteps.map((ws, i) => renderStepButton(ws, i))}
         </div>
 
         {/* Center Active Stage Hub (14px outer radius accent on central hub per DESIGNSYSTEM.md) */}
-        <div className="lg:col-span-4 order-first lg:order-none">
+        <div className="lg:col-span-4 min-w-0 order-first lg:order-none">
           <div className="bg-surface-container border border-outline-variant rounded-lg shadow-queue-card p-6 space-y-5 overflow-hidden">
-            <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-variant">
               <span className="font-mono text-mono-md text-primary uppercase tracking-[0.14em] tabular-nums">
                 Stage {workflowSteps[activeStep].step} // {workflowSteps[activeStep].name}
               </span>
-              <span
-                className={`px-2 py-0.5 rounded-xs font-mono text-mono-sm uppercase tracking-[0.12em] ${
+              <button
+                type="button"
+                onClick={() => setIsPaused((prev) => !prev)}
+                aria-label={isPaused ? 'Resume workflow auto-cycle' : 'Pause workflow auto-cycle'}
+                className={`px-2.5 py-1 rounded-xs font-mono text-mono-sm uppercase tracking-[0.1em] border border-outline-variant cursor-pointer transition-colors ${
                   isPaused ? 'bg-peach text-espresso' : 'bg-mint text-mint-ink'
                 }`}
               >
-                {isPaused ? 'PAUSED' : 'AUTO-CYCLE'}
-              </span>
+                {isPaused ? 'PAUSED · RESUME' : 'AUTO-CYCLE'}
+              </button>
             </div>
 
             {/* Stage Selector Strip inside Center Graphic */}
@@ -239,7 +242,7 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
         </div>
 
         {/* Right Stages (04-06) */}
-        <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+        <div className="lg:col-span-4 min-w-0 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-4">
           {rightSteps.map((ws, i) => renderStepButton(ws, i + 3))}
         </div>
       </div>

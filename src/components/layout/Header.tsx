@@ -192,13 +192,13 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
 
           {/* Desktop Navigation Links (Centered with breathing room on both sides) */}
           <nav
-            className="hidden xl:flex flex-1 min-w-0 items-center justify-center gap-3.5 2xl:gap-6 px-3 2xl:px-6"
+            className="hidden xl:flex flex-1 min-w-0 items-center justify-center gap-3 xl:gap-4 2xl:gap-6 px-2 xl:px-4 2xl:px-6"
             aria-label="Main Navigation"
           >
             {currentNavLinks.map((item) => {
               const active = isItemActive(item);
               const linkClasses = cn(
-                'relative py-1.5 text-xs 2xl:text-[13.5px] font-mono font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.1em] transition-colors duration-[180ms] ease-tessel inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion border-b-2',
+                'relative py-1.5 text-[11.5px] xl:text-xs 2xl:text-[13px] font-mono font-semibold uppercase tracking-[0.04em] xl:tracking-[0.05em] 2xl:tracking-[0.09em] transition-colors duration-[180ms] ease-tessel inline-flex items-center gap-1.5 select-none whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion border-b-2',
                 active
                   ? 'text-primary border-vermilion font-bold'
                   : 'text-on-surface border-transparent hover:text-primary'
@@ -229,7 +229,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
               <div className="flex items-center gap-3">
                 <Link
                   to="/login"
-                  className="px-2.5 py-1.5 font-mono text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] text-on-surface hover:text-primary transition-colors whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
+                  className="px-2 py-1.5 font-mono text-[11.5px] xl:text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.09em] text-on-surface hover:text-primary transition-colors whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
                 >
                   Sign In
                 </Link>
@@ -254,7 +254,7 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
               <div className="flex items-center gap-3">
                 <Link
                   to="/login"
-                  className="px-2.5 py-1.5 font-mono text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.1em] text-on-surface hover:text-primary transition-colors whitespace-nowrap select-none"
+                  className="px-2 py-1.5 font-mono text-[11.5px] xl:text-xs 2xl:text-[13px] font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.09em] text-on-surface hover:text-primary transition-colors whitespace-nowrap select-none"
                 >
                   Sign In
                 </Link>
