@@ -166,7 +166,7 @@ export const ThreatEvidenceWorkflowSection: React.FC = () => {
               <span className="font-mono text-mono-md text-primary uppercase tracking-[0.12em] tabular-nums whitespace-nowrap">
                 Stage {workflowSteps[activeStep].step} // {workflowSteps[activeStep].name}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-xs font-mono text-mono-sm uppercase tracking-[0.1em] border border-outline-variant bg-mint text-mint-ink shrink-0 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xs font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.09em] border border-mint-ink/35 bg-mint text-mint-ink shrink-0 whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-tessel animate-pulse shrink-0" />
                 AUTO-CYCLE
               </span>

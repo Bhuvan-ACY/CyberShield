@@ -131,7 +131,7 @@ export const DetectionCapabilitiesSection: React.FC = () => {
           return (
             <div
               key={cap.id}
-              className="group bg-surface-container border border-outline-variant p-7 rounded-none flex flex-col justify-between space-y-6 card-hover"
+              className="group min-w-0 bg-surface-container border border-outline-variant p-7 rounded-none flex flex-col justify-between space-y-6 card-hover"
             >
               <div className="space-y-5">
                 <div className="flex items-center justify-between">
@@ -163,8 +163,8 @@ export const DetectionCapabilitiesSection: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-outline-variant flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-mono-sm font-mono uppercase tracking-[0.14em] text-mint-ink">
+              <div className="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-[0.09em] text-mint-ink">
                   <span className="h-2 w-2 rounded-full bg-emerald-tessel" />
                   {cap.statusTag}
                 </span>
@@ -181,7 +181,7 @@ export const DetectionCapabilitiesSection: React.FC = () => {
         })}
 
         {/* 6th Card: Zero-Retention Privacy Guarantee */}
-        <div className="bg-peach/45 dark:bg-surface-container-high border border-outline-variant p-7 rounded-none flex flex-col justify-between space-y-6 card-hover">
+        <div className="min-w-0 bg-peach/45 dark:bg-surface-container-high border border-outline-variant p-7 rounded-none flex flex-col justify-between space-y-6 card-hover">
           <div className="space-y-5">
             <div className="flex items-center justify-between">
               <div className="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">

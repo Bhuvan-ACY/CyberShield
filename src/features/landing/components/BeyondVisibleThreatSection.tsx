@@ -91,7 +91,7 @@ export const BeyondVisibleThreatSection: React.FC = () => {
                   {pillar.description}
                 </p>
               </div>
-              <div className="mt-6 px-3 py-2 bg-surface-container-low rounded-xs border border-outline-variant font-mono text-mono-sm uppercase tracking-[0.12em] text-primary truncate">
+              <div className="mt-6 px-3 py-2 bg-surface-container-low rounded-xs border border-outline-variant font-mono text-xs font-semibold uppercase tracking-[0.09em] text-primary truncate">
                 {pillar.sampleLabel}
               </div>
             </div>
@@ -202,14 +202,14 @@ export const BeyondVisibleThreatSection: React.FC = () => {
         <div className="lg:col-span-8 min-w-0">
           <div className="rounded-none bg-surface-container border border-outline-variant overflow-hidden">
             {/* Terminal Titlebar */}
-            <div className="px-5 py-3 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-vermilion inline-block" />
-                <span className="font-mono text-mono-md uppercase tracking-[0.14em] text-on-surface-variant">
+            <div className="px-5 py-3 bg-surface-container-low border-b border-outline-variant flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-vermilion inline-block shrink-0" />
+                <span className="font-mono text-mono-md font-semibold uppercase tracking-[0.1em] text-on-surface-variant truncate">
                   FORENSIC_TRIAGE_RUNNER // STATIC PARSER
                 </span>
               </div>
-              <span className="font-mono text-mono-sm uppercase tracking-[0.14em] px-2 py-0.5 rounded-xs bg-mint text-mint-ink">
+              <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.09em] px-3 py-1 rounded-xs bg-mint text-mint-ink border border-mint-ink/35 shrink-0">
                 IN-MEMORY
               </span>
             </div>

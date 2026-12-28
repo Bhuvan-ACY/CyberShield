@@ -10,8 +10,8 @@ export const CyberShieldHero: React.FC = () => {
       className="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-gutter max-w-tessel mx-auto flex flex-col items-center text-center"
     >
       {/* Top Eyebrow Telemetry Badge (.stitch/DESIGNSYSTEM.md §4.3) */}
-      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xs bg-surface-container border border-outline-variant text-mono-md font-mono uppercase tracking-[0.14em] text-on-surface-variant mb-6 max-w-full">
-        <span className="h-2 w-2 rounded-full bg-emerald-tessel shrink-0" />
+      <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xs bg-surface-container border border-outline-variant text-xs sm:text-[13px] font-mono font-semibold uppercase tracking-[0.1em] text-on-surface mb-6 max-w-full">
+        <span className="h-2.5 w-2.5 rounded-full bg-emerald-tessel shrink-0" />
         <span className="truncate">Designed for Intelligent Cyber Threat Detection</span>
       </div>
 
@@ -52,10 +52,10 @@ export const CyberShieldHero: React.FC = () => {
               <span className="w-2 h-2 rounded-full bg-emerald-tessel inline-block shrink-0" />
               <span className="font-medium">CYBERSHIELD // TRIAGE CORE</span>
             </div>
-            <div className="flex flex-wrap items-center gap-3 font-mono text-mono-sm uppercase tracking-[0.14em] text-on-surface-variant tabular-nums">
-              <span>ZERO-RETENTION · IN-MEMORY</span>
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs sm:text-[13px] uppercase tracking-[0.09em] text-on-surface-variant tabular-nums">
+              <span className="font-semibold">ZERO-RETENTION · IN-MEMORY</span>
               <span className="hidden sm:inline text-outline">·</span>
-              <span className="hidden sm:inline px-2 py-0.5 rounded-xs bg-mint text-mint-ink">
+              <span className="hidden sm:inline-flex items-center px-3 py-1 rounded-xs bg-mint text-mint-ink border border-mint-ink/35 font-semibold">
                 HELPLINE 1930 ALIGNED
               </span>
             </div>
@@ -76,14 +76,14 @@ export const CyberShieldHero: React.FC = () => {
                 Analyze SMS, URLs, QR codes, and app permissions offline, with optional HTML inspection.
               </p>
 
-              <div className="flex flex-wrap gap-2.5 pt-1 font-mono text-mono-md uppercase tracking-[0.12em]">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs bg-mint text-mint-ink">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                  Rule-Based Verification
+              <div className="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs sm:text-[13.5px] font-semibold uppercase tracking-[0.08em]">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xs bg-mint text-mint-ink border border-mint-ink/35 max-w-full">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  <span>Rule-Based Verification</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs bg-surface-container-low border border-outline-variant text-on-surface-variant">
-                  <Globe className="h-3.5 w-3.5 text-primary shrink-0" />
-                  Homoglyph Deobfuscation
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xs bg-surface-container-low border border-outline-variant text-on-surface max-w-full">
+                  <Globe className="h-4 w-4 text-primary shrink-0" />
+                  <span>Homoglyph Deobfuscation</span>
                 </span>
               </div>
             </div>

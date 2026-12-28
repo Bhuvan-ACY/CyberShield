@@ -24,17 +24,17 @@ export const RiskAssessmentSection: React.FC = () => {
       {/* Unified Telemetry Hub Container */}
       <div className="bg-surface-container border border-outline-variant rounded-none shadow-queue-card p-6 sm:p-10 space-y-8">
         {/* Hub Top Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-outline-variant">
-          <div className="flex items-start gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-outline-variant">
+          <div className="flex items-start gap-4 min-w-0">
             <div className="w-12 h-12 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary shrink-0">
               <Shield className="h-6 w-6" />
             </div>
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-mono-sm uppercase tracking-[0.14em] text-primary px-2 py-0.5 rounded-xs bg-surface-container-low border border-outline-variant">
+            <div className="space-y-1.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.09em] text-primary px-3 py-1 rounded-xs bg-surface-container-low border border-outline-variant">
                   SAMPLE ASSESSMENT RESULT
                 </span>
-                <span className="font-mono text-mono-md text-on-surface-variant tabular-nums">
+                <span className="font-mono text-xs sm:text-[13px] font-medium text-on-surface-variant tabular-nums">
                   REF: CS-DEMO-2026
                 </span>
               </div>
@@ -44,7 +44,7 @@ export const RiskAssessmentSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="px-2.5 py-1 rounded-xs bg-peach text-espresso text-mono-sm font-mono font-medium uppercase tracking-[0.12em] self-start sm:self-center shrink-0">
+          <div className="px-3.5 py-1.5 rounded-xs bg-peach text-espresso border border-espresso/30 text-xs sm:text-[13.5px] font-mono font-semibold uppercase tracking-[0.08em] self-start lg:self-center shrink-0 max-w-full">
             ILLUSTRATIVE DEMONSTRATION DATA
           </div>
         </div>
@@ -143,11 +143,11 @@ export const RiskAssessmentSection: React.FC = () => {
             </div>
 
             <div className="p-5 rounded-none bg-surface-container-low border border-outline-variant space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono font-medium text-mono-md uppercase tracking-[0.14em] text-text-primary">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono font-semibold text-mono-md uppercase tracking-[0.12em] text-text-primary">
                   Tailored Containment Countermeasures
                 </span>
-                <span className="font-mono text-mono-sm uppercase tracking-[0.14em] px-2 py-0.5 rounded-xs bg-mint text-mint-ink">
+                <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.09em] px-3 py-1 rounded-xs bg-mint text-mint-ink border border-mint-ink/35">
                   GOLDEN-HOUR DEFENSE
                 </span>
               </div>

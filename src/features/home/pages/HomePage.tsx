@@ -71,13 +71,13 @@ export const HomePage: React.FC = () => {
     <div className="space-y-16 py-4">
       {/* Hero Section */}
       <section className="text-center max-w-4xl mx-auto space-y-6 pt-4 sm:pt-8">
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-xs bg-surface-container border border-outline-variant text-mono-md font-mono uppercase tracking-[0.14em] text-on-surface-variant max-w-full">
+        <div className="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-xs bg-surface-container border border-outline-variant text-xs sm:text-[13px] font-mono font-semibold uppercase tracking-[0.1em] text-on-surface max-w-full">
           <div className="flex items-center gap-1.5">
-            <Shield className="h-3.5 w-3.5 text-primary" />
+            <Shield className="h-4 w-4 text-primary shrink-0" />
             <span className="text-primary">CYBERSHIELD ENHANCED MVP</span>
           </div>
           <span className="hidden sm:inline text-outline">·</span>
-          <span className="text-mint-ink font-medium">100% Client-Side In-Memory Engine</span>
+          <span className="text-mint-ink font-semibold">100% Client-Side In-Memory Engine</span>
         </div>
 
         <h1 className="font-sans text-[28px] leading-[33px] tracking-[-0.8px] sm:text-headline-lg font-medium text-text-primary">
