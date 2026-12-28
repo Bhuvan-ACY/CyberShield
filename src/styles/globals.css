@@ -56,11 +56,11 @@
     --color-on-tertiary-fixed-variant: #3b170a;
 
     --color-on-surface: #000000;
-    --color-on-surface-variant: #11100d;
+    --color-on-surface-variant: #0d0c0a;
     --color-text-primary: #000000;
-    --color-text-tertiary: #211e18;
-    --color-outline: #524c42;
-    --color-outline-variant: #bdb3a3;
+    --color-text-tertiary: #17140f;
+    --color-outline: #38332b;
+    --color-outline-variant: #6b6255;
 
     --color-inverse-surface: #17140f;
     --color-inverse-on-surface: #f5f1e8;
@@ -130,11 +130,11 @@
     --color-on-tertiary-fixed-variant: #f3ede1;
 
     --color-on-surface: #f3ede1;
-    --color-on-surface-variant: #c7bfb0;
+    --color-on-surface-variant: #ded7ca;
     --color-text-primary: #f3ede1;
-    --color-text-tertiary: #9e9585;
-    --color-outline: #7a7265;
-    --color-outline-variant: #363028;
+    --color-text-tertiary: #b8af9f;
+    --color-outline: #948a7a;
+    --color-outline-variant: #5c5245;
 
     --color-inverse-surface: #f3ede1;
     --color-inverse-on-surface: #15120e;
@@ -157,15 +157,21 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     html {
-      font-size: 17px;
+      font-size: 16.5px;
     }
   }
 
-  @media (min-width: 1280px) {
+  @media (min-width: 1024px) {
     html {
       font-size: 17.5px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    html {
+      font-size: 18px;
     }
   }
 
@@ -252,16 +258,18 @@
 /* Monospace technical tag chip (.stitch/DESIGNSYSTEM.md §2.2 & §4.3) */
 .code-chip {
   font-family: 'JetBrains Mono', Menlo, ui-monospace, SFMono-Regular, Monaco, Consolas, 'Liberation Mono', monospace;
-  font-size: 0.6875rem;
+  font-size: 0.78rem;
   font-weight: 500;
   text-transform: uppercase;
   background-color: var(--color-surface-container-low);
-  color: var(--color-on-surface-variant);
+  color: var(--color-on-surface);
   border: 1px solid var(--color-outline-variant);
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 3px;
   display: inline-block;
-  letter-spacing: 0.1em;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
   transition: background-color 180ms var(--ease-tessel), color 180ms var(--ease-tessel), border-color 180ms var(--ease-tessel);
 }
@@ -324,8 +332,8 @@
 /* Perspective room grid background for elevated hero queue */
 .tessel-room-grid {
   background-image:
-    linear-gradient(to right, var(--color-outline-variant) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-outline-variant) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--color-outline-variant) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-outline-variant) 28%, transparent) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 

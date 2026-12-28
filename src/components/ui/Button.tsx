@@ -26,9 +26,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const sizes = {
-      sm: 'text-[11px] h-9 px-3.5 py-1.5 gap-1.5',
-      md: 'text-[12px] h-10 px-4 py-2 gap-2',
-      lg: 'text-[12px] h-12 px-6 py-3 gap-2.5',
+      sm: 'text-xs min-h-[36px] h-auto px-3.5 py-1.5 gap-1.5',
+      md: 'text-[13px] min-h-[40px] h-auto px-4 py-2 gap-2',
+      lg: 'text-sm min-h-[48px] h-auto px-5 sm:px-6 py-3 gap-2.5',
     };
 
     return (

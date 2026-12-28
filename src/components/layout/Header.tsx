@@ -164,13 +164,13 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
           className="bg-surface-container-low border-b border-outline-variant text-on-surface text-xs py-1.5 px-gutter text-center hidden md:flex flex-wrap items-center justify-center gap-2"
         >
           <AlertOctagon className="h-3.5 w-3.5 text-primary shrink-0" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-on-surface-variant">
+          <span className="font-mono text-xs uppercase tracking-[0.08em] text-on-surface-variant font-medium">
             Facing an active digital arrest scam or urgent financial fraud? Dial National Helpline{' '}
             <strong className="underline text-primary">1930</strong> immediately.
           </span>
           <a
             href="tel:1930"
-            className="ml-1 sm:ml-2 inline-flex items-center gap-1 bg-primary text-on-primary font-mono px-2.5 py-0.5 rounded-xs text-[10px] font-medium uppercase tracking-[0.12em] hover:opacity-90 transition-opacity shrink-0"
+            className="ml-1 sm:ml-2 inline-flex items-center gap-1 bg-primary text-on-primary font-mono px-2.5 py-0.5 rounded-xs text-xs font-semibold uppercase tracking-[0.08em] hover:opacity-90 transition-opacity shrink-0"
           >
             <PhoneCall className="h-3 w-3" />
             <span>Call 1930</span>
@@ -192,13 +192,13 @@ export const Header: React.FC<HeaderProps> = ({ variant = 'app', className }) =>
 
           {/* Desktop Navigation Links (Centered with breathing room on both sides) */}
           <nav
-            className="hidden xl:flex flex-1 min-w-0 items-center justify-center gap-4 2xl:gap-6 px-3 2xl:px-6"
+            className="hidden xl:flex flex-1 min-w-0 items-center justify-center gap-3.5 2xl:gap-6 px-3 2xl:px-6"
             aria-label="Main Navigation"
           >
             {currentNavLinks.map((item) => {
               const active = isItemActive(item);
               const linkClasses = cn(
-                'relative py-1.5 text-xs 2xl:text-[13px] font-mono font-semibold uppercase tracking-[0.08em] 2xl:tracking-[0.12em] transition-colors duration-[180ms] ease-tessel inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion border-b-2',
+                'relative py-1.5 text-xs 2xl:text-[13.5px] font-mono font-semibold uppercase tracking-[0.06em] 2xl:tracking-[0.1em] transition-colors duration-[180ms] ease-tessel inline-flex items-center gap-1.5 select-none whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion border-b-2',
                 active
                   ? 'text-primary border-vermilion font-bold'
                   : 'text-on-surface border-transparent hover:text-primary'
