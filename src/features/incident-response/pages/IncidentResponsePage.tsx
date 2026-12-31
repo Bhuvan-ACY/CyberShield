@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Alert } from '@/components/ui/Alert';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import {
   INCIDENT_CATEGORIES,
   INCIDENT_QUESTIONS,
@@ -171,9 +172,11 @@ export const IncidentResponsePage: React.FC = () => {
             ))}
           </div>
 
-          <Alert variant="info" title="Privacy Guarantee & Zero Retention">
-            This interactive triage runs completely on your device in browser memory. Answers you select are not sent to any database, backend server, or law enforcement agency.
-          </Alert>
+          <ScrollReveal>
+            <Alert variant="info" title="Privacy Guarantee & Zero Retention">
+              This interactive triage runs completely on your device in browser memory. Answers you select are not sent to any database, backend server, or law enforcement agency.
+            </Alert>
+          </ScrollReveal>
         </div>
       )}
 

@@ -4,6 +4,7 @@ import { useAnalysis } from '@/features/analysis/context/AnalysisContext';
 import { Button } from '@/components/ui/Button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import {
   Shield,
   ArrowRight,
@@ -127,7 +128,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* High-Priority Active Alert Banner */}
-      <section className="max-w-6xl mx-auto">
+      <ScrollReveal>
+        <section className="max-w-6xl mx-auto">
         <div className="border border-outline-variant bg-peach/45 dark:bg-surface-container-high rounded-none p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div className="w-9 h-9 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0 mt-0.5">
@@ -149,10 +151,12 @@ export const HomePage: React.FC = () => {
             </Button>
           </Link>
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* 4 Threat Domains Grid */}
-      <section className="space-y-6 max-w-6xl mx-auto">
+      <ScrollReveal delayMs={60}>
+        <section className="space-y-6 max-w-6xl mx-auto">
         <div className="text-center space-y-2">
           <span className="code-chip">HEURISTIC COVERAGE</span>
           <h2 className="font-mono text-headline-lg font-bold text-text-primary">
@@ -191,10 +195,12 @@ export const HomePage: React.FC = () => {
             </Card>
           ))}
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Zero-Retention Privacy Promise Callout */}
-      <section className="max-w-6xl mx-auto border border-outline-variant rounded-none p-6 sm:p-8 bg-surface-container-low space-y-4">
+      <ScrollReveal delayMs={80}>
+        <section className="max-w-6xl mx-auto border border-outline-variant rounded-none p-6 sm:p-8 bg-surface-container-low space-y-4">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0">
             <Lock className="h-4 w-4" />
@@ -221,7 +227,8 @@ export const HomePage: React.FC = () => {
             <span>Explainable Scoring Formula</span>
           </div>
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
     </div>
   );
 };

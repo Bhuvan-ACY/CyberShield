@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import {
   PhoneCall,
   ExternalLink,
@@ -152,7 +153,8 @@ export const SafetyGuidePage: React.FC = () => {
       </div>
 
       {/* Forensic Evidence Checklist */}
-      <div className="border border-outline-variant rounded-xl p-6 bg-surface-container space-y-4">
+      <ScrollReveal>
+        <div className="border border-outline-variant rounded-none p-6 bg-surface-container space-y-4">
         <div className="flex items-center gap-2">
           <Camera className="h-5 w-5 text-primary" />
           <h3 className="font-mono text-headline-sm font-semibold text-text-primary">
@@ -240,9 +242,12 @@ export const SafetyGuidePage: React.FC = () => {
       </div>
 
       {/* Disclaimers Notice */}
-      <Alert variant="warning" title="Informational Notice on Law Enforcement Reporting">
-        CyberShield is an independent, client-side educational threat triage engine. It does not automatically file police complaints or generate official First Information Reports (FIRs). To initiate official police action and freeze stolen money, you must contact 1930 or file a report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="underline font-semibold">cybercrime.gov.in</a>.
-      </Alert>
+      </ScrollReveal>
+      <ScrollReveal delayMs={60}>
+        <Alert variant="warning" title="Informational Notice on Law Enforcement Reporting">
+          CyberShield is an independent, client-side educational threat triage engine. It does not automatically file police complaints or generate official First Information Reports (FIRs). To initiate official police action and freeze stolen money, you must contact 1930 or file a report at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" className="underline font-semibold">cybercrime.gov.in</a>.
+        </Alert>
+      </ScrollReveal>
     </div>
   );
 };

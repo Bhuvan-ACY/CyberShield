@@ -1,5 +1,5 @@
-import React, { Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { NotFoundPage } from '@/components/feedback/NotFoundPage';
@@ -81,9 +81,28 @@ const RootRoute: React.FC = () => {
   return <LandingPage />;
 };
 
+const ScrollManager: React.FC = () => {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (hash) {
+      const target = document.querySelector(hash);
+      if (target instanceof HTMLElement) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pathname, hash]);
+
+  return null;
+};
+
 export const AppRoutes: React.FC = () => {
   return (
     <ErrorBoundary>
+      <ScrollManager />
       <Suspense fallback={<PageLoadingFallback />}>
         <Routes>
           {/* 1. Root route: Public Landing Page for visitors, redirect to /app for authenticated users */}

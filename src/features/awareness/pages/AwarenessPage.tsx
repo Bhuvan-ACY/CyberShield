@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Input } from '@/components/ui/Input';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { Search, BookOpen, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
 
 export const AwarenessPage: React.FC = () => {
@@ -171,19 +172,21 @@ export const AwarenessPage: React.FC = () => {
       )}
 
       {/* Bottom CTA to Quizzes */}
-      <div className="border border-hairline rounded-lg p-6 bg-surface-1/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <h3 className="font-bold text-sm text-ink-primary">Want to test your fraud detection skills?</h3>
-          <p className="text-xs text-ink-muted">
-            Take our 10-question cybersecurity hygiene quiz or test interactive scam scenarios.
-          </p>
+      <ScrollReveal>
+        <div className="border border-outline-variant rounded-none p-6 bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 className="font-bold text-sm text-text-primary">Want to test your fraud detection skills?</h3>
+            <p className="text-body-sm text-on-surface-variant">
+              Take our 10-question cybersecurity hygiene quiz or test interactive scam scenarios.
+            </p>
+          </div>
+          <Link to="/app/training">
+            <Button variant="primary" size="sm" className="shrink-0">
+              Start Cybersecurity Quiz
+            </Button>
+          </Link>
         </div>
-        <Link to="/app/training">
-          <Button variant="primary" size="sm" className="shrink-0">
-            Start Cybersecurity Quiz
-          </Button>
-        </Link>
-      </div>
+      </ScrollReveal>
     </div>
   );
 };
