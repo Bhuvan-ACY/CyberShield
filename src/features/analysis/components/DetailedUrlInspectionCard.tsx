@@ -19,7 +19,7 @@ export const DetailedUrlInspectionCard: React.FC<DetailedUrlInspectionCardProps>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-outline-variant">
         <div className="flex items-center gap-3">
           <div className="h-9 w-9 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
-            <Globe className="h-4.5 w-4.5 text-primary-container" />
+            <Globe className="h-4.5 w-4.5 text-primary" />
           </div>
           <div>
             <h3 className="font-mono font-bold text-base sm:text-lg text-text-primary tracking-tight">

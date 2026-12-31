@@ -469,7 +469,7 @@ export const ResultsPage: React.FC = () => {
                     >
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2">
-                          <CheckCircle2 className="h-4 w-4 text-primary-container shrink-0" />
+                          <CheckCircle2 className="h-4 w-4 text-secondary shrink-0" />
                           <span className="font-mono font-semibold text-sm text-text-primary">{rec.title}</span>
                         </div>
                         <Badge

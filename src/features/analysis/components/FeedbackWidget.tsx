@@ -42,7 +42,7 @@ export const FeedbackWidget: React.FC<FeedbackWidgetProps> = ({
   if (isSubmitted) {
     return (
       <div className="border border-outline-variant rounded-xl p-4 bg-surface-container flex items-center justify-center gap-2 text-xs font-mono text-primary">
-        <CheckCircle2 className="h-4 w-4 text-primary-container" />
+        <CheckCircle2 className="h-4 w-4 text-secondary" />
         <span>Thank you for your feedback! Anonymous telemetry helps refine heuristic accuracy.</span>
       </div>
     );

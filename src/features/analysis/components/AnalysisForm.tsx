@@ -237,7 +237,7 @@ export const AnalysisForm: React.FC = () => {
       {/* Sample Scenarios Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-outline-variant">
         <div className="flex items-center gap-2 text-xs font-mono text-primary font-medium">
-          <Sparkles className="h-4 w-4 text-primary-container" />
+          <Sparkles className="h-4 w-4 text-primary" />
           <span>Load Realistic Incident Scenario:</span>
         </div>
 
@@ -277,7 +277,7 @@ export const AnalysisForm: React.FC = () => {
               </label>
               <div className="flex items-center justify-between sm:justify-end gap-3">
                 {messageText.trim().length > 0 && messageText.length <= 5000 && (
-                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-mono border border-primary-container/40 bg-surface-container-low text-primary-container">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-xs text-xs font-mono font-semibold border border-primary/40 bg-surface-container-low text-primary">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>Input Validated</span>
                   </div>
@@ -298,7 +298,7 @@ export const AnalysisForm: React.FC = () => {
               />
               {!messageText && (
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3 text-on-surface-variant select-none">
-                  <ShieldCheck className="h-6 w-6 text-primary-container shrink-0" />
+                  <ShieldCheck className="h-6 w-6 text-primary shrink-0" />
                   <span className="font-mono text-base font-medium text-on-surface-variant tracking-wide">Input validation</span>
                 </div>
               )}

@@ -7,7 +7,7 @@ export const NotFoundPage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center px-gutter bg-surface text-on-surface">
       <div className="p-8 rounded-2xl bg-surface-container-low border border-outline-variant max-w-md w-full flex flex-col items-center">
-        <div className="h-14 w-14 rounded-xl bg-surface-container border border-outline-variant text-primary-container flex items-center justify-center mb-5">
+        <div className="h-14 w-14 rounded-none bg-surface-container border border-outline-variant text-primary flex items-center justify-center mb-5">
           <FileQuestion className="h-7 w-7" />
         </div>
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container border border-outline-variant text-label-md font-mono text-primary mb-3">

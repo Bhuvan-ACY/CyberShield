@@ -26,7 +26,7 @@ export const ScoreBreakdownCard: React.FC<ScoreBreakdownCardProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-outline-variant">
         <div className="flex items-center gap-2.5">
           <div className="h-8 w-8 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
-            <Calculator className="h-4 w-4 text-primary-container" />
+            <Calculator className="h-4 w-4 text-primary" />
           </div>
           <div>
             <h3 className="font-mono font-semibold text-sm sm:text-base text-text-primary">
@@ -59,7 +59,7 @@ export const ScoreBreakdownCard: React.FC<ScoreBreakdownCardProps> = ({
           <span className="block text-label-sm font-mono uppercase tracking-wider text-on-surface-variant font-bold">
             Deduplication
           </span>
-          <span className="text-lg font-mono font-bold text-primary-container">
+          <span className="text-lg font-mono font-bold text-primary">
             -{scoreBreakdown.deduplicationSavings}
           </span>
           <span className="block text-3xs text-outline">Overlapping rules saved</span>

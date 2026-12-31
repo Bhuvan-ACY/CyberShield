@@ -55,7 +55,7 @@ export const ActionableChecklist: React.FC<ActionableChecklistProps> = ({ result
         >
           {isCopied ? (
             <>
-              <Check className="h-3.5 w-3.5 text-primary-container" />
+              <Check className="h-3.5 w-3.5 text-secondary" />
               <span>Summary Copied</span>
             </>
           ) : (

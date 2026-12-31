@@ -33,8 +33,8 @@ import {
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   CreditCard: <CreditCard className="h-5 w-5" />,
-  ShieldAlert: <ShieldAlert className="h-5 w-5 text-red-600" />,
-  Key: <Key className="h-5 w-5 text-amber-600" />,
+  ShieldAlert: <ShieldAlert className="h-5 w-5" />,
+  Key: <Key className="h-5 w-5" />,
   Lock: <Lock className="h-5 w-5" />,
   Smartphone: <Smartphone className="h-5 w-5" />,
   Link: <LinkIcon className="h-5 w-5" />,
@@ -147,23 +147,23 @@ export const IncidentResponsePage: React.FC = () => {
                 key={cat.id}
                 type="button"
                 onClick={() => handleSelectCategory(cat.id)}
-                className="flex items-start gap-3.5 p-4 rounded-lg border border-outline-variant bg-surface-container card-hover text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-container"
+                className="flex items-start gap-4 p-5 rounded-none border border-outline-variant bg-surface-container card-hover text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-vermilion min-w-0"
               >
-                <div className="p-2.5 rounded bg-surface-container-low border border-outline-variant text-primary-container group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors shrink-0">
+                <div className="p-2.5 rounded-xs bg-surface-container-low border border-outline-variant text-primary group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors shrink-0">
                   {ICON_MAP[cat.iconName]}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <h3 className="font-mono text-sm font-bold text-text-primary group-hover:text-primary transition-colors truncate">
+                  <div className="flex flex-wrap items-start justify-between gap-2 mb-1.5">
+                    <h3 className="font-mono text-title-sm font-bold text-text-primary group-hover:text-primary transition-colors leading-snug">
                       {cat.title}
                     </h3>
                     {cat.urgencyLevel === 'critical' && (
-                      <Badge variant="critical" size="sm">
+                      <Badge variant="critical" size="sm" className="shrink-0">
                         URGENT
                       </Badge>
                     )}
                   </div>
-                  <p className="text-xs text-ink-muted leading-relaxed line-clamp-2">
+                  <p className="text-body-sm text-on-surface-variant leading-relaxed">
                     {cat.shortDesc}
                   </p>
                 </div>
@@ -252,7 +252,7 @@ export const IncidentResponsePage: React.FC = () => {
       {isResolved && guidance && (
         <div className="space-y-6">
           {/* Printable Action Toolbar */}
-          <div className="print:hidden flex flex-wrap items-center justify-between gap-3 p-3 bg-surface-1/50 border border-hairline rounded-lg">
+          <div className="print:hidden flex flex-wrap items-center justify-between gap-3 p-3.5 bg-surface-container-low border border-outline-variant rounded-none">
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" onClick={handleBack}>
                 <ArrowLeft className="h-3.5 w-3.5 mr-1" />

@@ -89,7 +89,7 @@ export const ThreatReportView: React.FC<ThreatReportViewProps> = ({ result }) =>
       {/* Action Toolbar (Hidden during print) */}
       <div className="print:hidden flex flex-wrap items-center justify-between gap-3 p-4 bg-surface-container border border-outline-variant rounded-xl">
         <div className="flex items-center gap-2.5">
-          <FileText className="h-5 w-5 text-primary-container" />
+          <FileText className="h-5 w-5 text-primary" />
           <div>
             <h2 className="font-mono font-bold text-sm sm:text-base text-text-primary">
               Formal Threat Triage Report

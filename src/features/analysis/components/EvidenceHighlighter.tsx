@@ -132,7 +132,7 @@ export const EvidenceHighlighter: React.FC<EvidenceHighlighterProps> = ({
     <div className="border border-outline-variant rounded-xl p-4 sm:p-5 bg-surface-container space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-mono font-bold text-text-primary uppercase tracking-wider">
-          <Eye className="h-4 w-4 text-primary-container" />
+          <Eye className="h-4 w-4 text-primary" />
           Threat Evidence Extraction ({intervals.length} Highlighted Indicators)
         </div>
         <span className="text-xs text-on-surface-variant">

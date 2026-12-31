@@ -150,7 +150,7 @@ export const IncidentChecklistPage: React.FC = () => {
       <div className="border border-outline-variant rounded-xl bg-surface-container p-6 sm:p-7 space-y-4">
         <div className="flex items-center gap-2.5">
           <div className="h-8 w-8 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
-            <FileCheck2 className="h-4 w-4 text-primary-container" />
+            <FileCheck2 className="h-4 w-4 text-primary" />
           </div>
           <div>
             <h3 className="font-mono font-bold text-base text-text-primary">

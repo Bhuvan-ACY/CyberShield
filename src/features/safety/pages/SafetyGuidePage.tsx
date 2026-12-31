@@ -118,7 +118,7 @@ export const SafetyGuidePage: React.FC = () => {
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5 shrink-0 text-on-surface">
                     {isDone ? (
-                      <CheckSquare className="h-5 w-5 text-primary-container" />
+                      <CheckSquare className="h-5 w-5 text-primary" />
                     ) : (
                       <Square className="h-5 w-5 text-on-surface-variant" />
                     )}
@@ -154,7 +154,7 @@ export const SafetyGuidePage: React.FC = () => {
       {/* Forensic Evidence Checklist */}
       <div className="border border-outline-variant rounded-xl p-6 bg-surface-container space-y-4">
         <div className="flex items-center gap-2">
-          <Camera className="h-5 w-5 text-primary-container" />
+          <Camera className="h-5 w-5 text-primary" />
           <h3 className="font-mono text-headline-sm font-semibold text-text-primary">
             Forensic Evidence Documentation Guide
           </h3>
